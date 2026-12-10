@@ -71,7 +71,7 @@
       groupNextWeek: 'Nächste Woche',
       free: 'Frei',
       freeLong: 'Eintritt frei',
-      priceUnknown: 'Preis offen',
+      priceUnknown: 'Preis tba',
       lineup: 'Line-up',
       more: function (n) { return '+' + n + ' mehr'; },
       venueLabel: 'Ort',
@@ -86,7 +86,7 @@
       footer1: 'Alle Angaben ohne Gewähr. Jedes Event verlinkt auf die Quelle, wo wir es gefunden haben. Bitte checkt vor dem Losgehen die Infos beim Veranstalter.',
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
       openEnd: 'open end',
-      timeTBA: 'Uhrzeit folgt',
+      timeTBA: 'Uhrzeit tba',
       locale: 'de-DE',
       days: ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'],
       daysLong: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
