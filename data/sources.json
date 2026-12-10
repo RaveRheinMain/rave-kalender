@@ -116,6 +116,31 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "name": "Techno Airlines – Darmstadt",
+      "type": "calendar",
+      "cities": [
+        "Darmstadt",
+        "Wiesbaden"
+      ],
+      "url": "https://www.technoairlines.com/events/darmstadt/2026-12",
+      "howToRead": "fetch",
+      "notes": "Change the month in the URL. Good for finding Galerie Kurzweil nights; Wiesbaden page was empty on 10.12.2026. Third-party: only for finding, then check the club site.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "eventfinder.de – Wiesbaden Partys",
+      "type": "calendar",
+      "cities": [
+        "Wiesbaden"
+      ],
+      "url": "https://www.eventfinder.de/wiesbaden/partys/dezember/",
+      "howToRead": "browser",
+      "notes": "Checked 10.12.2026 with a browser: only mainstream and Ü40 parties, nothing underground.",
+      "status": "nothing-found",
+      "lastChecked": "2026-12-10"
+    },
+    {
       "name": "eventpage.net",
       "type": "calendar",
       "cities": [],
@@ -149,8 +174,8 @@
       ],
       "url": "https://www.eventfinder.de/darmstadt/partys/dezember/",
       "howToRead": "browser",
-      "notes": "Plain fetch failed on 10.12.2026. Try with a browser.",
-      "status": "not-read",
+      "notes": "Checked 10.12.2026 with a browser: mostly Frankfurt/Mannheim mainstream parties, nothing underground in Darmstadt.",
+      "status": "nothing-found",
       "lastChecked": "2026-12-10"
     },
     {
@@ -500,7 +525,7 @@
       ],
       "url": "https://schlachthof-wiesbaden.de/",
       "howToRead": "browser",
-      "notes": "Full program on the home page with links to each event. Kesselhaus and Box host techno nights.",
+      "notes": "Home page lists concerts with links to each event. Club nights (Tacheles, Kollektiv Fünfsinn, R1, WE ARE ONE) do not always show in that list: check their /events/ pages and the crews below. Kesselhaus and Box host techno nights.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -510,9 +535,9 @@
       "cities": [
         "Wiesbaden"
       ],
-      "url": "https://kreativfabrik-wiesbaden.de/veranstaltungen/",
+      "url": "https://kreativfabrik-wiesbaden.de/veranstaltungen/liste/?tribe-bar-date=2026-12-24",
       "howToRead": "browser",
-      "notes": "Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here.",
+      "notes": "Change the date in the URL to page forward (one page = about 5 weeks). One page per event. Electronic nights: Dunkle Dizko Axion, Kollektiv am Arsch, Disco Baby, Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here.",
       "dnb": true,
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -562,8 +587,8 @@
       ],
       "url": "https://oetingervilla.de/",
       "howToRead": "browser",
-      "notes": "Mostly punk and hardcore concerts.",
-      "status": "ok",
+      "notes": "Mostly punk and hardcore concerts. Checked 10.12.2026: no electronic nights until February.",
+      "status": "nothing-found",
       "lastChecked": "2026-12-10"
     },
     {
@@ -574,8 +599,68 @@
       ],
       "url": "https://806qm.de/",
       "howToRead": "browser",
-      "notes": "Mostly concerts.",
+      "notes": "Student culture venue at TU Darmstadt, basement for parties and concerts. On 10.12.2026 only one rock concert listed (12.12.), no parties until the new semester.",
       "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Galerie Kurzweil",
+      "type": "club",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "https://www.krzwl.de/",
+      "howToRead": "browser",
+      "notes": "Bismarckstraße 133A. Darmstadt's main house/techno club. Full programme on the home page (date, start time, lineup); no single event pages, so link the home page. Ticket links on the site mostly go to Xceed (do not use), some to the organizer's own ticket.io shop. Instagram galeriekurzweil, Facebook GalerieKurzweil.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Goldene Krone",
+      "type": "club",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "https://www.goldene-krone.de/",
+      "howToRead": "browser",
+      "notes": "Kneipe, Disko, Saal and Rockybar. Mostly rock, indie, karaoke and 16+ parties; now and then a rave in the Saal (New Years Rave 9.1.2027: bounce, schranz, hardtechno) and house in the Rockybar. One page per event.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Weststadtcafé",
+      "type": "club",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "https://www.instagram.com/weststadtcafe/",
+      "howToRead": "browser",
+      "notes": "Mainzer Straße 106. Summer venue with house/techno day parties (Sommerfest). Closed for winter, its Instagram says it reopens in April 2027. Website weststadtcafe.de.",
+      "status": "nothing-found",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Studio 21",
+      "type": "club",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "",
+      "howToRead": "ra",
+      "notes": "Zweifalltorweg 15. Found on RA (Jericho Sounds, long house/techno nights). No own website or social page found yet.",
+      "status": "no-own-link",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Bessunger Knabenschule",
+      "type": "club",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Culture venue, mostly concerts. Own website not checked yet.",
+      "status": "not-checked",
       "lastChecked": "2026-12-10"
     },
     {
@@ -792,6 +877,43 @@
       "url": "https://schlachthof-wiesbaden.de/events/silvester-2027",
       "howToRead": "club-site",
       "notes": "Bouncy techno, groove and house.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Technoclub",
+      "type": "crew",
+      "cities": [
+        "Frankfurt",
+        "Darmstadt"
+      ],
+      "url": "https://technoclub.ticket.io/",
+      "howToRead": "club-site",
+      "notes": "Talla 2XLC's long-running techno/trance series, now e.g. We Call It Techno at Galerie Kurzweil. Own ticket shop lists the nights.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Kollektiv am Arsch",
+      "type": "crew",
+      "cities": [
+        "Wiesbaden"
+      ],
+      "url": "https://kreativfabrik-wiesbaden.de/veranstaltungen/",
+      "howToRead": "club-site",
+      "notes": "Groovy house/techno residents at Kreativfabrik.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "name": "Jericho Sounds",
+      "type": "crew",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "https://jerichosounds.bandcamp.com/",
+      "howToRead": "ra",
+      "notes": "Darmstadt label, long house/techno nights at Studio 21.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },

@@ -105,6 +105,25 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-11-kurzweil-luminescent",
+      "name": "Luminescent Series",
+      "start": "2026-12-11T22:00",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Anthony Rother",
+        "Kanchelli",
+        "Vincent Feit"
+      ],
+      "lastChecked": "2026-12-10"
+    },
+    {
       "id": "2026-12-11-bcco-faster",
       "name": "BCCO x FASTER with Future666",
       "start": "2026-12-11T23:00",
@@ -357,6 +376,33 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-12-kurzweil-we-call-it-techno",
+      "name": "Technoclub pres. We Call It Techno",
+      "start": "2026-12-12T22:00",
+      "genres": [
+        "techno",
+        "trance"
+      ],
+      "lineup": [
+        "Mark Reeve",
+        "Talla 2XLC pres. RRAW!",
+        "Andreas Kraemer",
+        "Cirillo",
+        "George Perry",
+        "Perla Nera",
+        "Sakin",
+        "Hennes"
+      ],
+      "promoter": "Technoclub",
+      "ticketUrl": "https://technoclub.ticket.io/a0uwLB10/",
+      "lastChecked": "2026-12-10"
+    },
+    {
       "id": "2026-12-12-we-are-one-mtw-poltergst",
       "name": "WE ARE ONE x MTW mit POLTERGST",
       "start": "2026-12-12T23:00",
@@ -569,6 +615,26 @@
       "description": "Tech House und Minimal, erste Ausgabe der Reihe.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603143",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-18-kurzweil-forever-in-daze",
+      "name": "Forever in Daze",
+      "start": "2026-12-18T22:00",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Acid Pauli",
+        "Jonathan Kaspar",
+        "Simon Dörken"
+      ],
       "lastChecked": "2026-12-10"
     },
     {
@@ -1076,6 +1142,28 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-25-kurzweil-hometown-love",
+      "name": "64 Hometown Love",
+      "start": "2026-12-25T22:00",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Buttmoney x QT-XTC",
+        "Jean Mauj",
+        "USAR",
+        "Cosmic Cherry",
+        "Kim Swim"
+      ],
+      "lastChecked": "2026-12-10"
+    },
+    {
       "id": "2026-12-25-circle-winter-bloom",
       "name": "Circle (Winter Bloom)",
       "start": "2026-12-25T23:59",
@@ -1189,6 +1277,26 @@
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
       "lineup": [],
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-26-kurzweil-xmas-spezial",
+      "name": "X-MAS Spezial",
+      "start": "2026-12-26T22:00",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Roman Flügel",
+        "Wolfram",
+        "Thomas Hammann"
+      ],
       "lastChecked": "2026-12-10"
     },
     {
@@ -1428,6 +1536,25 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "sourceName": "Galerie Kurzweil",
+      "sourceUrl": "https://www.krzwl.de/",
+      "id": "2026-12-31-kurzweil-nye",
+      "name": "NYE at Kurzweil",
+      "start": "2026-12-31T23:59",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "ATA",
+        "Kurzweil Residents"
+      ],
+      "lastChecked": "2026-12-10"
+    },
+    {
       "id": "2027-01-01-aquarium-silvester",
       "name": "AQUARIUM Silvester",
       "start": "2027-01-01T00:30",
@@ -1522,6 +1649,23 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "city": "Darmstadt",
+      "venue": "Goldene Krone",
+      "sourceName": "Goldene Krone",
+      "id": "2027-01-09-krone-new-years-rave",
+      "name": "New Years Rave",
+      "start": "2027-01-09T22:00",
+      "genres": [
+        "hardtechno"
+      ],
+      "price": 6,
+      "priceNote": "6 €",
+      "description": "Bounce, Schranz, Hardtechno und Industrial im Saal. Ab 16 nur mit Muttizettel und volljähriger Begleitung.",
+      "sourceUrl": "https://www.goldene-krone.de/veranstaltung/new-years-rave/",
+      "lineup": [],
+      "lastChecked": "2026-12-10"
+    },
+    {
       "id": "2027-01-15-rj-pressure-traxx",
       "name": "Pressure Traxx",
       "start": "2027-01-15",
@@ -1562,6 +1706,26 @@
       "description": "Drum & Bass mit Visuals, Mainzer Ausgabe der Reihe aus der Kreativfabrik. Volles Line-up auf Instagram @dergebrochenefreitag.",
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2105198326731800/",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "city": "Wiesbaden",
+      "venue": "Kreativfabrik",
+      "id": "2027-01-15-dunkle-dizko-axion",
+      "name": "Dunkle Dizko Axion",
+      "start": "2027-01-15T23:00",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Noah Vert",
+        "Le Kaiser"
+      ],
+      "price": 7,
+      "priceNote": "7 € bis 0 Uhr, dann 9 €",
+      "description": "Dunkle elektronische Musik aus fünf Jahrzehnten, Retro trifft Zukunft. Nur Abendkasse.",
+      "sourceName": "Kreativfabrik",
+      "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/dunkle-dizko-axion-3/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1760,6 +1924,26 @@
       "promoter": "We Are Together Frankfurt",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-heat-x-dj-torke-lokimitdermaske-hardwick",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "city": "Wiesbaden",
+      "venue": "Kreativfabrik",
+      "id": "2027-01-30-kollektiv-am-arsch",
+      "name": "Kollektiv Am Arsch x Mario Kart Aftershow",
+      "start": "2027-01-30T23:00",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Kollektiv am Arsch Residents"
+      ],
+      "price": 8,
+      "priceNote": "8 € bis 23 Uhr, dann 10 €",
+      "description": "Erst Mario Kart mit Live-Band, ab 23 Uhr groovy, dancy und technoide Sounds. Nur Abendkasse.",
+      "sourceName": "Kreativfabrik",
+      "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/kollektiv-am-arsch-mario-kart-aftershow/",
       "lastChecked": "2026-12-10"
     },
     {
