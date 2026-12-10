@@ -20,8 +20,8 @@
 
     <div class="masthead-inner">
       <svg class="smiley" viewBox="0 0 120 140" aria-hidden="true">
-        <path d="M60 6a54 54 0 1 1 0 108 54 54 0 0 1 0-108z" fill="#e4ff1a" stroke="#000" stroke-width="6"/>
-        <path d="M86 104c0 12 6 14 6 24a6 6 0 0 1-12 0c0-6 3-10 3-18M38 108c0 8 4 10 4 16a5 5 0 0 1-10 0c0-4 2-7 2-12" fill="#e4ff1a" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+        <!-- face and the two melting drops are one shape, so the outline runs around both without overlapping -->
+        <path d="M60 6A54 54 0 0 1 93 102.7C90.5 106 90 109.5 90.5 115C91 120 92.5 122 92.5 126.5A7.5 7.5 0 0 1 77.5 126.5C77.5 122.5 79.5 120 79.5 116.5C79.5 114 78.5 112.5 76 111.6A54 54 0 0 1 47 112.4C45 114 44.5 116 44.8 118.5C45 120.5 45.8 122 45.8 124A6 6 0 0 1 33.8 124C33.8 121.5 35 120 35.1 117C35.2 114 34.5 110.5 33 106.8A54 54 0 0 1 60 6Z" fill="#e4ff1a" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
         <ellipse cx="42" cy="46" rx="7" ry="13"/>
         <ellipse cx="78" cy="46" rx="7" ry="13"/>
         <path d="M28 70q32 36 64 0" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
@@ -40,65 +40,68 @@
     </div>
   </header>
 
-  <div class="example-banner" id="example-banner" hidden>
-    <p data-i18n="exampleBanner">Beispiel-Daten: Alle Events hier sind erfunden und zeigen nur, wie die Seite aussehen wird.</p>
-  </div>
-
   <main>
     <section class="controls" aria-labelledby="controls-title">
       <h2 class="visually-hidden" id="controls-title" data-i18n="filterTitle">Filter</h2>
 
       <div class="search-row">
         <label class="visually-hidden" for="search" data-i18n="searchLabel">Suche</label>
-        <input type="search" id="search" autocomplete="off" placeholder="Suche: Event, Artist, Club …" data-i18n-placeholder="searchPlaceholder">
+        <input type="search" id="search" autocomplete="off" placeholder="Artist, Club, Event …" data-i18n-placeholder="searchPlaceholder">
+        <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-body">
+          <span data-i18n="filterButton">Filter</span>
+          <span class="filter-badge" id="filter-badge" hidden></span>
+        </button>
       </div>
 
-      <div class="filter-row">
-        <h3 class="filter-label" id="genre-label" data-i18n="genre">Genre</h3>
-        <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
-      </div>
+      <div class="filter-body" id="filter-body">
+        <div class="filter-row">
+          <h3 class="filter-label" id="genre-label" data-i18n="genre">Genre</h3>
+          <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
+        </div>
 
-      <div class="filter-row">
-        <h3 class="filter-label" id="city-label" data-i18n="city">Stadt</h3>
-        <div class="chips" id="city-chips" role="group" aria-labelledby="city-label"></div>
-      </div>
+        <div class="filter-row">
+          <h3 class="filter-label" id="city-label" data-i18n="city">Stadt</h3>
+          <div class="chips" id="city-chips" role="group" aria-labelledby="city-label"></div>
+        </div>
 
-      <div class="filter-row">
-        <h3 class="filter-label" id="when-label" data-i18n="when">Wann</h3>
-        <div class="chips" id="when-chips" role="group" aria-labelledby="when-label"></div>
-      </div>
+        <div class="filter-row">
+          <h3 class="filter-label" id="when-label" data-i18n="when">Wann</h3>
+          <div class="chips" id="when-chips" role="group" aria-labelledby="when-label"></div>
+        </div>
 
-      <div class="filter-row range-row" id="range-row" hidden>
-        <label class="date-field">
-          <span data-i18n="from">Von</span>
-          <span class="date-box">
-            <span class="date-shown is-empty" id="date-from-shown" aria-hidden="true">TT.MM.</span>
-            <input type="date" id="date-from">
-          </span>
-        </label>
-        <label class="date-field">
-          <span data-i18n="to">Bis</span>
-          <span class="date-box">
-            <span class="date-shown is-empty" id="date-to-shown" aria-hidden="true">TT.MM.</span>
-            <input type="date" id="date-to">
-          </span>
-        </label>
-      </div>
+        <div class="filter-row range-row" id="range-row" hidden>
+          <label>
+            <span data-i18n="from">Von</span>
+            <span class="date-box">
+              <span class="date-shown is-empty" id="date-from-shown" aria-hidden="true">TT.MM.</span>
+              <input type="date" id="date-from">
+            </span>
+          </label>
+          <label>
+            <span data-i18n="to">Bis</span>
+            <span class="date-box">
+              <span class="date-shown is-empty" id="date-to-shown" aria-hidden="true">TT.MM.</span>
+              <input type="date" id="date-to">
+            </span>
+          </label>
+        </div>
 
-      <div class="filter-row">
-        <label class="filter-label" for="venue-select" data-i18n="venue">Club / Location</label>
-        <div class="select-wrap">
-          <select id="venue-select"></select>
+        <div class="filter-row">
+          <label class="filter-label" for="venue-select" data-i18n="venue">Club / Location</label>
+          <div class="select-wrap">
+            <select id="venue-select"></select>
+          </div>
         </div>
       </div>
 
       <div class="controls-foot">
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <button type="button" class="reset" id="reset" data-i18n="reset">Filter zurücksetzen</button>
+        <button type="button" class="show-results" id="show-results"></button>
       </div>
     </section>
 
-    <section id="events" class="events" aria-live="polite" aria-busy="true">
+    <section id="events" aria-live="polite" aria-busy="true">
       <p class="status" data-i18n="loading">Lade Events …</p>
     </section>
   </main>

@@ -47,34 +47,38 @@
   --f-block: "Rubik Mono One", "Arial Black", sans-serif;
   --f-body: "Space Mono", ui-monospace, "Courier New", monospace;
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable; /* page does not jump sideways when the detail view locks scrolling */
+}
+/* while an event is open the page behind it stays still */
+html:has(.detail[open]) { overflow: hidden; }
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--wall);
-  background-image:
-    radial-gradient(ellipse at 20% -10%, rgba(185, 140, 255, .16), transparent 55%),
-    radial-gradient(ellipse at 110% 30%, rgba(255, 79, 168, .10), transparent 50%);
-  background-attachment: fixed;
   color: var(--paper);
   font-family: var(--f-body);
   font-size: 15px;
   line-height: 1.5;
 }
 
-/* Xerox grain over the wall, never over the flyer text */
+/* Coloured glow and xerox grain on the wall, behind everything.
+   A fixed layer instead of "background-attachment: fixed", which makes phones redraw the whole page while scrolling. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: var(--grain);
-  opacity: .07;
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse at 20% -10%, rgba(185, 140, 255, .16), transparent 55%),
+    radial-gradient(ellipse at 110% 30%, rgba(255, 79, 168, .10), transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
@@ -97,7 +101,7 @@ body::after {
   60%, 100% { opacity: 0; }
 }
 
-body > * { position: relative; z-index: 1; }
+body > :not(dialog) { position: relative; z-index: 1; }
 
 a { color: inherit; }
 
@@ -157,7 +161,7 @@ a { color: inherit; }
 .masthead-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 18px 12px;
+  padding: 16px 18px 4px;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas:
@@ -219,6 +223,8 @@ a { color: inherit; }
   max-width: 46ch;
 }
 @media (min-width: 760px) { .tagline { font-size: 13px; margin-top: 12px; } }
+/* on small phones the moving tape already names the cities */
+@media (max-width: 519px) { .tagline { display: none; } }
 
 .masthead-side {
   grid-area: side;
@@ -226,7 +232,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .weekcount {
@@ -262,8 +268,11 @@ a { color: inherit; }
   padding: 8px 12px;
   cursor: pointer;
 }
-.lang-toggle:hover { background: var(--acid); }
-.lang-toggle:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--acid); }
+.lang-toggle:active {
+  background: var(--acid);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--acid);
+}
 
 @media (min-width: 760px) {
   .masthead-inner {
@@ -282,23 +291,6 @@ a { color: inherit; }
     gap: 22px;
   }
   .lang-toggle { order: 0; }
-}
-
-/* ---------- Example data banner ---------- */
-
-.example-banner {
-  max-width: 1200px;
-  margin: 10px auto 0;
-  padding: 0 18px;
-}
-.example-banner p {
-  margin: 0;
-  background: repeating-linear-gradient(45deg, #2a1f00 0 10px, #1d1600 10px 20px);
-  border: 2px dashed var(--acid);
-  color: var(--acid);
-  padding: 10px 14px;
-  font-weight: 700;
-  font-size: 13px;
 }
 
 /* ---------- Filters ("ticket stub" panel) ---------- */
@@ -322,7 +314,13 @@ main {
                 radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
 }
 
+.search-row {
+  display: flex;
+  gap: 12px;
+}
 .search-row input {
+  flex: 1 1 auto;
+  min-width: 0;
   width: 100%;
   font: 700 16px/1.2 var(--f-body);
   color: var(--ink);
@@ -335,19 +333,76 @@ main {
   appearance: none;
 }
 .search-row input::placeholder { color: #5f596b; }
+
+/* "Filter" button: phones only, opens and closes the filter chips */
+.filter-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-block);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: #000;
+  border: 3px solid var(--paper);
+  box-shadow: 4px 4px 0 var(--acid);
+  padding: 0 12px;
+  cursor: pointer;
+}
+.filter-toggle::after {
+  content: "";
+  width: 7px; height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .15s;
+}
+.filter-toggle[aria-expanded="true"] { background: var(--acid); color: var(--ink); border-color: #000; box-shadow: 4px 4px 0 #000; }
+.filter-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.filter-toggle:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--acid); }
+.filter-badge {
+  min-width: 20px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 0 4px;
+}
+.filter-badge[hidden] { display: none; }
+
+@media (max-width: 759px) {
+  .filter-body { display: none; }
+  .controls.is-open .filter-body {
+    display: block;
+    animation: unfold .18s ease-out;
+  }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (min-width: 760px) {
+  .filter-toggle { display: none; }
+}
 .search-row input:focus-visible { outline-offset: 2px; }
 
 .filter-row {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 16px;
   min-width: 0;
+}
+@media (min-width: 760px) {
+  .filter-row { flex-direction: row; align-items: center; gap: 10px; margin-top: 14px; }
 }
 
 .filter-label {
   flex: 0 0 auto;
-  width: 4.6rem;
   margin: 0;
   font-family: var(--f-block);
   font-size: 10px;
@@ -356,20 +411,14 @@ main {
   text-transform: uppercase;
   color: var(--muted);
 }
+@media (min-width: 760px) { .filter-label { width: 4.6rem; } }
 
-/* chips scroll sideways on phones, wrap on bigger screens */
+/* chips wrap onto the next line, nothing hides off to the side */
 .chips {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 4px 4px 6px 2px;
-  margin: -4px 0 -6px;
+  flex-wrap: wrap;
+  gap: 10px 8px;
   min-width: 0;
-}
-.chips::-webkit-scrollbar { display: none; }
-@media (min-width: 760px) {
-  .chips { flex-wrap: wrap; overflow: visible; }
 }
 
 .chip {
@@ -382,14 +431,19 @@ main {
   color: var(--c);
   background: #000;
   border: 2px solid var(--c);
-  padding: 7px 11px 6px;
+  padding: 9px 11px 8px;
   cursor: pointer;
   transform: rotate(var(--tilt, 0deg));
   transition: transform .12s, box-shadow .12s, background .12s, color .12s;
+  -webkit-tap-highlight-color: transparent;
 }
+@media (min-width: 760px) { .chip { padding: 7px 11px 6px; } }
 .chip:nth-child(3n+1) { --tilt: -1.5deg; }
 .chip:nth-child(3n+2) { --tilt: 1deg; }
-.chip:hover { transform: rotate(0deg) translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { transform: rotate(0deg) translateY(-2px); }
+}
+.chip:active { transform: rotate(0deg) scale(.96); }
 .chip[aria-pressed="true"] {
   background: var(--c);
   color: var(--ink);
@@ -398,10 +452,14 @@ main {
 }
 .chip .count { opacity: .7; margin-left: 4px; }
 
-
-.range-row { flex-wrap: wrap; }
+/* "Zeitraum": two date fields side by side */
+.range-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.range-row[hidden] { display: none; }
 @media (min-width: 760px) { .range-row { padding-left: calc(4.6rem + 10px); } }
-.range-row { gap: 10px 16px; }
 .range-row label {
   display: flex;
   align-items: center;
@@ -410,6 +468,7 @@ main {
   color: var(--muted);
   text-transform: uppercase;
 }
+
 /* The browser's own date field is invisible and sits on top of our box,
    so tapping opens the normal date picker but the date shows as DD.MM. */
 .date-box {
@@ -447,23 +506,25 @@ main {
   cursor: pointer;
 }
 .date-box:focus-within .date-shown { outline: 3px solid var(--acid); outline-offset: 3px; }
+
+/* club dropdown */
+.select-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (min-width: 760px) { .select-wrap { max-width: 360px; } }
 .select-wrap select {
+  width: 100%;
   font: 700 14px var(--f-body);
   color: var(--ink);
   background: var(--paper);
   border: 2px solid #000;
   border-radius: 0;
-  padding: 6px 8px;
-}
-.range-row[hidden] { display: none; }
-
-.select-wrap { flex: 1 1 auto; min-width: 0; max-width: 360px; position: relative; }
-.select-wrap select {
-  width: 100%;
+  box-shadow: 3px 3px 0 var(--acid);
+  padding: 8px 34px 8px 8px;
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 34px;
-  box-shadow: 3px 3px 0 var(--acid);
   cursor: pointer;
 }
 .select-wrap::after {
@@ -505,6 +566,25 @@ main {
 }
 .reset:hover { color: var(--acid); }
 .reset[hidden] { display: none; }
+
+/* phones, filters open: one clear button back to the events */
+.show-results {
+  display: none;
+  font-family: var(--f-block);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--acid);
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 var(--pink);
+  padding: 11px 14px 10px;
+  cursor: pointer;
+}
+.show-results:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pink); }
+@media (max-width: 759px) {
+  .controls.is-open .show-results { display: block; margin-left: auto; }
+  .controls.is-open .result-count { display: none; }
+}
 
 /* ---------- Event list ---------- */
 
@@ -603,19 +683,18 @@ main {
   box-shadow: 0 1px 2px rgba(0,0,0,.2);
   pointer-events: none;
 }
-.flyer:hover,
-.flyer:focus-within {
-  transform: rotate(0deg) translateY(-6px) scale(1.015);
-  box-shadow: 0 18px 34px rgba(0,0,0,.65), 0 0 0 3px #000, 0 0 26px var(--c);
-  z-index: 2;
+@media (hover: hover) and (pointer: fine) {
+  .flyer:hover,
+  .flyer:focus-within {
+    transform: rotate(0deg) translateY(-6px) scale(1.015);
+    box-shadow: 0 18px 34px rgba(0,0,0,.65), 0 0 0 3px #000, 0 0 26px var(--c);
+    z-index: 2;
+  }
 }
-
+.flyer { -webkit-tap-highlight-color: transparent; }
+.flyer:active { transform: rotate(0deg) scale(.98); transition-duration: .08s; }
 
 .flyer-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
   border-bottom: 3px solid #000;
   padding-bottom: 8px;
 }
@@ -639,18 +718,6 @@ main {
   margin: 8px 0 0;
   font-weight: 700;
   font-size: 13px;
-}
-
-.stamp {
-  flex: 0 0 auto;
-  align-self: center;
-  font-family: var(--f-block);
-  font-size: 10px;
-  text-transform: uppercase;
-  border: 2px solid #000;
-  padding: 3px 6px 2px;
-  transform: rotate(8deg);
-  background: rgba(255,255,255,.45);
 }
 
 .flyer-name {
@@ -677,12 +744,27 @@ main {
   margin: 0 0 12px;
   font-weight: 700;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: .02em;
+  overflow-wrap: anywhere;
+  /* safety net: never more than 4 lines, app.js already keeps it shorter */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
 }
-.flyer-lineup .sep { margin: 0 .35em; }
 .flyer-lineup .artist { white-space: nowrap; }
+.flyer-lineup .artist.long { white-space: normal; }
+.flyer-lineup .more {
+  display: inline-block;
+  margin-left: .4em;
+  background: #000;
+  color: var(--c);
+  padding: 0 .45em;
+  white-space: nowrap;
+}
 
 .flyer-foot {
   margin-top: auto;
@@ -732,24 +814,35 @@ main {
   border: 4px solid #000;
   background: var(--c);
   color: var(--ink);
-  box-shadow: 10px 10px 0 #000, 0 0 60px var(--c);
+  box-shadow: 10px 10px 0 #000;
+  position: fixed;          /* stays in view: the page behind does not jump to the top */
+  overscroll-behavior: contain;
 }
-.detail::backdrop {
-  background: rgba(8, 6, 12, .82);
-  -webkit-backdrop-filter: blur(3px);
-          backdrop-filter: blur(3px);
-}
-.detail[open] { animation: slap .22s ease-out; }
+/* plain dark backdrop: a blur is very slow on phones */
+.detail::backdrop { background: rgba(8, 6, 12, .86); }
+.detail[open] { animation: slap .2s cubic-bezier(.2, .9, .3, 1.15); }
+.detail[open]::backdrop { animation: fade-in .2s ease-out; }
+.detail.closing { animation: peel .16s ease-in forwards; }
+.detail.closing::backdrop { animation: fade-out .16s ease-in forwards; }
 @keyframes slap {
-  from { transform: rotate(-4deg) scale(.92); opacity: 0; }
+  from { transform: rotate(-4deg) scale(.9); opacity: 0; }
   to   { transform: rotate(0) scale(1); opacity: 1; }
 }
+@keyframes peel {
+  to { transform: rotate(3deg) translateY(28px) scale(.95); opacity: 0; }
+}
+@keyframes fade-in  { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 
 .detail-inner { padding: 20px 20px 22px; position: relative; }
 
 .detail-close {
-  position: absolute;
-  top: 10px; right: 10px;
+  /* stays at the top corner while a long line-up scrolls */
+  position: sticky;
+  top: 10px;
+  float: right;
+  z-index: 2;
+  margin: -10px -10px 0 10px;
   width: 44px; height: 44px;
   font: 700 22px/1 var(--f-body);
   background: #000;
@@ -757,11 +850,12 @@ main {
   border: 0;
   cursor: pointer;
 }
-.detail-close:hover { transform: rotate(90deg); transition: transform .15s; }
+@media (hover: hover) and (pointer: fine) {
+  .detail-close:hover { transform: rotate(90deg); transition: transform .15s; }
+}
 
 .detail-date {
   margin: 0;
-  padding-right: 52px;
   font-family: var(--f-display);
   font-size: clamp(36px, 10vw, 56px);
   line-height: .95;

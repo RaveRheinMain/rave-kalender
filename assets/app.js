@@ -25,10 +25,11 @@
   };
   // bright colours that keep black text readable, used for new genres
   var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
-  var genreList = []; // genres that upcoming events use, in filter order
   var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'];
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
+  var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
+  var LINEUP_MAX_ARTISTS = 6;
 
   // ---------- Texts in German and English ----------
 
@@ -40,10 +41,11 @@
       weekcount: function (n) { return '<strong>' + n + '</strong> ' + (n === 1 ? 'Event' : 'Events') + ' in den nächsten 7 Tagen'; },
       langButton: 'EN',
       langLabel: 'Switch to English',
-      exampleBanner: 'Beispiel-Daten: Alle Events hier sind erfunden und zeigen nur, wie die Seite aussehen wird. Echte Events kommen bald.',
       filterTitle: 'Filter',
+      filterButton: 'Filter',
+      showResults: function (n) { return n === 1 ? '1 Event zeigen' : n + ' Events zeigen'; },
       searchLabel: 'Suche',
-      searchPlaceholder: 'Suche: Event, Artist, Club …',
+      searchPlaceholder: 'Artist, Club, Event …',
       genre: 'Genre',
       city: 'Stadt',
       when: 'Wann',
@@ -67,15 +69,11 @@
       groupWeekend: 'Dieses Wochenende',
       groupThisWeek: 'Diese Woche',
       groupNextWeek: 'Nächste Woche',
-      example: 'Beispiel',
       free: 'Frei',
       freeLong: 'Eintritt frei',
       priceUnknown: 'Preis offen',
-      donation: 'Spende',
       lineup: 'Line-up',
       more: function (n) { return '+' + n + ' mehr'; },
-      dateLabel: 'Datum',
-      timeLabel: 'Zeit',
       venueLabel: 'Ort',
       priceLabel: 'Eintritt',
       genreLabel: 'Genre',
@@ -86,10 +84,8 @@
       sourceLink: 'Zur Quelle',
       close: 'Schließen',
       foundAt: function (name, date) { return 'Gefunden bei ' + name + (date ? ', zuletzt geprüft am ' + date : '') + '.'; },
-      exampleSource: 'Dies ist ein erfundenes Beispiel-Event. Es gibt keine echte Quelle.',
       footer1: 'Alle Angaben ohne Gewähr. Jedes Event verlinkt auf die Quelle, wo wir es gefunden haben. Bitte checkt vor dem Losgehen die Infos beim Veranstalter.',
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
-      until: 'bis',
       openEnd: 'open end',
       timeTBA: 'Uhrzeit folgt',
       locale: 'de-DE',
@@ -103,10 +99,11 @@
       weekcount: function (n) { return '<strong>' + n + '</strong> ' + (n === 1 ? 'event' : 'events') + ' in the next 7 days'; },
       langButton: 'DE',
       langLabel: 'Auf Deutsch umschalten',
-      exampleBanner: 'Example data: all events here are made up and only show what the site will look like. Real events are coming soon.',
       filterTitle: 'Filters',
+      filterButton: 'Filter',
+      showResults: function (n) { return n === 1 ? 'Show 1 event' : 'Show ' + n + ' events'; },
       searchLabel: 'Search',
-      searchPlaceholder: 'Search: event, artist, club …',
+      searchPlaceholder: 'Artist, club, event …',
       genre: 'Genre',
       city: 'City',
       when: 'When',
@@ -130,15 +127,11 @@
       groupWeekend: 'This weekend',
       groupThisWeek: 'This week',
       groupNextWeek: 'Next week',
-      example: 'Example',
       free: 'Free',
       freeLong: 'Free entry',
       priceUnknown: 'Price tba',
-      donation: 'Donation',
       lineup: 'Line-up',
       more: function (n) { return '+' + n + ' more'; },
-      dateLabel: 'Date',
-      timeLabel: 'Time',
       venueLabel: 'Venue',
       priceLabel: 'Entry',
       genreLabel: 'Genre',
@@ -149,10 +142,8 @@
       sourceLink: 'Original source',
       close: 'Close',
       foundAt: function (name, date) { return 'Found at ' + name + (date ? ', last checked on ' + date : '') + '.'; },
-      exampleSource: 'This is a made-up example event. There is no real source.',
       footer1: 'All information without guarantee. Every event links to the source where we found it. Please check the details with the organiser before you go.',
       updated: function (d) { return 'Data last updated: ' + d; },
-      until: 'to',
       openEnd: 'open end',
       timeTBA: 'Time TBA',
       locale: 'en-GB',
@@ -164,9 +155,11 @@
   // ---------- State ----------
 
   var events = [];      // all upcoming events (past ones removed)
+  var genreList = [];   // genres that upcoming events use, in filter order
   var meta = {};        // "updated" date etc. from events.json
   var state = defaultState();
   var detailOpenedByUs = false;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function defaultState() {
     return {
@@ -261,6 +254,11 @@
     return t('priceUnknown');
   }
 
+  // "Robert Johnson, Nordring 131, Offenbach"
+  function address(e) {
+    return [e.venue, e.address, e.city].filter(Boolean).join(', ');
+  }
+
   function timeText(e) {
     if (e._noTime) return t('timeTBA');
     if (!e._end || !e.end) return hm(e._start) + ' – ' + t('openEnd');
@@ -270,7 +268,6 @@
   // ---------- Loading ----------
 
   function loadData() {
-    if (window.RAVE_DATA) return Promise.resolve(window.RAVE_DATA);
     return fetch(DATA_URL, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -465,7 +462,6 @@
     var n = events.filter(function (e) { return e._start < weekEnd; }).length;
     $('weekcount').innerHTML = t('weekcount')(n);
 
-    $('example-banner').hidden = !events.some(function (e) { return e.example; });
     $('updated').textContent = meta.updated ? t('updated')(formatDate(parseLocal(meta.updated))) : '';
     $('search').value = state.q;
   }
@@ -549,8 +545,11 @@
     var list = events.filter(function (e) { return matches(e); });
 
     $('result-count').textContent = t('results')(list.length);
-    var filtered = state.genres.length || state.cities.length || state.venue || state.when !== 'all' || state.q;
-    $('reset').hidden = !filtered;
+    $('show-results').textContent = t('showResults')(list.length);
+    var active = state.genres.length + state.cities.length + (state.venue ? 1 : 0) + (state.when !== 'all' ? 1 : 0);
+    $('filter-badge').textContent = active;
+    $('filter-badge').hidden = !active;
+    $('reset').hidden = !active && !state.q;
 
     if (!list.length) {
       box.innerHTML = '<div class="empty"><p>' + esc(t('none')) + '</p></div>';
@@ -573,18 +572,35 @@
     box.innerHTML = html;
   }
 
+  // Short line-up for the flyer: as many artists as fit in about three lines,
+  // the rest becomes "+8 mehr". The detail view shows the full list.
+  function lineupHtml(artists) {
+    var shown = [];
+    var chars = 0;
+    for (var i = 0; i < artists.length && shown.length < LINEUP_MAX_ARTISTS; i++) {
+      chars += artists[i].length + 3;
+      if (shown.length && chars > LINEUP_MAX_CHARS) break;
+      shown.push(artists[i]);
+    }
+    if (artists.length - shown.length === 1) shown.push(artists[artists.length - 1]); // "+1 mehr" would hide a name for nothing
+    var html = shown.map(function (a) {
+      return '<span class="artist' + (a.length > 22 ? ' long' : '') + '">' + esc(a) + '</span>';
+    }).join('&nbsp;<span aria-hidden="true">✶</span> ');
+    var rest = artists.length - shown.length;
+    if (rest) html += '<span class="more">' + esc(t('more')(rest)) + '</span>';
+    return html;
+  }
+
   function card(e) {
     var tilt = ((hash(e.id) % 50) - 25) / 10; // between -2.5 and 2.5 degrees
     var main = e.genres[0];
-    var shown = e.lineup.slice(0, 5);
-    var lineup = shown.map(function (a) { return '<span class="artist">' + esc(a) + '</span>'; }).join('<span class="sep" aria-hidden="true">✶</span>');
-    if (e.lineup.length > shown.length) lineup += '<span class="sep" aria-hidden="true">✶</span>' + esc(t('more')(e.lineup.length - shown.length));
+    var lineup = lineupHtml(e.lineup);
 
     return '<article class="flyer" style="--tilt:' + tilt + 'deg;' + cssColor(main) + '">' +
-      '<div class="flyer-top"><div>' +
+      '<div class="flyer-top">' +
         '<p class="flyer-date"><span class="dow">' + t('days')[e._start.getDay()] + '</span>' + dm(e._start) + '</p>' +
         '<p class="flyer-time">' + timeText(e) + '</p>' +
-      '</div>' + (e.example ? '<span class="stamp">' + esc(t('example')) + '</span>' : '') + '</div>' +
+      '</div>' +
       '<h3 class="flyer-name"><a href="' + esc(buildURL(e.id)) + '" data-event="' + esc(e.id) + '">' + esc(e.name) + '</a></h3>' +
       (lineup ? '<p class="flyer-lineup">' + lineup + '</p>' : '') +
       '<div class="flyer-foot">' +
@@ -606,26 +622,20 @@
   function renderDetail(e) {
     var dlg = $('detail');
     dlg.style.setProperty('--c', genreColor(e.genres[0]));
-    var mapQuery = [e.venue, e.address, e.city].filter(Boolean).join(', ');
-    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
-    var where = e.secretLocation ? t('secret') + (e.locationNote ? ' (' + e.locationNote + ')' : '') :
-      esc(e.venue) + (e.address ? ', ' + esc(e.address) : '') + ', ' + esc(e.city);
-    if (e.secretLocation) where = esc(where);
-
-    var source;
-    if (e.example) source = esc(t('exampleSource'));
-    else source = esc(t('foundAt')(e.sourceName || '?', e.lastChecked ? formatDate(parseLocal(e.lastChecked)) : '')) +
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address(e));
+    var where = e.secretLocation ? t('secret') + (e.locationNote ? ' (' + e.locationNote + ')' : '') : address(e);
+    var source = esc(t('foundAt')(e.sourceName || '?', e.lastChecked ? formatDate(parseLocal(e.lastChecked)) : '')) +
       (e.sourceUrl ? ' <a href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '');
 
     $('detail-inner').innerHTML =
       '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(t('close')) + '">✕</button>' +
       '<p class="detail-date"><span class="dow">' + t('days')[e._start.getDay()] + '</span>' + dm(e._start) + e._start.getFullYear() + '</p>' +
-      '<p class="detail-time">' + timeText(e) + (e.example ? ' · ' + esc(t('example')).toUpperCase() : '') + '</p>' +
+      '<p class="detail-time">' + timeText(e) + '</p>' +
       '<h2 id="detail-title">' + esc(e.name) + '</h2>' +
       (e.lineup.length ? '<ul class="detail-lineup" aria-label="' + esc(t('lineup')) + '">' + e.lineup.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
       (e.description ? '<p class="detail-desc">' + esc(e.description) + '</p>' : '') +
       '<dl class="detail-facts">' +
-        '<dt>' + esc(t('venueLabel')) + '</dt><dd>' + where + '</dd>' +
+        '<dt>' + esc(t('venueLabel')) + '</dt><dd>' + esc(where) + '</dd>' +
         '<dt>' + esc(t('priceLabel')) + '</dt><dd>' + esc(priceText(e, true)) + '</dd>' +
         '<dt>' + esc(t('genreLabel')) + '</dt><dd>' + e.genres.map(genreName).map(esc).join(', ') + '</dd>' +
       '</dl>' +
@@ -646,6 +656,7 @@
     state.event = id;
     renderDetail(e);
     var dlg = $('detail');
+    dlg.classList.remove('closing');
     if (push) {
       try { history.pushState(null, '', buildURL(id)); detailOpenedByUs = true; } catch (err) { /* ignore */ }
     }
@@ -655,9 +666,19 @@
     $('detail-close').focus();
   }
 
+  // closes with a short "peel off" animation, or at once for people who asked for less motion
   function closeDetail() {
     var dlg = $('detail');
-    if (dlg.open) dlg.close();
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    if (reducedMotion.matches) { dlg.close(); return; }
+    dlg.classList.add('closing');
+    var finish = function () {
+      if (!dlg.classList.contains('closing')) return; // opened again in the meantime
+      dlg.classList.remove('closing');
+      dlg.close();
+    };
+    dlg.addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, 300); // in case the animation does not run
   }
 
   function onDetailClosed() {
@@ -671,7 +692,7 @@
       writeURL();
     }
     var link = document.querySelector('[data-event="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
-    if (link) link.focus();
+    if (link) link.focus({ preventScroll: true });
   }
 
   // ---------- Calendar file (.ics) ----------
@@ -698,7 +719,7 @@
     if (e.lineup.length) desc.push(t('lineup') + ': ' + e.lineup.join(', '));
     if (e.description) desc.push(e.description);
     if (e.ticketUrl || e.sourceUrl) desc.push(e.ticketUrl || e.sourceUrl);
-    var location = e.secretLocation ? t('secret') + ', ' + e.city : [e.venue, e.address, e.city].filter(Boolean).join(', ');
+    var location = e.secretLocation ? t('secret') + ', ' + e.city : address(e);
     var lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -742,6 +763,13 @@
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ---------- Filter panel on phones ----------
+
+  function setFiltersOpen(open) {
+    document.querySelector('.controls').classList.toggle('is-open', open);
+    $('filter-toggle').setAttribute('aria-expanded', String(open));
   }
 
   // ---------- Events (clicks, typing, back button) ----------
@@ -823,8 +851,20 @@
       openDetail(a.getAttribute('data-event'), true);
     });
 
+    $('filter-toggle').addEventListener('click', function () {
+      setFiltersOpen(this.getAttribute('aria-expanded') !== 'true');
+    });
+    $('show-results').addEventListener('click', function () {
+      setFiltersOpen(false);
+      $('events').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    });
+
     var dlg = $('detail');
     dlg.addEventListener('close', onDetailClosed);
+    dlg.addEventListener('cancel', function (ev) { // Escape key
+      ev.preventDefault();
+      closeDetail();
+    });
     dlg.addEventListener('click', function (ev) {
       if (ev.target === dlg) closeDetail(); // click on the dark backdrop
     });
@@ -835,7 +875,7 @@
       readURL();
       if (buildURL('') !== before) render(); // only redraw when the filters changed
       if (state.event) openDetail(state.event, false);
-      else if (dlg.open) { dlg.close(); }
+      else closeDetail();
     });
   }
 

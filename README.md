@@ -55,7 +55,6 @@ Rules:
 - **genres**: one or more genre ids, lowercase with `-` between words. The first one sets the flyer colour. The site knows `techno`, `house`, `dnb`, `hardtechno`, `trance`, `bass` and `other`, but any new genre works too (see below).
 - **price**: a number in euros, `0` for free entry, or `null` if unknown. `priceNote` (optional) is shown instead, for things like "Spende" or "VVK / AK".
 - **secretLocation** (optional): `true` hides the map link. Add a `locationNote` like "Adresse per Telegram".
-- **example**: only for made-up events. Delete the example events once real ones are in.
 
 ### New genres
 
