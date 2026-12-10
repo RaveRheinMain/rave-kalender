@@ -91,6 +91,7 @@
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
       until: 'bis',
       openEnd: 'open end',
+      timeTBA: 'Uhrzeit folgt',
       locale: 'de-DE',
       days: ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'],
       daysLong: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
@@ -153,6 +154,7 @@
       updated: function (d) { return 'Data last updated: ' + d; },
       until: 'to',
       openEnd: 'open end',
+      timeTBA: 'Time TBA',
       locale: 'en-GB',
       days: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
       daysLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -260,6 +262,7 @@
   }
 
   function timeText(e) {
+    if (e._noTime) return t('timeTBA');
     if (!e._end || !e.end) return hm(e._start) + ' – ' + t('openEnd');
     return hm(e._start) + ' – ' + hm(e._end);
   }
@@ -280,6 +283,10 @@
     var list = (meta.events || []).map(function (e) {
       var ev = Object.assign({}, e);
       ev._start = parseLocal(e.start);
+      // "start" without a time (only "2027-01-22"): the club has not said when it starts.
+      // Sort it into the evening and keep it visible until the next morning.
+      ev._noTime = /^\d{4}-\d{2}-\d{2}$/.test(e.start || '');
+      if (ev._noTime && ev._start) ev._start = new Date(ev._start.getTime() + 22 * 3600e3);
       ev._end = parseLocal(e.end) || (ev._start && new Date(ev._start.getTime() + DEFAULT_LENGTH_HOURS * 3600e3));
       ev.genres = (e.genres || []).map(function (g) { return slug(g); }).filter(Boolean)
         .filter(function (g, i, all) { return all.indexOf(g) === i; });
@@ -718,8 +725,8 @@
       'BEGIN:VEVENT',
       'UID:' + e.id + '@rave-kalender-rhein-main',
       'DTSTAMP:' + stamp,
-      'DTSTART;TZID=Europe/Berlin:' + icsDate(e._start),
-      'DTEND;TZID=Europe/Berlin:' + icsDate(e._end),
+      e._noTime ? 'DTSTART;VALUE=DATE:' + icsDate(e._start).slice(0, 8) : 'DTSTART;TZID=Europe/Berlin:' + icsDate(e._start),
+      e._noTime ? 'DTEND;VALUE=DATE:' + icsDate(new Date(e._start.getTime() + 24 * 3600e3)).slice(0, 8) : 'DTEND;TZID=Europe/Berlin:' + icsDate(e._end),
       'SUMMARY:' + icsEscape(e.name),
       'LOCATION:' + icsEscape(location),
       'DESCRIPTION:' + icsEscape(desc.join('\n\n'))

@@ -2,13 +2,14 @@
 
 A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach and Hanau, in the style of a wall of 90s rave flyers.
 
-> **Version 1 uses example data.** Every event in `data/events.json` is made up (`"example": true`). The clubs are real, the events and artists are not. Real events come with the daily research run.
+> **Real events.** Every event in `data/events.json` comes from a real source, linked in `sourceUrl`. The first research pass was done on 10 December 2026. Where to look for new events is listed in `data/sources.json`.
 
 ## What is in this folder
 
 | File | What it is | Do you need to touch it? |
 | --- | --- | --- |
 | `data/events.json` | **All events.** The only file that changes day to day. | Yes, this is where events live |
+| `data/sources.json` | **Where to look for events:** calendars, clubs and crews, with notes on how to read each one | When you find a new source |
 | `index.html` | The page itself | Rarely |
 | `assets/style.css` | The look: colours, fonts, flyer style | Only to change the design |
 | `assets/app.js` | Filters, language switch, detail view, genre names and colours | Rarely |
@@ -45,7 +46,8 @@ Open `data/events.json` on GitHub, click the pencil icon, and copy an existing e
 Rules:
 
 - **id**: unique, lowercase, only letters, numbers and `-`. Date plus name works well.
-- **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional.
+- **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional. If the club has not said when it starts, write only the date (`2027-01-22`); the site then shows "Uhrzeit folgt".
+- **address** and **promoter** (optional): street address for the map link, and who runs the night.
 - **genres**: one or more genre ids, lowercase with `-` between words. The first one sets the flyer colour. The site knows `techno`, `house`, `dnb`, `hardtechno`, `trance`, `bass` and `other`, but any new genre works too (see below).
 - **price**: a number in euros, `0` for free entry, or `null` if unknown. `priceNote` (optional) is shown instead, for things like "Spende" or "VVK / AK".
 - **secretLocation** (optional): `true` hides the map link. Add a `locationNote` like "Adresse per Telegram".

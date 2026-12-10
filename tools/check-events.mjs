@@ -39,7 +39,7 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   if (e.id && ids.has(e.id)) problems.push(`${where}: id is used twice`);
   if (e.id) ids.add(e.id);
   if (e.id && !/^[a-z0-9-]+$/.test(e.id)) problems.push(`${where}: id may only use a-z, 0-9 and -`);
-  if (e.start && !DATE_TIME.test(e.start)) problems.push(`${where}: "start" must look like 2026-12-31T23:00`);
+  if (e.start && !DATE_TIME.test(e.start) && !DATE.test(e.start)) problems.push(`${where}: "start" must look like 2026-12-31T23:00 (or just 2026-12-31 if the time is not known yet)`);
   if (e.end && !DATE_TIME.test(e.end)) problems.push(`${where}: "end" must look like 2027-01-01T06:00`);
   if (e.start && e.end && e.end <= e.start) problems.push(`${where}: "end" is before "start"`);
   if (e.genres && (!Array.isArray(e.genres) || !e.genres.length)) problems.push(`${where}: "genres" must be a list with at least one genre`);
