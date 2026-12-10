@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-10",
-  "note": "Echte Events aus der ersten Recherche am 10.12.2026. Jedes Event hat eine Quelle (sourceUrl). Quellenliste: data/sources.json.",
+  "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
       "de": "Psytrance",
@@ -32,7 +32,7 @@
         "Quest"
       ],
       "description": "Robert Johnson: Dorian Paic und Ricardo Villalobos. Im Neu!: Konstantin b2b Mimi und Quest. Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -47,7 +47,7 @@
       ],
       "lineup": [],
       "description": "Aftershow-Party nach dem Konzert von Conny & Liser. Startzeit steht nicht auf der Website.",
-      "sourceName": "Hafen 2 (Website)",
+      "sourceName": "Hafen 2",
       "sourceUrl": "https://www.hafen2.net/",
       "lastChecked": "2026-12-10"
     },
@@ -79,9 +79,8 @@
       ],
       "price": 19,
       "description": "Letzte Ausgabe der Reihe in diesem Jahr, alle Line-ups des Jahres auf einem Floor.",
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/tanz-in-frankfurt-5/248488/channel/tokonoma",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2575870",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/tanz-in-frankfurt-5/248488",
       "lastChecked": "2026-12-10"
     },
     {
@@ -101,8 +100,8 @@
         "Merna"
       ],
       "description": "Tech House und Deep House.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2602040",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2602040",
       "lastChecked": "2026-12-10"
     },
     {
@@ -124,9 +123,8 @@
       ],
       "promoter": "We Are Together Frankfurt",
       "description": "Techno-Nacht im Adam Riese.",
-      "ticketUrl": "https://ra.co/events/2523879",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2523879",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/bcco-x-faster-w-future-666/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -153,9 +151,8 @@
       "price": 12,
       "priceNote": "12–22 €",
       "promoter": "UPFFM",
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/hypertrance-6/251364/channel/hypertrance",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2581340",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hypertrance-10/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -173,8 +170,8 @@
       "price": 20,
       "promoter": "Atelier Obskur",
       "description": "Winterliche Nacht mit Techno, Tech House und Performances. Line-up noch nicht bekannt.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2575767",
+      "sourceName": "Atelier Obskur (Veranstalter)",
+      "sourceUrl": "https://www.atelier-obskur.de/next-naschen",
       "lastChecked": "2026-12-10"
     },
     {
@@ -205,29 +202,8 @@
       "priceNote": "ab 18 €",
       "promoter": "HELIX",
       "description": "Zwei Floors: Trance und Electro-Punk im Mainfloor, Hard Techno im Bürro.",
-      "ticketUrl": "https://xceed.me/de/mainz/event/helix-x-altes-postlager-mainz-w-dj-dreckisch-kalte-liebe-paracek-more/232678",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2509084",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-11-licvid-6-years",
-      "name": "6 Years Licvid Anniversary",
-      "start": "2026-12-11T23:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "hardtechno",
-        "techno"
-      ],
-      "lineup": [
-        "Joanna Coelho",
-        "Andrenalin",
-        "Reussidi"
-      ],
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/6-years-licvid-anniversary-w-joanna-coelho-uvm/232505",
+      "sourceName": "HELIX (Veranstalter)",
+      "sourceUrl": "https://helixevents.de/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -248,7 +224,7 @@
       ],
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -269,7 +245,7 @@
         "Psyception Crew"
       ],
       "description": "Zwei Floors plus Secret Floor. Startzeit steht nicht auf der Website.",
-      "sourceName": "Schlosskeller (Website)",
+      "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
       "lastChecked": "2026-12-10"
     },
@@ -290,7 +266,7 @@
         "Yu Su"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -316,8 +292,8 @@
       "priceNote": "Eintritt frei",
       "promoter": "rheinmaintechno",
       "description": "Nicht-kommerzielles Community-Event für die lokale Szene, Spenden willkommen. Läuft in der Box, dazu Winter-Bazaar im Kesselhaus.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2574039",
+      "sourceName": "Schlachthof Wiesbaden",
+      "sourceUrl": "https://schlachthof-wiesbaden.de/events/tacheles-dez-2026",
       "lastChecked": "2026-12-10"
     },
     {
@@ -337,8 +313,8 @@
         "multibliss"
       ],
       "ticketUrl": "https://pracht.ticket.io/ZDnFuN0Q/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599424",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2599424",
       "lastChecked": "2026-12-10"
     },
     {
@@ -357,8 +333,8 @@
       ],
       "promoter": "Dom Waits",
       "description": "UK Garage, 2-Step, Breakbeat, Grime, Bassline und 140. Einlass 19:30, DJs ab 22 Uhr.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2515861",
+      "sourceName": "Schick auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1134072009689846/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -376,8 +352,8 @@
       "price": 8,
       "priceNote": "8 € / ab 0 Uhr 10 €",
       "description": "Latin Tech, Trance, Drum & Bass und Funk mit DJs aus Mexiko, Brasilien und Deutschland. Nur Abendkasse.",
-      "sourceName": "regioactive",
-      "sourceUrl": "https://www.regioactive.de/party/equinox-kreativfabrik-wiesbaden-2026-12-12-t5F1gHc9Nz",
+      "sourceName": "Kreativfabrik",
+      "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/equinox-x-krea-3/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -404,8 +380,8 @@
       "price": 20,
       "promoter": "WE ARE ONE",
       "ticketUrl": "https://weeztix.shop/nf8x5tfq",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2456470",
+      "sourceName": "MTW",
+      "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-w-poltergst/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -435,31 +411,8 @@
       "promoter": "Colours Frankfurt",
       "description": "Letzte COLOURS des Jahres auf drei Floors, dazu eine Makina-, Hardtrance- und Happy-Hardcore-Nacht im Café.",
       "ticketUrl": "https://colours-frankfurt.stgdts.com/events/colours-with-woodkin-live-ozzy-riot-rachel-raw-tanzhaus-west-20261212-jOCTV",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2581496",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-12-quimera-release-party",
-      "name": "Quimera Release Party",
-      "start": "2026-12-12T23:00",
-      "end": "2026-12-13T06:30",
-      "city": "Mainz",
-      "venue": "Dorett",
-      "address": "Zanggasse 36",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Vnek",
-        "Sebastián Moreno",
-        "Larisaa b2b Juan Diego Drouet"
-      ],
-      "price": 5,
-      "promoter": "Quimera",
-      "description": "Deep, Minimal und Progressive House.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2590665",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-39/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -478,9 +431,26 @@
       "price": 17,
       "priceNote": "ab 17 €",
       "description": "Techno mit Klaudia Gawlas und lokalen DJs.",
-      "ticketUrl": "https://xceed.me/de/mainz/event/klaudia-gawlas-2/249305",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/klaudia-gawlas-2/249305",
+      "sourceName": "Bellini auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/2476468346212864/",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "2026-12-12-neelix-friends",
+      "name": "Neelix & Friends Showcase",
+      "start": "2026-12-12T23:00",
+      "city": "Frankfurt",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
+      "genres": [
+        "psytrance"
+      ],
+      "lineup": [
+        "Neelix"
+      ],
+      "description": "Weitere Acts folgen.",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/neelix-2026",
       "lastChecked": "2026-12-10"
     },
     {
@@ -502,9 +472,8 @@
         "Felix Reifenberg"
       ],
       "price": 15,
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/circle-x-tresydos-1/251970/channel/tokonoma",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599505",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/circle-x-tresydos-1/251970",
       "lastChecked": "2026-12-10"
     },
     {
@@ -528,7 +497,7 @@
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
       "description": "Winter-Ausgabe der Drum & Bass-Reihe mit der ganzen PRESTO-Crew und Gast Surreal.",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -551,8 +520,8 @@
         "NØAH"
       ],
       "description": "Feierabend-Clubnacht mit Groove, Tech House und Melodic House.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2603120",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2603120",
       "lastChecked": "2026-12-10"
     },
     {
@@ -577,29 +546,8 @@
         "Quelza"
       ],
       "description": "Drei Räume: Robert Johnson, Neu! und MTW. Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-18-hgich-t-acid-aftershow",
-      "name": "HGich.T Live + Acid Aftershow",
-      "start": "2026-12-18T21:00",
-      "city": "Frankfurt",
-      "venue": "Das Bett",
-      "address": "Schmidtstraße 12",
-      "genres": [
-        "other",
-        "techno"
-      ],
-      "lineup": [
-        "HGich.T"
-      ],
-      "price": 31.8,
-      "priceNote": "ab 31,80 €",
-      "description": "Konzert zur 30-Jahre-Tour, danach Acid-Aftershow. Einlass 20 Uhr.",
-      "sourceName": "mvp.de",
-      "sourceUrl": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/hgich-t-live-acid-aftershow-30-jahre-tour-das-bett/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -619,8 +567,8 @@
         "Momo"
       ],
       "description": "Tech House und Minimal, erste Ausgabe der Reihe.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2603143",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2603143",
       "lastChecked": "2026-12-10"
     },
     {
@@ -652,56 +600,46 @@
       "promoter": "Eddytude",
       "description": "Techno, Trance und Bounce.",
       "ticketUrl": "https://eddytude.ticket.io/wNdCUHve/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2563217",
+      "sourceName": "Eddytude & Friends (Veranstalter)",
+      "sourceUrl": "https://eddytude.ticket.io/wNdCUHve/",
       "lastChecked": "2026-12-10"
     },
     {
-      "id": "2026-12-18-casperon-lowlight",
-      "name": "CASPERON × LOWLIGHT COLLECTIVE",
+      "id": "2026-12-18-hard-bock-drauf",
+      "name": "HARD BOCK DRAUF invites Airport & Bloodmoon",
       "start": "2026-12-18T23:00",
-      "end": "2026-12-19T08:00",
       "city": "Frankfurt",
-      "venue": "Four Snacks Club",
-      "address": "Neue Mainzer Straße 24",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Rendher",
-        "Chris Di Perri",
-        "Neo Klang",
-        "Secret Guest"
-      ],
-      "priceNote": "Abendkasse",
-      "description": "Tech House und Minimal.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2596045",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-18-more-roof",
-      "name": "MORE. @ Roof Mainz",
-      "start": "2026-12-18T23:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
       "genres": [
         "hardtechno"
       ],
-      "lineup": [],
-      "price": 16.88,
-      "priceNote": "ab 16,88 €",
-      "description": "Bounce und Hard Techno.",
-      "sourceName": "mvp.de",
-      "sourceUrl": "https://www.mvp.de/mainz/veranstaltungen/more-roofmainz/",
+      "lineup": [
+        "Luke Madness",
+        "Riot Shift",
+        "SVN*K",
+        "DeGuzman b2b The Belgian Stallion",
+        "Cassa Cristano",
+        "DARO",
+        "Greekz b2b Josh Yob.",
+        "Kole",
+        "Lillivee",
+        "Marcare",
+        "Paranormila",
+        "Jazzmin b2b Vany",
+        "Totmatot b2b Naturtalent",
+        "UNRUH b2b Scar"
+      ],
+      "description": "Letzte Hard-Bock-Drauf-Nacht 2026, Gäste aus Würzburg, Bloodmoon übernimmt das Café.",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
       "lastChecked": "2026-12-10"
     },
     {
       "id": "2026-12-18-circle",
       "name": "Circle",
       "start": "2026-12-18T23:59",
-      "end": "2026-12-19T09:00",
+      "end": "2026-12-19T08:00",
       "city": "Frankfurt",
       "venue": "Tokonoma Club",
       "address": "Gutleutstraße 320",
@@ -715,9 +653,8 @@
         "Olsvangèr"
       ],
       "price": 15,
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/circle-45/253318/channel/tokonoma",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599509",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/circle-45/253318",
       "lastChecked": "2026-12-10"
     },
     {
@@ -742,7 +679,7 @@
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
       "description": "Nur Live-Performances mit elektronischer Hardware.",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -757,7 +694,7 @@
       ],
       "lineup": [],
       "description": "Die letzte Ausgabe: Groovy Driving Techno im Mainfloor, Maschinentechno auf dem Secret Floor. Startzeit steht nicht auf der Website.",
-      "sourceName": "Schlosskeller (Website)",
+      "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
       "lastChecked": "2026-12-10"
     },
@@ -777,8 +714,24 @@
         "Thomas Hammann"
       ],
       "description": "All night long. Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "2026-12-19-pure-psy-sangoma-night",
+      "name": "P.U.R.E. Psy Sangoma Night",
+      "start": "2026-12-19",
+      "city": "Offenbach",
+      "venue": "MTW",
+      "address": "Nordring 131",
+      "genres": [
+        "psytrance"
+      ],
+      "description": "Psytrance-Nacht. Weitere Infos folgen, Startzeit steht noch nicht auf der Website.",
+      "sourceName": "MTW",
+      "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
+      "lineup": [],
       "lastChecked": "2026-12-10"
     },
     {
@@ -797,8 +750,7 @@
       ],
       "price": 12,
       "description": "Electro House und Indie Dance, früh am Abend.",
-      "ticketUrl": "https://t.rausgegangen.de/tickets/early-clubbing-i-electronic-memories",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -819,50 +771,8 @@
         "Ms. Romanow"
       ],
       "description": "Ab 21.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2600357",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-19-tormentum-ruffneck",
-      "name": "4 Years of Tormentum w/ RUFFNECK",
-      "start": "2026-12-19T22:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "hardcore"
-      ],
-      "lineup": [
-        "Ruffneck"
-      ],
-      "price": 25,
-      "priceNote": "ab 25 €",
-      "description": "Hardcore, Hardstyle und Uptempo.",
-      "ticketUrl": "https://xceed.me/de/mainz/event/4-years-of-tormentum-w-ruffneck/246221",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/4-years-of-tormentum-w-ruffneck/246221",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-19-tng-bday-bash",
-      "name": "1 Year Anniversary – TNG Bday Bash",
-      "start": "2026-12-19T22:00",
-      "city": "Mainz",
-      "venue": "Bellini Club",
-      "genres": [
-        "hardtechno"
-      ],
-      "lineup": [
-        "Totmatot",
-        "Str0key",
-        "TFA"
-      ],
-      "price": 5,
-      "priceNote": "ab 5 €",
-      "description": "Bounce, Hard Techno und Schranz.",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/1-year-anniversary-tng-bday-bash/252436",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2600357",
       "lastChecked": "2026-12-10"
     },
     {
@@ -880,7 +790,7 @@
       ],
       "priceNote": "ausverkauft",
       "description": "Disco-Klassiker und House.",
-      "sourceName": "Centralstation (Website)",
+      "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/",
       "lastChecked": "2026-12-10"
     },
@@ -904,8 +814,8 @@
       ],
       "promoter": "We Are Together Frankfurt",
       "ticketUrl": "https://watxheat069.ticket.io/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2523883",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-x-schranz-sesh-w-neon-graveyard-nachtigaller/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -939,8 +849,8 @@
       "promoter": "WE ARE ONE",
       "description": "4 Floors auf 3 Etagen.",
       "ticketUrl": "https://weeztix.shop/bsq74zzd",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2526769",
+      "sourceName": "WE ARE ONE (Veranstalter)",
+      "sourceUrl": "https://www.weareonekollektiv.de/tickets",
       "lastChecked": "2026-12-10"
     },
     {
@@ -967,8 +877,8 @@
         "Oriental Tropical"
       ],
       "description": "Berliner und Frankfurter Club-Sound, dazu Downtempo im Café.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2575720",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-26/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -989,9 +899,8 @@
         "SAFA"
       ],
       "price": 25,
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/slpfnk-x-tokonoma/250370/channel/tokonoma",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599525",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/slpfnk-x-tokonoma/250370",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1012,7 +921,7 @@
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
       "description": "Global Club, Breakbeat und Booty Bass.",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1034,7 +943,7 @@
         "Stella Zekri"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1056,8 +965,8 @@
         "Musti Nero",
         "Neo Klang"
       ],
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2600514",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2600514",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1089,8 +998,8 @@
       "promoter": "Kollektiv Fünfsinn",
       "description": "Traditioneller Weihnachts-Rave im Kesselhaus auf zwei Floors: Techno, Groove und Bouncy Trance.",
       "ticketUrl": "https://schlachthofwiesbaden.ticket.io/mKc8l3w2/fnskzf/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2557364",
+      "sourceName": "Schlachthof Wiesbaden",
+      "sourceUrl": "https://schlachthof-wiesbaden.de/events/k5-xmas-2026",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1110,7 +1019,7 @@
         "Cinthie"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1142,8 +1051,8 @@
       "promoter": "MOVE",
       "description": "16. Weihnachtsparty der MOVE-Crew: Techno und Tech House auf drei Floors.",
       "ticketUrl": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2593488",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/move-52/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1162,8 +1071,8 @@
         "Benja Asima",
         "Clavia."
       ],
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2603963",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2603963",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1182,8 +1091,8 @@
         "MAKL"
       ],
       "price": 15,
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599537",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/circle-winter-bloom-1/253317",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1204,7 +1113,7 @@
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
       "description": "Groove, Speedhouse und Hardhouse.",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1225,31 +1134,25 @@
         "Porco Rosso"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
     {
-      "id": "2026-12-26-laut-karotte",
-      "name": "LAUT mit Karotte",
-      "start": "2026-12-26T22:00",
-      "end": "2026-12-27T05:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
+      "id": "2026-12-26-meihtnachten",
+      "name": "MEIHTNACHTEN 26 & VIPER XXL Birthday",
+      "start": "2026-12-26",
+      "city": "Offenbach",
+      "venue": "MTW",
+      "address": "Nordring 131",
       "genres": [
-        "techno",
-        "house"
+        "hardtechno",
+        "techno"
       ],
-      "lineup": [
-        "Karotte",
-        "Frau Laura",
-        "Ginger"
-      ],
-      "price": 18,
-      "description": "Frankfurter Urgestein Karotte zwischen House und Techno.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2591204",
+      "description": "Dark Techno und Schranz in einer Nacht. Line-up wird noch bekannt gegeben, Startzeit steht noch nicht auf der Website.",
+      "sourceName": "MTW",
+      "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
+      "lineup": [],
       "lastChecked": "2026-12-10"
     },
     {
@@ -1268,8 +1171,24 @@
         "NØAH",
         "neeko"
       ],
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2600382",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2600382",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "2026-12-26-in-to-hard",
+      "name": "IN TO HARD",
+      "start": "2026-12-26T22:00",
+      "end": "2026-12-27T07:00",
+      "city": "Mainz",
+      "venue": "Bellini Club",
+      "genres": [
+        "hardtechno"
+      ],
+      "description": "„Weihnachten war gestern, jetzt wird’s hart!“ Line-up steht noch nicht auf der Seite.",
+      "sourceName": "Bellini auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
+      "lineup": [],
       "lastChecked": "2026-12-10"
     },
     {
@@ -1278,8 +1197,8 @@
       "start": "2026-12-26T23:00",
       "end": "2026-12-27T06:00",
       "city": "Frankfurt",
-      "venue": "Zoom Club",
-      "address": "Brönnerstraße 5-9",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
       "genres": [
         "trance",
         "techno"
@@ -1292,8 +1211,8 @@
       ],
       "promoter": "We Are Together Frankfurt",
       "ticketUrl": "https://watxheat069.ticket.io/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2523882",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/heat-x-sesh-seasonclosing-2026",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1328,31 +1247,25 @@
       "priceNote": "ab 15 €",
       "promoter": "DeGuzman",
       "description": "Jährliche Charity-Nacht, ein Teil der Einnahmen geht an krebskranke Kinder.",
-      "ticketUrl": "https://xceed.me/de/mainz/event/rough-cure-charity-under-the-mistletoe-w-b2bs-specials/251998",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2596830",
+      "sourceName": "ROOF 175 auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1104358079323469/",
       "lastChecked": "2026-12-10"
     },
     {
-      "id": "2026-12-26-buerro-robert-dietz",
-      "name": "Bürro w/ Robert Dietz, Etiennette, Jonas Köksal",
-      "start": "2026-12-26T23:59",
-      "city": "Mainz",
-      "venue": "Bürro",
+      "id": "2026-12-26-kabinett-der-kuriositaeten",
+      "name": "Kabinett der Kuriositäten",
+      "start": "2026-12-26T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
       "genres": [
         "house",
         "techno"
       ],
-      "lineup": [
-        "Robert Dietz",
-        "Etiennette",
-        "Jonas Köksal"
-      ],
-      "price": 12,
-      "priceNote": "ab 12 €",
-      "ticketUrl": "https://xceed.me/de/mainz/event/burro-w-robert-diez-etiennette-jonas-koksal/254742",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/burro-w-robert-diez-etiennette-jonas-koksal/254742",
+      "description": "Vier Floors mit Kunstinstallationen und Performances. Ab 21, Dresscode beachten.",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/kabinett-der-kuriositaten-7/",
+      "lineup": [],
       "lastChecked": "2026-12-10"
     },
     {
@@ -1373,7 +1286,7 @@
       ],
       "price": 12,
       "priceNote": "12 € / Studierende 7 €",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1394,7 +1307,7 @@
         "Inkasso b2b ZSZS"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1415,8 +1328,8 @@
       "promoter": "WE ARE ONE",
       "description": "Silvester im MTW. Line-up noch nicht bekannt.",
       "ticketUrl": "https://www.weareonekollektiv.de/tickets",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2540124",
+      "sourceName": "MTW",
+      "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1451,9 +1364,8 @@
         "VIPEOUT"
       ],
       "description": "Vier Floors mit den Crews von Tanzhaus, LUCID und KONKRETE: Techno, House, Hardgroove, Bounce, Trance und Drum & Bass.",
-      "ticketUrl": "https://www.tanzhaus-west.de",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2582449",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1474,8 +1386,8 @@
         "Ms. Romanow"
       ],
       "description": "Ab 21.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2600428",
+      "sourceName": "Pracht",
+      "sourceUrl": "https://pracht.bar/event/2600428",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1490,8 +1402,8 @@
       "lineup": [],
       "price": 13,
       "priceNote": "ab 13 €",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/silvesterrave-1/250918",
+      "sourceName": "Bellini auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1511,66 +1423,8 @@
       ],
       "price": 40,
       "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://ra.co/events/2537892",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2537892",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-31-roof-newyear",
-      "name": "Roof.NewYear",
-      "start": "2026-12-31T23:00",
-      "end": "2027-01-01T07:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "techno",
-        "trance"
-      ],
-      "lineup": [
-        "DeGuzman b2b Daro",
-        "Nomi b2b Totmatot",
-        "Fratello b2b Rizzy",
-        "Jaden Brown b2b Ryukuyu"
-      ],
-      "price": 15,
-      "ticketUrl": "https://xceed.me/de/mainz/event/roofnewyear-w-deguzman-b2b-daro-nomi-b2b-totmatot-fratello-b2b-rizzy-jaden-brown-b2b-ryukuyu/214747",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/roofnewyear-w-deguzman-b2b-daro-nomi-b2b-totmatot-fratello-b2b-rizzy-jaden-brown-b2b-ryukuyu/214747",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2026-12-31-bambam-bad-boys-club",
-      "name": "BAMBAM On The Run x Bad Boys Club",
-      "start": "2026-12-31T23:59",
-      "end": "2027-01-01T12:00",
-      "city": "Frankfurt",
-      "venue": "K39",
-      "address": "Kaiserstraße 39",
-      "genres": [
-        "techno",
-        "house"
-      ],
-      "lineup": [
-        "Gregor Tresher",
-        "Chris Wood",
-        "Joe Arabica",
-        "Juan Manuel",
-        "Musti Nero",
-        "Max Reggiannini",
-        "monsieur vide",
-        "Meat",
-        "INAN BATMAN",
-        "gianluca",
-        "el mar",
-        "anil",
-        "Merissa Mahilaa",
-        "shahab"
-      ],
-      "price": 20,
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2586283",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1594,7 +1448,7 @@
       "price": 12,
       "priceNote": "12 € (nur AK)",
       "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
-      "sourceName": "Silbergold (Website)",
+      "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1617,7 +1471,7 @@
       "price": 19,
       "priceNote": "VVK 19–25 €",
       "description": "Drei Floors: Hits in der Halle, bouncy Techno, Groove und House vom R1-Kollektiv in Kesselhaus und Box. Einlass 0:30 Uhr.",
-      "sourceName": "Schlachthof Wiesbaden (Website)",
+      "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
       "lastChecked": "2026-12-10"
     },
@@ -1625,7 +1479,7 @@
       "id": "2027-01-01-circle-final-cut",
       "name": "(NYE) Circle: Final Cut",
       "start": "2027-01-01T01:00",
-      "end": "2027-01-01T12:30",
+      "end": "2027-01-01T12:00",
       "city": "Frankfurt",
       "venue": "Tokonoma Club",
       "address": "Gutleutstraße 320",
@@ -1640,51 +1494,8 @@
         "Cryptofauna"
       ],
       "price": 27,
-      "ticketUrl": "https://xceed.me/en/frankfurt/event/nye-circle-final-cut-1/244439/channel/tokonoma",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2599545",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2027-01-02-kurioses-beben-hello-2027",
-      "name": "Kurioses Beben – Hello 2027",
-      "start": "2027-01-02T22:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "hardtechno",
-        "techno"
-      ],
-      "lineup": [],
-      "price": 6,
-      "priceNote": "ab 6 €",
-      "description": "Hard Techno, Techno und Hardgroove.",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/kurioses-beben-hello-2027/251214",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2027-01-08-endless-energy-rave-001",
-      "name": "endless energy Rave 001",
-      "start": "2027-01-08T23:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "techno",
-        "hardtechno"
-      ],
-      "lineup": [
-        "Andrenalin",
-        "ZÖ",
-        "Eastwood"
-      ],
-      "price": 15,
-      "priceNote": "ab 15 €",
-      "description": "Techno, Hardgroove und Schranz.",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/endless-energy-rave-001/250972",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1706,32 +1517,8 @@
       "priceNote": "frei bis 0 Uhr",
       "promoter": "Dom Waits",
       "description": "Melodic, Tech Trance und Hard Techno. Line-up folgt auf Instagram.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2514648",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2027-01-09-der-gebrochene-samstag",
-      "name": "Der Gebrochene Samstag",
-      "start": "2027-01-09T23:00",
-      "end": "2027-01-10T04:00",
-      "city": "Mainz",
-      "venue": "Beben",
-      "address": "Hintere Bleiche 8",
-      "genres": [
-        "dnb"
-      ],
-      "lineup": [
-        "Flatline",
-        "Tigger",
-        "Nicolas Dorwig"
-      ],
-      "price": 0,
-      "priceNote": "frei bis 0 Uhr",
-      "promoter": "Dom Waits",
-      "description": "Drum & Bass und Jungle, Ableger vom Wiesbadener „Gebrochenen Freitag“.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2511631",
+      "sourceName": "Beben auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/2543480649504982/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1751,8 +1538,30 @@
         "Smickey & Bilderberger"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "2027-01-15-der-gebrochene-freitag",
+      "name": "Der Gebrochene Freitag",
+      "start": "2027-01-15T23:00",
+      "city": "Mainz",
+      "venue": "Beben",
+      "address": "Hintere Bleiche 8",
+      "genres": [
+        "dnb"
+      ],
+      "lineup": [
+        "Flatline",
+        "Tigger",
+        "Nicolas Dorwig"
+      ],
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr",
+      "description": "Drum & Bass mit Visuals, Mainzer Ausgabe der Reihe aus der Kreativfabrik. Volles Line-up auf Instagram @dergebrochenefreitag.",
+      "sourceName": "Beben auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/2105198326731800/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1772,7 +1581,7 @@
         "BEATCHBOYBEN"
       ],
       "description": "Queerer Rave auf zwei Floors. Startzeit steht nicht auf der Website.",
-      "sourceName": "Schlosskeller (Website)",
+      "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1806,8 +1615,8 @@
       ],
       "promoter": "Colours Frankfurt",
       "description": "Geburtstag auf drei Floors, von groovy House bis zu schnelleren Sounds.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2603045",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/programm/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1826,7 +1635,7 @@
         "JAMIIE"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1842,7 +1651,7 @@
       ],
       "lineup": [],
       "description": "Zwei Floors: Drum & Bass und Techno. Startzeit steht nicht auf der Website.",
-      "sourceName": "Schlosskeller (Website)",
+      "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
       "lastChecked": "2026-12-10"
     },
@@ -1859,18 +1668,18 @@
       "price": 8,
       "priceNote": "ab 8 €",
       "description": "„Zwei Zeiten. Ein Beat.“ Techno und Bounce.",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/mainz/event/past-future-techno-party-zwei-zeiten-ein-beat/255090",
+      "sourceName": "Bellini auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/29330977653197114/",
       "lastChecked": "2026-12-10"
     },
     {
       "id": "2027-01-23-heat-harder-night",
-      "name": "Heat Harder Night",
+      "name": "Heat Season Opening 2027",
       "start": "2027-01-23T23:00",
       "end": "2027-01-24T06:30",
       "city": "Frankfurt",
-      "venue": "Zoom Club",
-      "address": "Brönnerstraße 5-9",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
       "genres": [
         "hardtechno",
         "techno"
@@ -1885,8 +1694,8 @@
       "promoter": "We Are Together Frankfurt",
       "description": "Schranz, Hard Techno, Industrial und Trance.",
       "ticketUrl": "https://watxheat069.ticket.io/caueNkRm/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2588028",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/heat-seasonopening-2027",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1906,29 +1715,8 @@
         "q nani"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson (Website)",
+      "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "2027-01-29-london-groove",
-      "name": "London Groove",
-      "start": "2027-01-29T22:00",
-      "end": "2027-01-30T05:00",
-      "city": "Mainz",
-      "venue": "Schick",
-      "address": "Kaiserstraße 15",
-      "genres": [
-        "dnb",
-        "bass"
-      ],
-      "lineup": [
-        "Voynich & Guests"
-      ],
-      "promoter": "Dom Waits",
-      "description": "Britische Bassmusik mit 130, 140 und 170 BPM: Garage, Breaks und Drum & Bass. Einlass 19:30, DJs ab 22 Uhr.",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2528487",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1948,8 +1736,8 @@
       ],
       "promoter": "We Are Together Frankfurt",
       "ticketUrl": "https://watxheat069.ticket.io/",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2523885",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-schranz-sesh-seasonopening-2027-w-vendex/",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1958,8 +1746,8 @@
       "start": "2027-01-30T23:00",
       "end": "2027-01-31T06:00",
       "city": "Frankfurt",
-      "venue": "Zoom Club",
-      "address": "Brönnerstraße 5-9",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
       "genres": [
         "techno"
       ],
@@ -1970,9 +1758,8 @@
       ],
       "price": 37,
       "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://ra.co/events/2583162",
-      "sourceName": "Resident Advisor",
-      "sourceUrl": "https://ra.co/events/2583162",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-heat-x-dj-torke-lokimitdermaske-hardwick",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1990,8 +1777,28 @@
       "price": 7,
       "priceNote": "ab 7 €",
       "description": "Line-up noch nicht bekannt.",
-      "sourceName": "Xceed",
-      "sourceUrl": "https://xceed.me/de/frankfurt/event/circle-46/255886",
+      "sourceName": "Tokonoma",
+      "sourceUrl": "https://www.tokonoma.club/#/event/circle-46/255886",
+      "lastChecked": "2026-12-10",
+      "end": "2027-01-31T09:00"
+    },
+    {
+      "id": "2027-02-20-dnbaddies",
+      "name": "DnBaddies",
+      "start": "2027-02-20T23:00",
+      "city": "Mainz",
+      "venue": "Beben",
+      "address": "Hintere Bleiche 8",
+      "genres": [
+        "dnb"
+      ],
+      "promoter": "DnBaddies",
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr",
+      "description": "FLINTA*-Kollektiv für Drum & Bass, von deep und rollend bis harte Breaks. Line-up auf Instagram @dnbaddies.crew.",
+      "sourceName": "Beben auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1571453091283124/",
+      "lineup": [],
       "lastChecked": "2026-12-10"
     }
   ]

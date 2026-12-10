@@ -2,7 +2,7 @@
 
 A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach and Hanau, in the style of a wall of 90s rave flyers.
 
-> **Real events.** Every event in `data/events.json` comes from a real source, linked in `sourceUrl`. The first research pass was done on 10 December 2026. Where to look for new events is listed in `data/sources.json`.
+> **Real events.** Every event in `data/events.json` is announced by the club or the organizer themselves, linked in `sourceUrl`. The first research pass was done on 10 December 2026. Where to look for new events is listed in `data/sources.json`.
 
 ## What is in this folder
 
@@ -37,13 +37,17 @@ Open `data/events.json` on GitHub, click the pencil icon, and copy an existing e
   "priceNote": "VVK 10 € / AK 12 €",
   "description": "One or two sentences.",
   "ticketUrl": "https://…",
-  "sourceName": "Instagram @crewname",
-  "sourceUrl": "https://…",
+  "sourceName": "Haus Mainusch",
+  "sourceUrl": "https://haus-mainusch.de/…",
   "lastChecked": "2027-01-20"
 }
 ```
 
 Rules:
+
+- **Only events the venue or organizer lists themselves.** An event goes in only if the club or the organizer announces it on their own website or their own Instagram or Facebook page. If it is **only** on third-party sites like ra.co, regioactive, Xceed, mvp.de or rausgegangen, leave it out. Those sites are fine for finding events, then check the club or organizer.
+- **sourceUrl: the venue's or organizer's own page that lists the event**, best the club website page for that night. If the club has no website or doesn't list it, use the organizer's website; otherwise the event on the club's or organizer's Facebook or Instagram. **Never link third-party sites.** `data/sources.json` has the right link for each club.
+- **ticketUrl** (optional): only the venue's or organizer's own ticket shop.
 
 - **id**: unique, lowercase, only letters, numbers and `-`. Date plus name works well.
 - **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional. If the club has not said when it starts, write only the date (`2027-01-22`); the site then shows "Uhrzeit folgt".

@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-10",
-  "about": "Where to look for events. Used by hand now and by the daily research run later. howToRead: ra = Resident Advisor event or club page, xceed = Xceed (needs a browser), browser = website needs a real browser, fetch = a plain download works, club-site = listed on the club website, calendar = only found through a calendar, unknown = not tried yet. status: ok, nothing-found, not-read (tried, failed), not-checked.",
+  "linkRule": "Rules from David (10.12.2026). 1) KEEP an event only if the venue or the organizer lists it themselves: on their own website, or on their own Instagram or Facebook page. If an event is ONLY on third-party sites (ra.co, regioactive, Xceed, mvp.de, rausgegangen, Drop The Bass, technoairlines...), leave it out. Those sites may only be used to FIND events, then check the venue or organizer. 2) LINK (sourceUrl) the page that lists the event: best the venue website page for that night; if the venue has no website or does not list it, the organizer website; else the event on the venue or organizer Facebook/Instagram. Never a third-party site. 3) ticketUrl: only the venue or organizer own ticket shop (e.g. their own ticket.io page), never RA, Xceed or rausgegangen. The url of each club is its own page. A crew url on ra.co or xceed is only a place to find nights, never a link for the site.",
+  "about": "Where to look for events. Used by hand now and by the daily research run later. howToRead: ra = Resident Advisor event or club page, xceed = Xceed (needs a browser), browser = website needs a real browser, fetch = a plain download works, club-site = listed on the club or crew website, fb = Facebook events page (readable without login), calendar = only found through a calendar, unknown = not tried yet. status: ok, nothing-found, not-read (tried, failed), not-checked, no-own-link.",
   "calendars": [
     {
       "name": "Resident Advisor – Frankfurt",
@@ -165,11 +166,15 @@
     {
       "name": "schickung.de Partytipps",
       "type": "calendar",
-      "cities": [],
+      "cities": [
+        "Frankfurt",
+        "Offenbach",
+        "Mainz"
+      ],
       "url": "https://www.schickung.de",
-      "howToRead": "unknown",
-      "notes": "From the earlier lookup. Not checked yet.",
-      "status": "not-checked",
+      "howToRead": "browser",
+      "notes": "Techno and house party tips for Rhein-Main on the home page (for example MOMEM \"Friday Frequencies\"). Checked briefly on 10.12.2026, not yet read in full.",
+      "status": "ok",
       "lastChecked": "2026-12-10"
     },
     {
@@ -214,7 +219,7 @@
         "Offenbach"
       ],
       "url": "https://www.robert-johnson.de/",
-      "howToRead": "browser",
+      "howToRead": "club-site",
       "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131.",
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -225,9 +230,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://www.tanzhaus-west.de",
-      "howToRead": "ra",
-      "notes": "Well covered by RA. Hosts KONKRETE (DnB) floors.",
+      "url": "https://tanzhaus-west.de/programm/",
+      "howToRead": "club-site",
+      "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors.",
       "dnb": true,
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -238,9 +243,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/clubs/204097",
-      "howToRead": "ra",
-      "notes": "RA and Xceed.",
+      "url": "https://www.tokonoma.club/#/events",
+      "howToRead": "browser",
+      "notes": "Own site with one page per night (#/event/...). Times on the own site can differ from RA: the own site wins.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -250,9 +255,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/clubs/280693",
-      "howToRead": "ra",
-      "notes": "Heat / We Are Together nights (techno, schranz, trance).",
+      "url": "https://www.adamriesefrankfurt.de/events",
+      "howToRead": "browser",
+      "notes": "Own events page was empty on 10.12.2026. Heat nights are on we-are-together.net, Eddytude nights on the Eddytude ticket.io shop.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -262,9 +267,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/clubs/99940",
-      "howToRead": "ra",
-      "notes": "House nights, several per week.",
+      "url": "https://pracht.bar/events",
+      "howToRead": "browser",
+      "notes": "House nights, several per week. Event pages are pracht.bar/event/<same number as on RA>. (barpracht.de no longer belongs to the club.)",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -274,21 +279,21 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/clubs/269977",
+      "url": "",
       "howToRead": "ra",
-      "notes": "",
-      "status": "ok",
+      "notes": "No own website and no working Instagram found (instagram.com/k39_club does not exist). Link the organizer website (WE ARE ONE, Atelier Obskur). Checked 10.12.2026: the BAMBAM x Bad Boys Club NYE night was only on third-party sites, so it is left out.",
+      "status": "no-own-link",
       "lastChecked": "2026-12-10"
     },
     {
-      "name": "Zoom Club",
+      "name": "ZOOM",
       "type": "club",
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/clubs/19068",
-      "howToRead": "ra",
-      "notes": "Mix of concerts, pop parties and Heat techno nights.",
+      "url": "https://zoomfrankfurt.com/programm",
+      "howToRead": "browser",
+      "notes": "Own program with one page per night. Address on the own site: Carl-Benz-Straße 21 (RA still shows Brönnerstraße). Mix of concerts, pop parties, Heat techno nights and psytrance.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -298,10 +303,10 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/events/2596045",
+      "url": "https://www.instagram.com/foursnacks.ffm",
       "howToRead": "ra",
-      "notes": "New club, Neue Mainzer Straße 24.",
-      "status": "ok",
+      "notes": "New club, Neue Mainzer Straße 24. No own website. Instagram needs a login, so nights could not be checked on 10.12.2026 (Casperon x Lowlight left out).",
+      "status": "not-read",
       "lastChecked": "2026-12-10"
     },
     {
@@ -310,10 +315,10 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/hgich-t-live-acid-aftershow-30-jahre-tour-das-bett/",
+      "url": "",
       "howToRead": "calendar",
-      "notes": "Own website not found yet (das-bett.de is a different company). Use mvp.de / regioactive.",
-      "status": "ok",
+      "notes": "Own website not found yet (das-bett.de is a different company). Its events are left out until an own link is found.",
+      "status": "no-own-link",
       "lastChecked": "2026-12-10"
     },
     {
@@ -371,9 +376,9 @@
       "cities": [
         "Offenbach"
       ],
-      "url": "https://ra.co/clubs/6527",
-      "howToRead": "ra",
-      "notes": "WE ARE ONE nights, Brave Events.",
+      "url": "https://www.mtwclub.de/programm-2/",
+      "howToRead": "club-site",
+      "notes": "One page per night. WE ARE ONE, Brave Events, psytrance, schranz.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -395,9 +400,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://xceed.me/de/mainz/events",
+      "url": "https://www.facebook.com/Roof175/events",
       "howToRead": "xceed",
-      "notes": "Rheinallee 175. Hard techno, trance, hardcore. Tickets on Xceed.",
+      "notes": "Rheinallee 175. No own website. The Facebook events page can be read without login. On 10.12.2026 it only listed rouGh cure (26.12.); the other ROOF nights were only on Xceed, so they are left out. Check again, more may appear.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -407,9 +412,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://xceed.me/de/mainz/events",
-      "howToRead": "xceed",
-      "notes": "Techno, hard techno. Tickets on Xceed.",
+      "url": "https://www.facebook.com/belliniclubmainz/events/",
+      "howToRead": "fb",
+      "notes": "No own website. The Facebook events page lists all nights and can be read without login. Link the single Facebook event.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -419,9 +424,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://ra.co/events/2509084",
-      "howToRead": "ra",
-      "notes": "Mombacher Straße 11-15. HELIX events.",
+      "url": "https://www.facebook.com/altespostlager/events",
+      "howToRead": "fb",
+      "notes": "Mombacher Straße 11-15. Bürro is its second floor. No own website. Facebook events page readable without login; HELIX nights also on helixevents.de. The Bürro night on 26.12. was not listed there, so it is left out.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -431,9 +436,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://ra.co/events/2515861",
-      "howToRead": "ra",
-      "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks).",
+      "url": "https://www.facebook.com/schick.mainz/events",
+      "howToRead": "fb",
+      "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks). No own website. Facebook events page readable without login (London Groove 29.01. was not listed yet on 10.12.2026).",
       "dnb": true,
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -444,9 +449,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://ra.co/events/2511631",
-      "howToRead": "ra",
-      "notes": "Hintere Bleiche 8. Dom Waits nights: Der Gebrochene Samstag (DnB/jungle), Technophil.",
+      "url": "https://www.facebook.com/beben.mainz/events",
+      "howToRead": "fb",
+      "notes": "Hintere Bleiche 8. No own website; its Linktree says all events are on Facebook (readable without login). DnB: Der Gebrochene Freitag, DnBaddies. Also Technophil.",
       "dnb": true,
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -457,9 +462,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://ra.co/events/2590665",
-      "howToRead": "ra",
-      "notes": "Zanggasse 36. Small house nights.",
+      "url": "https://dorett-mainz.blogspot.com/p/blog-page_1936.html",
+      "howToRead": "browser",
+      "notes": "Zanggasse 36. Small house nights. Own blog with a Google calendar, which was empty on 10.12.2026; Facebook events are old. Quimera night left out.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -505,8 +510,8 @@
       "cities": [
         "Wiesbaden"
       ],
-      "url": "https://www.regioactive.de/location/wiesbaden/kreativfabrik-wiesbaden-8h0KMtWTkQ.html",
-      "howToRead": "fetch",
+      "url": "https://kreativfabrik-wiesbaden.de/veranstaltungen/",
+      "howToRead": "browser",
       "notes": "Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here.",
       "dnb": true,
       "status": "ok",
@@ -596,7 +601,7 @@
       ],
       "url": "https://ra.co/events/2511631",
       "howToRead": "ra",
-      "notes": "Runs DnBaddies, Dirtline, London Groove, Der Gebrochene Samstag/Freitag and Technophil at Schick and Beben. Most important DnB/bass promoter in Mainz.",
+      "notes": "Runs DnBaddies, Dirtline, London Groove, Der Gebrochene Freitag and Technophil at Schick and Beben. Most important DnB/bass promoter in Mainz. Check the nights on the Schick and Beben Facebook events pages, or @dergebrochenefreitag / @dnbaddies.crew on Instagram.",
       "dnb": true,
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -686,9 +691,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://watxheat069.ticket.io/",
-      "howToRead": "ra",
-      "notes": "Heat nights at Adam Riese and Zoom (techno, schranz, trance).",
+      "url": "https://www.we-are-together.net/",
+      "howToRead": "club-site",
+      "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
@@ -736,8 +741,8 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://ra.co/events/2509084",
-      "howToRead": "ra",
+      "url": "https://helixevents.de/",
+      "howToRead": "club-site",
       "notes": "Trance and hard techno, Altes Postlager.",
       "status": "ok",
       "lastChecked": "2026-12-10"
@@ -808,9 +813,9 @@
       "cities": [
         "Frankfurt"
       ],
-      "url": "https://ra.co/events/2563217",
-      "howToRead": "ra",
-      "notes": "Techno, trance, bounce at Adam Riese.",
+      "url": "https://www.instagram.com/eddytudeandfriends",
+      "howToRead": "fb",
+      "notes": "Techno, trance, bounce at Adam Riese. Own ticket shop eddytude.ticket.io lists each night.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
