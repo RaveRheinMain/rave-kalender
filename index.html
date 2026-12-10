@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rave-Kalender Rhein-Main</title>
+  <meta name="description" content="Alle kommenden Raves und Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach und Hanau. Filter nach Genre, Stadt, Club und Datum.">
+  <meta name="theme-color" content="#0e0c12">
+  <meta property="og:title" content="Rave-Kalender Rhein-Main">
+  <meta property="og:description" content="Alle kommenden Raves im Rhein-Main-Gebiet, von der Clubnacht bis zum DIY-Rave.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e4ff1a' stroke='%23000' stroke-width='6'/%3E%3Cellipse cx='35' cy='38' rx='6' ry='11'/%3E%3Cellipse cx='65' cy='38' rx='6' ry='11'/%3E%3Cpath d='M24 58 Q50 86 76 58' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#events" data-i18n="skip">Zu den Events springen</a>
+
+  <header class="masthead">
+    <div class="tape" aria-hidden="true"><span class="tape-text" data-tape></span></div>
+
+    <div class="masthead-inner">
+      <svg class="smiley" viewBox="0 0 120 140" aria-hidden="true">
+        <path d="M60 6a54 54 0 1 1 0 108 54 54 0 0 1 0-108z" fill="#e4ff1a" stroke="#000" stroke-width="6"/>
+        <path d="M86 104c0 12 6 14 6 24a6 6 0 0 1-12 0c0-6 3-10 3-18M38 108c0 8 4 10 4 16a5 5 0 0 1-10 0c0-4 2-7 2-12" fill="#e4ff1a" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="42" cy="46" rx="7" ry="13"/>
+        <ellipse cx="78" cy="46" rx="7" ry="13"/>
+        <path d="M28 70q32 36 64 0" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+
+      <div class="masthead-text">
+        <h1 class="logo" data-text="Rave Kalender"><span>Rave</span> <span>Kalender</span></h1>
+        <p class="logo-sub">Rhein&#8209;Main</p>
+        <p class="tagline" data-i18n="tagline">Raves &amp; Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach &amp; Hanau</p>
+      </div>
+
+      <div class="masthead-side">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <p class="weekcount" id="weekcount" aria-live="polite"></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="example-banner" id="example-banner" hidden>
+    <p data-i18n="exampleBanner">Beispiel-Daten: Alle Events hier sind erfunden und zeigen nur, wie die Seite aussehen wird.</p>
+  </div>
+
+  <main>
+    <section class="controls" aria-labelledby="controls-title">
+      <h2 class="visually-hidden" id="controls-title" data-i18n="filterTitle">Filter</h2>
+
+      <div class="search-row">
+        <label class="visually-hidden" for="search" data-i18n="searchLabel">Suche</label>
+        <input type="search" id="search" autocomplete="off" placeholder="Suche: Event, Artist, Club …" data-i18n-placeholder="searchPlaceholder">
+      </div>
+
+      <div class="filter-row">
+        <h3 class="filter-label" id="genre-label" data-i18n="genre">Genre</h3>
+        <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
+      </div>
+
+      <div class="filter-row">
+        <h3 class="filter-label" id="city-label" data-i18n="city">Stadt</h3>
+        <div class="chips" id="city-chips" role="group" aria-labelledby="city-label"></div>
+      </div>
+
+      <div class="filter-row">
+        <h3 class="filter-label" id="when-label" data-i18n="when">Wann</h3>
+        <div class="chips" id="when-chips" role="group" aria-labelledby="when-label"></div>
+      </div>
+
+      <div class="filter-row range-row" id="range-row" hidden>
+        <label><span data-i18n="from">Von</span> <input type="date" id="date-from"></label>
+        <label><span data-i18n="to">Bis</span> <input type="date" id="date-to"></label>
+      </div>
+
+      <div class="filter-row">
+        <label class="filter-label" for="venue-select" data-i18n="venue">Club / Location</label>
+        <div class="select-wrap">
+          <select id="venue-select"></select>
+        </div>
+      </div>
+
+      <div class="controls-foot">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <button type="button" class="reset" id="reset" data-i18n="reset">Filter zurücksetzen</button>
+      </div>
+    </section>
+
+    <section id="events" class="events" aria-live="polite" aria-busy="true">
+      <p class="status" data-i18n="loading">Lade Events …</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p data-i18n="footer1">Alle Angaben ohne Gewähr. Jedes Event verlinkt auf die Quelle, wo wir es gefunden haben. Bitte checkt vor dem Losgehen die Infos beim Veranstalter.</p>
+    <p id="updated"></p>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-inner" id="detail-inner"></div>
+  </dialog>
+
+  <noscript><p class="noscript">Diese Seite braucht JavaScript, um die Events anzuzeigen. / This site needs JavaScript to show events.</p></noscript>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
