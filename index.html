@@ -69,8 +69,20 @@
       </div>
 
       <div class="filter-row range-row" id="range-row" hidden>
-        <label><span data-i18n="from">Von</span> <input type="date" id="date-from"></label>
-        <label><span data-i18n="to">Bis</span> <input type="date" id="date-to"></label>
+        <label class="date-field">
+          <span data-i18n="from">Von</span>
+          <span class="date-box">
+            <span class="date-shown is-empty" id="date-from-shown" aria-hidden="true">TT.MM.</span>
+            <input type="date" id="date-from">
+          </span>
+        </label>
+        <label class="date-field">
+          <span data-i18n="to">Bis</span>
+          <span class="date-box">
+            <span class="date-shown is-empty" id="date-to-shown" aria-hidden="true">TT.MM.</span>
+            <input type="date" id="date-to">
+          </span>
+        </label>
       </div>
 
       <div class="filter-row">

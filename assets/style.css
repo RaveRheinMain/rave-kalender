@@ -1,7 +1,7 @@
 /* ==========================================================
    Rave-Kalender Rhein-Main – Styles
    Look: a wall of photocopied 90s rave flyers.
-   Colours for each genre are set at the top (--g-...).
+   Colours for each genre are set in assets/app.js (GENRE_INFO).
    ========================================================== */
 
 @font-face {
@@ -41,14 +41,7 @@
   --acid: #e4ff1a;
   --pink: #ff4fa8;
 
-  /* One colour per genre: used as the flyer paper and the filter chip */
-  --g-techno: #e4ff1a;      /* acid yellow */
-  --g-house: #ff4fa8;       /* hot pink */
-  --g-dnb: #3dff6e;         /* toxic green */
-  --g-hardtechno: #ff6a3d;  /* warning orange */
-  --g-trance: #b98cff;      /* UV purple */
-  --g-bass: #29e6ff;        /* cyan */
-  --g-other: #ece6d6;       /* photocopy paper */
+  /* Genre colours live in assets/app.js (GENRE_INFO) */
 
   --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --f-block: "Rubik Mono One", "Arial Black", sans-serif;
@@ -405,15 +398,10 @@ main {
 }
 .chip .count { opacity: .7; margin-left: 4px; }
 
-.chip.g-techno     { --c: var(--g-techno); }
-.chip.g-house      { --c: var(--g-house); }
-.chip.g-dnb        { --c: var(--g-dnb); }
-.chip.g-hardtechno { --c: var(--g-hardtechno); }
-.chip.g-trance     { --c: var(--g-trance); }
-.chip.g-bass       { --c: var(--g-bass); }
-.chip.g-other      { --c: var(--g-other); }
 
-.range-row { flex-wrap: wrap; padding-left: calc(4.6rem + 10px); }
+.range-row { flex-wrap: wrap; }
+@media (min-width: 760px) { .range-row { padding-left: calc(4.6rem + 10px); } }
+.range-row { gap: 10px 16px; }
 .range-row label {
   display: flex;
   align-items: center;
@@ -422,7 +410,43 @@ main {
   color: var(--muted);
   text-transform: uppercase;
 }
-.range-row input,
+/* The browser's own date field is invisible and sits on top of our box,
+   so tapping opens the normal date picker but the date shows as DD.MM. */
+.date-box {
+  position: relative;
+  display: inline-block;
+}
+.date-shown {
+  display: inline-block;
+  min-width: 6.2em;
+  font: 700 15px var(--f-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 var(--acid);
+  padding: 6px 10px;
+  text-align: center;
+}
+.date-shown.is-empty { color: #5f596b; }
+.date-box input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.date-box input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+}
+.date-box:focus-within .date-shown { outline: 3px solid var(--acid); outline-offset: 3px; }
 .select-wrap select {
   font: 700 14px var(--f-body);
   color: var(--ink);
@@ -544,7 +568,7 @@ main {
 /* ---------- Flyer card ---------- */
 
 .flyer {
-  --c: var(--g-other);
+  --c: #ece6d6;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -586,13 +610,6 @@ main {
   z-index: 2;
 }
 
-.flyer.g-techno     { --c: var(--g-techno); }
-.flyer.g-house      { --c: var(--g-house); }
-.flyer.g-dnb        { --c: var(--g-dnb); }
-.flyer.g-hardtechno { --c: var(--g-hardtechno); }
-.flyer.g-trance     { --c: var(--g-trance); }
-.flyer.g-bass       { --c: var(--g-bass); }
-.flyer.g-other      { --c: var(--g-other); }
 
 .flyer-top {
   display: flex;
@@ -696,7 +713,7 @@ main {
   gap: 6px;
 }
 .sticker {
-  --c: var(--g-other);
+  --c: #ece6d6;
   font-family: var(--f-block);
   font-size: 9.5px;
   text-transform: uppercase;
@@ -704,18 +721,11 @@ main {
   color: var(--c);
   padding: 4px 7px 3px;
 }
-.sticker.g-techno     { --c: var(--g-techno); }
-.sticker.g-house      { --c: var(--g-house); }
-.sticker.g-dnb        { --c: var(--g-dnb); }
-.sticker.g-hardtechno { --c: var(--g-hardtechno); }
-.sticker.g-trance     { --c: var(--g-trance); }
-.sticker.g-bass       { --c: var(--g-bass); }
-.sticker.g-other      { --c: var(--g-other); }
 
 /* ---------- Detail view ---------- */
 
 .detail {
-  --c: var(--g-other);
+  --c: #ece6d6;
   width: min(640px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   padding: 0;
@@ -734,13 +744,6 @@ main {
   from { transform: rotate(-4deg) scale(.92); opacity: 0; }
   to   { transform: rotate(0) scale(1); opacity: 1; }
 }
-.detail.g-techno     { --c: var(--g-techno); }
-.detail.g-house      { --c: var(--g-house); }
-.detail.g-dnb        { --c: var(--g-dnb); }
-.detail.g-hardtechno { --c: var(--g-hardtechno); }
-.detail.g-trance     { --c: var(--g-trance); }
-.detail.g-bass       { --c: var(--g-bass); }
-.detail.g-other      { --c: var(--g-other); }
 
 .detail-inner { padding: 20px 20px 22px; position: relative; }
 

@@ -3,7 +3,10 @@
 // GitHub runs it automatically for every change (see .github/workflows/check-events.yml).
 import { readFileSync } from 'node:fs';
 
-const GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
+// Genres the site already knows. Other genres are fine too (for example "dubstep"):
+// they get their own filter automatically. This check only lists them, so a typo
+// like "tecno" is easy to spot.
+const KNOWN_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const file = new URL('../data/events.json', import.meta.url);
@@ -18,6 +21,14 @@ try {
 
 const problems = [];
 const ids = new Set();
+const newGenres = new Set();
+if (data.genres !== undefined && (typeof data.genres !== 'object' || Array.isArray(data.genres))) {
+  problems.push('"genres" must be an object like { "dubstep": { "de": "Dubstep", "en": "Dubstep", "color": "#ffd23f" } }');
+}
+Object.entries((data.genres && typeof data.genres === 'object') ? data.genres : {}).forEach(([g, info]) => {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g)) problems.push(`genres: "${g}" must be lowercase letters, numbers and -`);
+  if (info && info.color && !/^#[0-9a-fA-F]{6}$/.test(info.color)) problems.push(`genres: colour of "${g}" must look like #ffd23f`);
+});
 if (!Array.isArray(data.events)) problems.push('"events" must be a list');
 if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look like 2026-12-31');
 
@@ -33,7 +44,11 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   if (e.start && e.end && e.end <= e.start) problems.push(`${where}: "end" is before "start"`);
   if (e.genres && (!Array.isArray(e.genres) || !e.genres.length)) problems.push(`${where}: "genres" must be a list with at least one genre`);
   (Array.isArray(e.genres) ? e.genres : []).forEach((g) => {
-    if (!GENRES.includes(g)) problems.push(`${where}: unknown genre "${g}" (allowed: ${GENRES.join(', ')})`);
+    if (typeof g !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g)) {
+      problems.push(`${where}: genre "${g}" must be lowercase letters, numbers and - (like "deep-house")`);
+    } else if (!KNOWN_GENRES.includes(g) && !(data.genres && data.genres[g])) {
+      newGenres.add(g);
+    }
   });
   if (e.lineup && !Array.isArray(e.lineup)) problems.push(`${where}: "lineup" must be a list`);
   if (e.price !== undefined && e.price !== null && typeof e.price !== 'number') problems.push(`${where}: "price" must be a number or null`);
@@ -47,5 +62,8 @@ if (problems.length) {
   console.error(`✖ Found ${problems.length} problem(s) in data/events.json:`);
   problems.forEach((p) => console.error('  - ' + p));
   process.exit(1);
+}
+if (newGenres.size) {
+  console.log(`ℹ New genres (they get their own filter automatically): ${[...newGenres].join(', ')}`);
 }
 console.log(`✔ data/events.json looks good (${data.events.length} events).`);

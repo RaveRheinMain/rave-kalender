@@ -10,7 +10,22 @@
 
   // ---------- Settings ----------
 
-  var GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
+  // Known genres: name and flyer colour. A genre that is not in this list
+  // still works: it gets a filter chip as soon as one event uses it, a name
+  // made from its id ("dubstep" -> "Dubstep") and a colour from SPARE_COLOURS.
+  // Names and colours can also be set in data/events.json under "genres".
+  var GENRE_INFO = {
+    techno:     { de: 'Techno',      en: 'Techno',      color: '#e4ff1a' }, // acid yellow
+    house:      { de: 'House',       en: 'House',       color: '#ff4fa8' }, // hot pink
+    dnb:        { de: 'Drum & Bass', en: 'Drum & Bass', color: '#3dff6e' }, // toxic green
+    hardtechno: { de: 'Hardtechno',  en: 'Hardtechno',  color: '#ff6a3d' }, // warning orange
+    trance:     { de: 'Trance',      en: 'Trance',      color: '#b98cff' }, // UV purple
+    bass:       { de: 'Bass',        en: 'Bass',        color: '#29e6ff' }, // cyan
+    other:      { de: 'Sonstiges',   en: 'Other',       color: '#ece6d6' }  // photocopy paper
+  };
+  // bright colours that keep black text readable, used for new genres
+  var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
+  var genreList = []; // genres that upcoming events use, in filter order
   var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'];
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
@@ -36,6 +51,7 @@
       allVenues: 'Alle Clubs & Locations',
       from: 'Von',
       to: 'Bis',
+      datePlaceholder: 'TT.MM.',
       whenAll: 'Alle',
       whenToday: 'Heute',
       whenWeekend: 'Wochenende',
@@ -77,8 +93,7 @@
       openEnd: 'open end',
       locale: 'de-DE',
       days: ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'],
-      daysLong: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
-      genreNames: { techno: 'Techno', house: 'House', dnb: 'Drum & Bass', hardtechno: 'Hardtechno', trance: 'Trance', bass: 'Bass', other: 'Sonstiges' }
+      daysLong: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
     },
     en: {
       skip: 'Skip to events',
@@ -98,6 +113,7 @@
       allVenues: 'All clubs & locations',
       from: 'From',
       to: 'To',
+      datePlaceholder: 'DD.MM.',
       whenAll: 'All',
       whenToday: 'Today',
       whenWeekend: 'Weekend',
@@ -139,8 +155,7 @@
       openEnd: 'open end',
       locale: 'en-GB',
       days: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
-      daysLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      genreNames: { techno: 'Techno', house: 'House', dnb: 'Drum & Bass', hardtechno: 'Hardtechno', trance: 'Trance', bass: 'Bass', other: 'Other' }
+      daysLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     }
   };
 
@@ -209,7 +224,33 @@
     return Math.abs(h);
   }
 
-  function genreName(g) { return t('genreNames')[g] || g; }
+  function genreInfo(g) {
+    var extra = (meta.genres && meta.genres[g]) || {};
+    var base = GENRE_INFO[g] || {};
+    return {
+      de: extra.de || base.de,
+      en: extra.en || base.en,
+      color: extra.color || base.color
+    };
+  }
+
+  function genreName(g) {
+    var info = genreInfo(g);
+    var name = info[state.lang] || info.de || info.en;
+    if (name) return name;
+    // "deep-house" -> "Deep House"
+    return g.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  }
+
+  function genreColor(g) {
+    var info = genreInfo(g);
+    if (info.color) return info.color;
+    var spare = genreList.filter(function (x) { return !genreInfo(x).color; }).indexOf(g);
+    if (spare === -1) spare = hash(g);
+    return SPARE_COLOURS[spare % SPARE_COLOURS.length];
+  }
+
+  function cssColor(g) { return '--c:' + genreColor(g); }
 
   function priceText(e, long) {
     if (e.priceNote) return e.priceNote;
@@ -240,7 +281,8 @@
       var ev = Object.assign({}, e);
       ev._start = parseLocal(e.start);
       ev._end = parseLocal(e.end) || (ev._start && new Date(ev._start.getTime() + DEFAULT_LENGTH_HOURS * 3600e3));
-      ev.genres = (e.genres || []).filter(function (g) { return GENRES.indexOf(g) !== -1; });
+      ev.genres = (e.genres || []).map(function (g) { return slug(g); }).filter(Boolean)
+        .filter(function (g, i, all) { return all.indexOf(g) === i; });
       if (!ev.genres.length) ev.genres = ['other'];
       ev.lineup = e.lineup || [];
       ev._venueId = slug(e.city + '-' + e.venue);
@@ -251,6 +293,20 @@
     });
     list.sort(function (a, b) { return a._start - b._start || a.name.localeCompare(b.name); });
     events = list;
+
+    // filter chips: known genres in their usual order, then new ones A–Z, "other" last
+    var known = Object.keys(GENRE_INFO);
+    var used = [];
+    events.forEach(function (e) { e.genres.forEach(function (g) { if (used.indexOf(g) === -1) used.push(g); }); });
+    genreList = used.sort(function (a, b) {
+      if (a === 'other') return 1;
+      if (b === 'other') return -1;
+      var ia = known.indexOf(a), ib = known.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return genreName(a).localeCompare(genreName(b));
+    });
   }
 
   // ---------- URL <-> state ----------
@@ -261,7 +317,7 @@
     var stored = null;
     try { stored = localStorage.getItem('lang'); } catch (err) { /* private mode */ }
     s.lang = p.get('lang') === 'en' || (!p.get('lang') && stored === 'en') ? 'en' : 'de';
-    s.genres = (p.get('genre') || '').split(',').filter(function (g) { return GENRES.indexOf(g) !== -1; });
+    s.genres = (p.get('genre') || '').split(',').filter(function (g) { return genreList.indexOf(g) !== -1; });
     s.cities = (p.get('city') || '').split(',').filter(Boolean).map(function (c) {
       return allCities().filter(function (x) { return slug(x) === c; })[0];
     }).filter(Boolean);
@@ -418,9 +474,9 @@
 
   function renderChips() {
     // counts show how many events each option would give with the other filters kept
-    var genreHtml = GENRES.map(function (g) {
+    var genreHtml = genreList.map(function (g) {
       var n = events.filter(function (e) { return matches(e, { genre: true }) && e.genres.indexOf(g) !== -1; }).length;
-      return chip(genreName(g), state.genres.indexOf(g) !== -1, 'data-genre="' + g + '"', 'g-' + g, n);
+      return chip(genreName(g), state.genres.indexOf(g) !== -1, 'data-genre="' + esc(g) + '" style="' + cssColor(g) + '"', 'genre', n);
     }).join('');
     $('genre-chips').innerHTML = genreHtml;
 
@@ -437,8 +493,23 @@
     $('range-row').hidden = state.when !== 'range';
     $('date-from').value = state.from;
     $('date-to').value = state.to;
+    showDate('date-from', state.from);
+    showDate('date-to', state.to);
     $('date-from').min = isoDate(new Date());
     $('date-to').min = state.from || isoDate(new Date());
+  }
+
+  // shows a picked date as DD.MM. (like everywhere else on the page)
+  function showDate(id, value) {
+    var box = $(id + '-shown');
+    var d = parseLocal(value);
+    box.textContent = d ? dm(d) + (d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() : '') : t('datePlaceholder');
+    box.classList.toggle('is-empty', !d);
+    $(id).setAttribute('aria-label', t(id === 'date-from' ? 'from' : 'to') + (d ? ': ' + dm(d) + d.getFullYear() : ''));
+  }
+
+  function openPicker(input) {
+    try { if (input.showPicker) input.showPicker(); } catch (err) { /* the browser opens its own picker */ }
   }
 
   function renderVenues() {
@@ -502,7 +573,7 @@
     var lineup = shown.map(function (a) { return '<span class="artist">' + esc(a) + '</span>'; }).join('<span class="sep" aria-hidden="true">✶</span>');
     if (e.lineup.length > shown.length) lineup += '<span class="sep" aria-hidden="true">✶</span>' + esc(t('more')(e.lineup.length - shown.length));
 
-    return '<article class="flyer g-' + main + '" style="--tilt:' + tilt + 'deg">' +
+    return '<article class="flyer" style="--tilt:' + tilt + 'deg;' + cssColor(main) + '">' +
       '<div class="flyer-top"><div>' +
         '<p class="flyer-date"><span class="dow">' + t('days')[e._start.getDay()] + '</span>' + dm(e._start) + '</p>' +
         '<p class="flyer-time">' + timeText(e) + '</p>' +
@@ -514,7 +585,7 @@
         '<p class="flyer-price">' + esc(priceText(e)) + '</p>' +
       '</div>' +
       '<ul class="genres" aria-label="' + esc(t('genreLabel')) + '">' + e.genres.map(function (g) {
-        return '<li class="sticker g-' + g + '">' + esc(genreName(g)) + '</li>';
+        return '<li class="sticker" style="' + cssColor(g) + '">' + esc(genreName(g)) + '</li>';
       }).join('') + '</ul>' +
     '</article>';
   }
@@ -527,7 +598,7 @@
 
   function renderDetail(e) {
     var dlg = $('detail');
-    dlg.className = 'detail g-' + e.genres[0];
+    dlg.style.setProperty('--c', genreColor(e.genres[0]));
     var mapQuery = [e.venue, e.address, e.city].filter(Boolean).join(', ');
     var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery);
     var where = e.secretLocation ? t('secret') + (e.locationNote ? ' (' + e.locationNote + ')' : '') :
@@ -693,7 +764,7 @@
       if (!b) return;
       state.when = b.getAttribute('data-when');
       render();
-      if (state.when === 'range') $('date-from').focus();
+      if (state.when === 'range') $('date-from').focus({ preventScroll: true });
     });
 
     $('date-from').addEventListener('change', function () {
@@ -702,6 +773,13 @@
       render();
     });
     $('date-to').addEventListener('change', function () { state.to = this.value; render(); });
+    ['date-from', 'date-to'].forEach(function (id) {
+      var input = $(id);
+      input.addEventListener('click', function () { openPicker(input); });
+      input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPicker(input); }
+      });
+    });
 
     $('venue-select').addEventListener('change', function () { state.venue = this.value; render(); });
 
