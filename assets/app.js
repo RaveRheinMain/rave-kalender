@@ -78,7 +78,6 @@
       priceLabel: 'Eintritt',
       genreLabel: 'Genre',
       secret: 'Location wird noch bekanntgegeben',
-      addCal: 'In den Kalender',
       map: 'Karte',
       tickets: 'Tickets',
       sourceLink: 'Zur Quelle',
@@ -136,7 +135,6 @@
       priceLabel: 'Entry',
       genreLabel: 'Genre',
       secret: 'Location to be announced',
-      addCal: 'Add to calendar',
       map: 'Map',
       tickets: 'Tickets',
       sourceLink: 'Original source',
@@ -624,8 +622,7 @@
     dlg.style.setProperty('--c', genreColor(e.genres[0]));
     var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address(e));
     var where = e.secretLocation ? t('secret') + (e.locationNote ? ' (' + e.locationNote + ')' : '') : address(e);
-    var source = esc(t('foundAt')(e.sourceName || '?', e.lastChecked ? formatDate(parseLocal(e.lastChecked)) : '')) +
-      (e.sourceUrl ? ' <a href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '');
+    var source = t('foundAt')(e.sourceName || '?', e.lastChecked ? formatDate(parseLocal(e.lastChecked)) : '');
 
     $('detail-inner').innerHTML =
       '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(t('close')) + '">✕</button>' +
@@ -640,14 +637,13 @@
         '<dt>' + esc(t('genreLabel')) + '</dt><dd>' + e.genres.map(genreName).map(esc).join(', ') + '</dd>' +
       '</dl>' +
       '<div class="detail-actions">' +
-        '<button type="button" class="btn" id="ics-btn">' + esc(t('addCal')) + '</button>' +
+        (e.sourceUrl ? '<a class="btn" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '') +
         (e.ticketUrl ? '<a class="btn" href="' + esc(e.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t('tickets')) + ' ↗</a>' : '') +
         (!e.secretLocation ? '<a class="btn ghost" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">' + esc(t('map')) + ' ↗</a>' : '') +
       '</div>' +
-      '<p class="detail-source">' + source + '</p>';
+      '<p class="detail-source">' + esc(source) + '</p>';
 
     $('detail-close').addEventListener('click', closeDetail);
-    $('ics-btn').addEventListener('click', function () { downloadIcs(e); });
   }
 
   function openDetail(id, push) {
@@ -693,76 +689,6 @@
     }
     var link = document.querySelector('[data-event="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
     if (link) link.focus({ preventScroll: true });
-  }
-
-  // ---------- Calendar file (.ics) ----------
-
-  function icsEscape(s) {
-    return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-  }
-
-  function icsFold(line) {
-    var out = [];
-    while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); }
-    out.push(line);
-    return out.join('\r\n');
-  }
-
-  function icsDate(d) {
-    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
-  }
-
-  function downloadIcs(e) {
-    var now = new Date();
-    var stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    var desc = [];
-    if (e.lineup.length) desc.push(t('lineup') + ': ' + e.lineup.join(', '));
-    if (e.description) desc.push(e.description);
-    if (e.ticketUrl || e.sourceUrl) desc.push(e.ticketUrl || e.sourceUrl);
-    var location = e.secretLocation ? t('secret') + ', ' + e.city : address(e);
-    var lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Rave-Kalender Rhein-Main//DE',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      'BEGIN:VTIMEZONE',
-      'TZID:Europe/Berlin',
-      'BEGIN:DAYLIGHT',
-      'TZOFFSETFROM:+0100',
-      'TZOFFSETTO:+0200',
-      'TZNAME:CEST',
-      'DTSTART:19700329T020000',
-      'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
-      'END:DAYLIGHT',
-      'BEGIN:STANDARD',
-      'TZOFFSETFROM:+0200',
-      'TZOFFSETTO:+0100',
-      'TZNAME:CET',
-      'DTSTART:19701025T030000',
-      'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
-      'END:STANDARD',
-      'END:VTIMEZONE',
-      'BEGIN:VEVENT',
-      'UID:' + e.id + '@rave-kalender-rhein-main',
-      'DTSTAMP:' + stamp,
-      e._noTime ? 'DTSTART;VALUE=DATE:' + icsDate(e._start).slice(0, 8) : 'DTSTART;TZID=Europe/Berlin:' + icsDate(e._start),
-      e._noTime ? 'DTEND;VALUE=DATE:' + icsDate(new Date(e._start.getTime() + 24 * 3600e3)).slice(0, 8) : 'DTEND;TZID=Europe/Berlin:' + icsDate(e._end),
-      'SUMMARY:' + icsEscape(e.name),
-      'LOCATION:' + icsEscape(location),
-      'DESCRIPTION:' + icsEscape(desc.join('\n\n'))
-    ];
-    if (e.ticketUrl || e.sourceUrl) lines.push('URL:' + (e.ticketUrl || e.sourceUrl));
-    lines.push('END:VEVENT', 'END:VCALENDAR');
-    var text = lines.map(icsFold).join('\r\n') + '\r\n';
-
-    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = slug(e.name || 'event') + '.ics';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   // ---------- Filter panel on phones ----------
