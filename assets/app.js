@@ -36,7 +36,7 @@
   var TEXT = {
     de: {
       skip: 'Zu den Events springen',
-      tagline: 'Raves & Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach & Hanau',
+      tagline: function (cities) { return 'Raves & Clubnächte in ' + cities; },
       langButton: 'EN',
       langLabel: 'Switch to English',
       filterTitle: 'Filter',
@@ -93,7 +93,7 @@
     },
     en: {
       skip: 'Skip to events',
-      tagline: 'Raves & club nights in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach & Hanau',
+      tagline: function (cities) { return 'Raves & club nights in ' + cities; },
       langButton: 'DE',
       langLabel: 'Auf Deutsch umschalten',
       filterTitle: 'Filters',
@@ -457,9 +457,11 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
     });
-    // the moving tape lists the cities that have events
-    var tapeText = (events.length ? allCities() : CITIES).map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
+    // the tagline and the moving tape list the cities that have events
+    var cities = events.length ? allCities() : CITIES;
+    var tapeText = cities.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
     document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
+    $('tagline').textContent = t('tagline')(cityList(cities));
     var lt = $('lang-toggle');
     lt.textContent = t('langButton');
     lt.setAttribute('aria-label', t('langLabel'));
@@ -469,6 +471,12 @@
     document.querySelectorAll('[data-legal]').forEach(function (a) {
       a.href = a.getAttribute('data-legal') + (state.lang === 'en' ? '?lang=en' : '');
     });
+  }
+
+  // ['Frankfurt', 'Mainz', 'Hanau'] -> "Frankfurt, Mainz & Hanau"
+  function cityList(cities) {
+    if (cities.length < 2) return cities.join('');
+    return cities.slice(0, -1).join(', ') + ' & ' + cities[cities.length - 1];
   }
 
   function formatDate(d) {
