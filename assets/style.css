@@ -83,24 +83,6 @@ body::before {
   z-index: 0;
 }
 
-/* One short strobe flash when the page loads */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 100;
-  animation: strobe .5s steps(1, end) .05s 1;
-}
-@keyframes strobe {
-  0%  { opacity: .55; }
-  20% { opacity: 0; }
-  40% { opacity: .3; }
-  60%, 100% { opacity: 0; }
-}
-
 body > :not(dialog) { position: relative; z-index: 1; }
 
 a { color: inherit; }
@@ -382,6 +364,9 @@ main {
   gap: 10px 8px;
   min-width: 0;
 }
+/* keeps the space of one row of chips while the events load, so nothing jumps */
+.chips:empty { min-height: 31px; }
+@media (max-width: 759px) { .chips:empty { min-height: 36px; } }
 
 .chip {
   --c: var(--paper);
@@ -509,6 +494,7 @@ main {
   border-top: 2px dashed #4a4456;
 }
 .result-count {
+  min-height: 1.2em; /* keeps its height before the number is known */
   margin: 0;
   font-family: var(--f-display);
   font-size: 18px;
@@ -552,6 +538,9 @@ main {
 }
 
 /* ---------- Event list ---------- */
+
+/* while loading, the event area already takes a full screen, so the footer does not jump down */
+#events[aria-busy="true"] { min-height: 100vh; }
 
 .status {
   text-align: center;
