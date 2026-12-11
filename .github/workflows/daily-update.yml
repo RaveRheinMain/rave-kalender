@@ -1,0 +1,139 @@
+# Every morning: removes past events, lets Claude check (daily) or research (every 3rd day)
+# the events, and proposes the result as ONE pull request. Nothing goes live until you merge it.
+#
+# Needs, once:
+#   1. Repository secret CLAUDE_CODE_OAUTH_TOKEN (from "claude setup-token", uses your Claude plan)
+#   2. Settings → Actions → General → Workflow permissions:
+#      "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests"
+#
+# Start it by hand: Actions → "Daily event update" → "Run workflow" (choose check or research).
+name: Daily event update
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # 05:17 German winter time, 06:17 summer time
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto = research every 3rd day, otherwise check'
+        type: choice
+        options: [auto, check, research, cleanup-only]
+        default: auto
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+env:
+  BRANCH: auto/event-update
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Pick today's mode
+        id: mode
+        run: |
+          MODE="${{ inputs.mode || 'auto' }}"
+          if [ "$MODE" = "auto" ]; then
+            DAY=$(( $(date -u +%s) / 86400 ))
+            # research on 14 Dec 2026 and every 3rd day after it
+            if [ $(( DAY % 3 )) -eq 2 ]; then MODE=research; else MODE=check; fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "today=$(TZ=Europe/Berlin date +%F)" >> "$GITHUB_OUTPUT"
+          echo "Mode: $MODE"
+
+      - name: Continue the open update, or start fresh from main
+        id: branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          if [ -n "$PR" ] && git rev-parse --verify -q "origin/$BRANCH" >/dev/null; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            if ! git merge --no-edit origin/main; then
+              echo "::warning::The open update could not be combined with main. Starting fresh."
+              git merge --abort || true
+              git checkout -B "$BRANCH" origin/main
+            fi
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+          mkdir -p .update
+
+      - name: Remove past events (no AI)
+        run: node tools/cleanup-past-events.mjs
+
+      - name: Prepare the browser
+        if: steps.mode.outputs.mode != 'cleanup-only'
+        run: npx -y @playwright/mcp@0.0.87 --help > /dev/null
+
+      - name: Claude ${{ steps.mode.outputs.mode }}
+        id: claude
+        if: steps.mode.outputs.mode != 'cleanup-only'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Today is ${{ steps.mode.outputs.today }} (German time). This is the ${{ steps.mode.outputs.mode }} run.
+            Read CLAUDE.md, then read tools/update/${{ steps.mode.outputs.mode }}.md and follow it.
+          claude_args: |
+            --model claude-opus-5-5
+            --effort high
+            --max-turns ${{ steps.mode.outputs.mode == 'research' && '300' || '100' }}
+            --permission-mode acceptEdits
+            --mcp-config tools/update/mcp.json
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
+
+      - name: Check the events file
+        run: node tools/check-events.mjs
+
+      - name: Open or update the pull request
+        run: |
+          # only the data files go into the pull request
+          git checkout -- . ':!data' 2>/dev/null || true
+          git add data/events.json data/sources.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Event update ${{ steps.mode.outputs.today }} (${{ steps.mode.outputs.mode }})"
+          fi
+          if git diff --quiet origin/main -- data/; then
+            echo "No changes compared with the live site. No pull request needed."
+            exit 0
+          fi
+          git push --force-with-lease origin "$BRANCH"
+
+          git show origin/main:data/events.json > "$RUNNER_TEMP/old-events.json"
+          git show origin/main:data/sources.json > "$RUNNER_TEMP/old-sources.json" || true
+          PR="${{ steps.branch.outputs.pr }}"
+          if [ -n "$PR" ]; then gh pr view "$PR" --json body --jq .body > "$RUNNER_TEMP/old-body.md"; fi
+          RUN="${{ steps.mode.outputs.today }} · ${{ steps.mode.outputs.mode }} run"
+          if [ "${{ steps.claude.outcome }}" = "failure" ]; then
+            RUN="$RUN · ⚠️ the Claude step failed, only the automatic cleanup is in this run ([log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))"
+          fi
+          node tools/update/summarize-changes.mjs "$RUNNER_TEMP/old-events.json" "$RUNNER_TEMP/old-sources.json" \
+            .update/notes.md "$RUNNER_TEMP/old-body.md" "$RUN" > "$RUNNER_TEMP/body.md"
+          TITLE="Event update $(TZ=Europe/Berlin date +%d.%m.%Y)"
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
