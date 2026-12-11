@@ -19,6 +19,8 @@ A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden
 
 There is no database, no server and no build step. GitHub Pages serves these files as they are.
 
+**After changing `assets/app.js` or `assets/style.css`:** also change the date after `?v=` in `index.html` (two places, for example `?v=2026-12-11` to `?v=2027-01-05`). Otherwise phones may keep the old file from their cache next to the new `index.html`, and the site can show no events until the cache runs out.
+
 ## How to add or change an event
 
 Open `data/events.json` on GitHub, click the pencil icon, and copy an existing event block. One event looks like this:
