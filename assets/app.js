@@ -82,6 +82,8 @@
       close: 'Schließen',
       foundAt: function (name, date) { return 'Gefunden bei ' + name + (date ? ', zuletzt geprüft am ' + date : '') + '.'; },
       footer1: 'Alle Angaben ohne Gewähr. Jedes Event verlinkt auf die Quelle, wo wir es gefunden haben. Bitte checkt vor dem Losgehen die Infos beim Veranstalter.',
+      imprint: 'Impressum',
+      privacy: 'Datenschutz',
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
       openEnd: 'open end',
       timeTBA: 'Uhrzeit tba',
@@ -137,6 +139,8 @@
       close: 'Close',
       foundAt: function (name, date) { return 'Found at ' + name + (date ? ', last checked on ' + date : '') + '.'; },
       footer1: 'All information without guarantee. Every event links to the source where we found it. Please check the details with the organiser before you go.',
+      imprint: 'Legal notice (Impressum)',
+      privacy: 'Privacy',
       updated: function (d) { return 'Data last updated: ' + d; },
       openEnd: 'open end',
       timeTBA: 'Time TBA',
@@ -461,6 +465,10 @@
     lt.setAttribute('aria-label', t('langLabel'));
     $('updated').textContent = meta.updated ? t('updated')(formatDate(parseLocal(meta.updated))) : '';
     $('search').value = state.q;
+    // the Impressum and privacy pages open in the language chosen here
+    document.querySelectorAll('[data-legal]').forEach(function (a) {
+      a.href = a.getAttribute('data-legal') + (state.lang === 'en' ? '?lang=en' : '');
+    });
   }
 
   function formatDate(d) {

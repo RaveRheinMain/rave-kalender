@@ -14,12 +14,25 @@ A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden
 | `assets/style.css` | The look: colours, fonts, flyer style | Only to change the design |
 | `assets/app.js` | Filters, language switch, detail view, genre names and colours | Rarely |
 | `assets/fonts/` | The three fonts, stored here so no visitor data goes to Google | No |
+| `impressum.html` | Impressum (legal notice), German and English | Only if your address or email changes |
+| `datenschutz.html` | Privacy policy, German and English | Only if you add something that sends visitor data somewhere |
+| `assets/legal.js` | Language switch for those two pages | No |
 | `tools/check-events.mjs` | Checks `events.json` for typos | No |
 | `.github/workflows/check-events.yml` | Tells GitHub to run that check on every change | No |
 
 There is no database, no server and no build step. GitHub Pages serves these files as they are.
 
-**After changing `assets/app.js` or `assets/style.css`:** also change the date after `?v=` in `index.html` (two places, for example `?v=2026-12-11` to `?v=2027-01-05`). Otherwise phones may keep the old file from their cache next to the new `index.html`, and the site can show no events until the cache runs out.
+**After changing `assets/app.js` or `assets/style.css`:** also change the date after `?v=` in `index.html` (two places, for example `?v=2026-12-11-2` to `?v=2027-01-05`; also in `impressum.html` and `datenschutz.html`). Otherwise phones may keep the old file from their cache next to the new `index.html`, and the site can show no events until the cache runs out.
+
+## Impressum and privacy page
+
+`impressum.html` holds the name, address and email shown in the Impressum. They appear once in the contact box near the top (shared by the German and English version) and the name once more under "§ 18 Abs. 2 MStV". If you move or change your email, update both spots.
+
+`datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content. If you ever add analytics, an embedded map, a contact form or ads, that page has to be updated first.
+
+Both pages use `assets/style.css` too, so when you change the `?v=` date in `index.html`, change it in these two files as well.
+
+These texts are a good-faith starting point, not legal advice.
 
 ## How to add or change an event
 
