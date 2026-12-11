@@ -68,8 +68,7 @@
       groupThisWeek: 'Diese Woche',
       groupNextWeek: 'Nächste Woche',
       free: 'Frei',
-      freeLong: 'Eintritt frei',
-      priceUnknown: 'Preis tba',
+      priceUnknown: 'unbekannt',
       lineup: 'Line-up',
       more: function (n) { return '+' + n + ' mehr'; },
       venueLabel: 'Ort',
@@ -86,7 +85,7 @@
       privacy: 'Datenschutz',
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
       openEnd: 'open end',
-      timeTBA: 'Uhrzeit tba',
+      timeUnknown: 'Uhrzeit unbekannt',
       locale: 'de-DE',
       days: ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'],
       daysLong: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
@@ -125,8 +124,7 @@
       groupThisWeek: 'This week',
       groupNextWeek: 'Next week',
       free: 'Free',
-      freeLong: 'Free entry',
-      priceUnknown: 'Price tba',
+      priceUnknown: 'unknown',
       lineup: 'Line-up',
       more: function (n) { return '+' + n + ' more'; },
       venueLabel: 'Venue',
@@ -143,7 +141,7 @@
       privacy: 'Privacy',
       updated: function (d) { return 'Data last updated: ' + d; },
       openEnd: 'open end',
-      timeTBA: 'Time TBA',
+      timeUnknown: 'Time unknown',
       locale: 'en-GB',
       days: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
       daysLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -245,11 +243,11 @@
 
   function cssColor(g) { return '--c:' + genreColor(g); }
 
-  function priceText(e, long) {
+  function priceText(e, inDetail) {
     if (e.priceNote) return e.priceNote;
-    if (e.price === 0) return long ? t('freeLong') : t('free');
+    if (e.price === 0) return t('free');
     if (typeof e.price === 'number') return e.price + ' €';
-    return t('priceUnknown');
+    return inDetail ? t('priceUnknown') : ''; // the flyer shows no price when we don't know it
   }
 
   // "Robert Johnson, Nordring 131, Offenbach"
@@ -258,7 +256,7 @@
   }
 
   function timeText(e) {
-    if (e._noTime) return t('timeTBA');
+    if (e._noTime) return t('timeUnknown');
     if (!e._end || !e.end) return hm(e._start) + ' – ' + t('openEnd');
     return hm(e._start) + ' – ' + hm(e._end);
   }
@@ -443,8 +441,7 @@
   function render() {
     document.documentElement.lang = state.lang;
     applyStaticTexts();
-    renderChips();
-    renderVenues();
+    renderFilters();
     renderList();
     writeURL();
   }
@@ -483,22 +480,26 @@
     return new Intl.DateTimeFormat(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
   }
 
-  function chip(label, pressed, attrs, cls, count) {
-    return '<button type="button" class="chip ' + (cls || '') + '" aria-pressed="' + pressed + '" ' + attrs + '>' +
-      esc(label) + (count !== undefined ? '<span class="count">' + count + '</span>' : '') + '</button>';
+  // a filter button; n is the number of events it would show (left out for "Wann")
+  function chip(label, pressed, attrs, n) {
+    return '<button type="button" class="chip" aria-pressed="' + pressed + '" ' + attrs + '>' +
+      esc(label) + (n !== undefined ? '<span class="count">' + n + '</span>' : '') + '</button>';
   }
 
-  function renderChips() {
-    // counts show how many events each option would give with the other filters kept
-    var genreHtml = genreList.map(function (g) {
-      var n = events.filter(function (e) { return matches(e, { genre: true }) && e.genres.indexOf(g) !== -1; }).length;
-      return chip(genreName(g), state.genres.indexOf(g) !== -1, 'data-genre="' + esc(g) + '" style="' + cssColor(g) + '"', 'genre', n);
+  // Every filter adapts to the others: an option only shows up when picking it
+  // would still find events with the other filters kept. Options that are
+  // already picked always stay visible, so they can be switched off again.
+  function renderFilters() {
+    $('genre-chips').innerHTML = genreList.map(function (g) {
+      var n = count({ genre: true }, function (e) { return e.genres.indexOf(g) !== -1; });
+      var on = state.genres.indexOf(g) !== -1;
+      return n || on ? chip(genreName(g), on, 'data-genre="' + esc(g) + '" style="' + cssColor(g) + '"', n) : '';
     }).join('');
-    $('genre-chips').innerHTML = genreHtml;
 
     $('city-chips').innerHTML = allCities().map(function (c) {
-      var n = events.filter(function (e) { return matches(e, { city: true, venue: true }) && e.city === c; }).length;
-      return chip(c, state.cities.indexOf(c) !== -1, 'data-city="' + esc(c) + '"', '', n);
+      var n = count({ city: true }, function (e) { return e.city === c; });
+      var on = state.cities.indexOf(c) !== -1;
+      return n || on ? chip(c, on, 'data-city="' + esc(c) + '"', n) : '';
     }).join('');
 
     var whens = [['all', 'whenAll'], ['today', 'whenToday'], ['weekend', 'whenWeekend'], ['week', 'whenWeek'], ['range', 'whenRange']];
@@ -513,6 +514,13 @@
     showDate('date-to', state.to);
     $('date-from').min = isoDate(new Date());
     $('date-to').min = state.from || isoDate(new Date());
+
+    renderVenues();
+  }
+
+  // how many events match the filters (minus the ignored one) and the extra test
+  function count(ignore, test) {
+    return events.filter(function (e) { return matches(e, ignore) && test(e); }).length;
   }
 
   // shows a picked date as DD.MM. (like everywhere else on the page)
@@ -528,26 +536,24 @@
     try { if (input.showPicker) input.showPicker(); } catch (err) { /* the browser opens its own picker */ }
   }
 
+  // club dropdown, grouped by city: only clubs with events for the other filters
   function renderVenues() {
-    var sel = $('venue-select');
     var byCity = {};
     events.forEach(function (e) {
-      if (state.cities.length && state.cities.indexOf(e.city) === -1) return;
+      if (e._venueId !== state.venue && !matches(e, { venue: true })) return;
       byCity[e.city] = byCity[e.city] || {};
       byCity[e.city][e._venueId] = e.venue;
     });
-    // forget a selected club that is no longer in the chosen cities
-    var known = Object.keys(byCity).some(function (c) { return byCity[c][state.venue]; });
-    if (state.venue && !known) state.venue = '';
 
     var html = '<option value="">' + esc(t('allVenues')) + '</option>';
     allCities().forEach(function (c) {
       if (!byCity[c]) return;
       var ids = Object.keys(byCity[c]).sort(function (a, b) { return byCity[c][a].localeCompare(byCity[c][b]); });
       html += '<optgroup label="' + esc(c) + '">' + ids.map(function (id) {
-        return '<option value="' + esc(id) + '"' + (id === state.venue ? ' selected' : '') + '>' + esc(byCity[c][id]) + '</option>';
+        return '<option value="' + esc(id) + '">' + esc(byCity[c][id]) + '</option>';
       }).join('') + '</optgroup>';
     });
+    var sel = $('venue-select');
     sel.innerHTML = html;
     sel.value = state.venue;
   }
@@ -618,7 +624,7 @@
       (lineup ? '<p class="flyer-lineup">' + lineup + '</p>' : '') +
       '<div class="flyer-foot">' +
         '<p class="flyer-venue">' + esc(e.venue) + '<span>' + esc(e.city) + '</span></p>' +
-        '<p class="flyer-price">' + esc(priceText(e)) + '</p>' +
+        (priceText(e) ? '<p class="flyer-price">' + esc(priceText(e)) + '</p>' : '') +
       '</div>' +
       '<ul class="genres" aria-label="' + esc(t('genreLabel')) + '">' + e.genres.map(function (g) {
         return '<li class="sticker" style="' + cssColor(g) + '">' + esc(genreName(g)) + '</li>';
@@ -765,7 +771,7 @@
       clearTimeout(typing);
       typing = setTimeout(function () {
         state.q = v.trim();
-        renderChips();
+        renderFilters();
         renderList();
         writeURL();
       }, 150);

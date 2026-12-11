@@ -65,10 +65,10 @@ Rules:
 - **ticketUrl** (optional): only the venue's or organizer's own ticket shop.
 
 - **id**: unique, lowercase, only letters, numbers and `-`. Date plus name works well.
-- **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional. If the club has not said when it starts, write only the date (`2027-01-22`); the site then shows "Uhrzeit tba".
+- **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional. If the club has not said when it starts, write only the date (`2027-01-22`); the site then shows "Uhrzeit unbekannt".
 - **address** and **promoter** (optional): street address for the map link, and who runs the night.
 - **genres**: one or more genre ids, lowercase with `-` between words. The first one sets the flyer colour. The site knows `techno`, `house`, `dnb`, `hardtechno`, `trance`, `bass` and `other`, but any new genre works too (see below).
-- **price**: a number in euros, `0` for free entry, or `null` if unknown. `priceNote` (optional) is shown instead, for things like "Spende" or "VVK / AK".
+- **price**: a number in euros, `0` for free entry, or `null` if unknown. An unknown price is left off the flyer, and the event view says "Eintritt: unbekannt". `priceNote` (optional) is shown instead of the number, for things like "Spende", "VVK / AK" or "ausverkauft".
 - **secretLocation** (optional): `true` hides the map link. Add a `locationNote` like "Adresse per Telegram".
 
 ### New genres
