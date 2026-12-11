@@ -34,7 +34,8 @@
       "description": "Robert Johnson: Dorian Paic und Ricardo Villalobos. Im Neu!: Konstantin b2b Mimi und Quest. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-11-hafen2-delano-smith-tribute",
@@ -49,7 +50,8 @@
       "description": "Aftershow-Party nach dem Konzert von Conny & Liser. Startzeit steht nicht auf der Website.",
       "sourceName": "Hafen 2",
       "sourceUrl": "https://www.hafen2.net/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-11-tanz-in-frankfurt",
@@ -102,7 +104,8 @@
       "description": "Tech House und Deep House.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2602040",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "city": "Darmstadt",
@@ -121,7 +124,8 @@
         "Kanchelli",
         "Vincent Feit"
       ],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-11-bcco-faster",
@@ -144,7 +148,8 @@
       "description": "Techno-Nacht im Adam Riese.",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/bcco-x-faster-w-future-666/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-11-hypertrance",
@@ -217,13 +222,13 @@
         "FLX b2b Schreinerjunge",
         "VIVS"
       ],
-      "price": 18,
-      "priceNote": "ab 18 €",
+      "price": null,
+      "priceNote": "Nur noch Late-Entry-Tickets, Rest an der Abendkasse",
       "promoter": "HELIX",
-      "description": "Zwei Floors: Trance und Electro-Punk im Mainfloor, Hard Techno im Bürro.",
-      "sourceName": "HELIX (Veranstalter)",
-      "sourceUrl": "https://helixevents.de/",
-      "lastChecked": "2026-12-10"
+      "description": "Zwei Floors (Mainfloor und Bürro): Trance und Electro-Punk im Mainfloor, Hard Techno im Bürro.",
+      "sourceName": "Altes Postlager",
+      "sourceUrl": "https://altespostlager.de/programm/",
+      "lastChecked": "2026-12-11"
     },
     {
       "id": "2026-12-11-groovemasters",
@@ -266,7 +271,8 @@
       "description": "Zwei Floors plus Secret Floor. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-rj-lifesaver",
@@ -287,7 +293,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-tacheles",
@@ -334,7 +341,8 @@
       "ticketUrl": "https://pracht.ticket.io/ZDnFuN0Q/",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2599424",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-dirtline",
@@ -354,7 +362,8 @@
       "description": "UK Garage, 2-Step, Breakbeat, Grime, Bassline und 140. Einlass 19:30, DJs ab 22 Uhr.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1134072009689846/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-equinox-krea",
@@ -400,7 +409,8 @@
       ],
       "promoter": "Technoclub",
       "ticketUrl": "https://technoclub.ticket.io/a0uwLB10/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-we-are-one-mtw-poltergst",
@@ -459,7 +469,8 @@
       "ticketUrl": "https://colours-frankfurt.stgdts.com/events/colours-with-woodkin-live-ozzy-riot-rachel-raw-tanzhaus-west-20261212-jOCTV",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-39/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-klaudia-gawlas",
@@ -497,7 +508,8 @@
       "description": "Weitere Acts folgen.",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/neelix-2026",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-12-circle-tresydos",
@@ -568,7 +580,8 @@
       "description": "Feierabend-Clubnacht mit Groove, Tech House und Melodic House.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603120",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-18-rj-solis",
@@ -594,7 +607,8 @@
       "description": "Drei Räume: Robert Johnson, Neu! und MTW. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-18-pracht-addicted",
@@ -615,7 +629,8 @@
       "description": "Tech House und Minimal, erste Ausgabe der Reihe.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603143",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "city": "Darmstadt",
@@ -635,7 +650,8 @@
         "Jonathan Kaspar",
         "Simon Dörken"
       ],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-18-eddytude-george-radsport",
@@ -699,7 +715,8 @@
       "description": "Letzte Hard-Bock-Drauf-Nacht 2026, Gäste aus Würzburg, Bloodmoon übernimmt das Café.",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-18-circle",
@@ -762,7 +779,8 @@
       "description": "Die letzte Ausgabe: Groovy Driving Techno im Mainfloor, Maschinentechno auf dem Secret Floor. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-rj-lifesaver",
@@ -782,7 +800,8 @@
       "description": "All night long. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-pure-psy-sangoma-night",
@@ -798,7 +817,8 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
       "lineup": [],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-early-clubbing",
@@ -839,7 +859,8 @@
       "description": "Ab 21.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600357",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-disco-boys",
@@ -858,7 +879,8 @@
       "description": "Disco-Klassiker und House.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-heat-schranz-sesh",
@@ -882,7 +904,8 @@
       "ticketUrl": "https://watxheat069.ticket.io/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-x-schranz-sesh-w-neon-graveyard-nachtigaller/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-we-are-one-hypertonie",
@@ -945,7 +968,8 @@
       "description": "Berliner und Frankfurter Club-Sound, dazu Downtempo im Café.",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-26/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-19-slpfnk-tokonoma",
@@ -1011,7 +1035,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-24-pracht-bambam-xmas",
@@ -1033,7 +1058,8 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600514",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-24-fuenfsinn-family-affair",
@@ -1087,7 +1113,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-25-move-xmas-rave",
@@ -1119,7 +1146,8 @@
       "ticketUrl": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/move-52/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-25-pracht-xmas-resident",
@@ -1139,7 +1167,8 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603963",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "city": "Darmstadt",
@@ -1161,7 +1190,8 @@
         "Cosmic Cherry",
         "Kim Swim"
       ],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-25-circle-winter-bloom",
@@ -1224,7 +1254,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-26-meihtnachten",
@@ -1241,7 +1272,8 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
       "lineup": [],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-26-prachtnacht-xmas",
@@ -1261,7 +1293,8 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600382",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-26-in-to-hard",
@@ -1277,7 +1310,8 @@
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
       "lineup": [],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "city": "Darmstadt",
@@ -1297,7 +1331,8 @@
         "Wolfram",
         "Thomas Hammann"
       ],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-26-heat-x-sesh",
@@ -1321,7 +1356,8 @@
       "ticketUrl": "https://watxheat069.ticket.io/",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/heat-x-sesh-seasonclosing-2026",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-26-rough-cure-charity",
@@ -1374,6 +1410,33 @@
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/kabinett-der-kuriositaten-7/",
       "lineup": [],
+      "lastChecked": "2026-12-10",
+      "price": null
+    },
+    {
+      "id": "2026-12-26-elfer-people-pleaser",
+      "name": "People Pleaser – Christmas Charity",
+      "start": "2026-12-26T23:00",
+      "end": "2026-12-27T05:00",
+      "city": "Frankfurt",
+      "venue": "Elfer Club",
+      "address": "Kleine Rittergasse 14-20",
+      "genres": [
+        "trance",
+        "hardtechno"
+      ],
+      "lineup": [
+        "CRAVINGS320",
+        "PAU",
+        "VEGO",
+        "DJ Mey b2b MIA"
+      ],
+      "price": 5,
+      "priceNote": "VVK 5 €",
+      "description": "Charity-Rave am zweiten Weihnachtstag: Trance, Bounce und mehr. Weitere Acts folgen.",
+      "ticketUrl": "https://peoplepleaser.ticket.io/",
+      "sourceName": "Elfer Club",
+      "sourceUrl": "https://elferclub.de/events/a36a2ff8-b95b-4619-816f-ffb8d9f51e3f",
       "lastChecked": "2026-12-10"
     },
     {
@@ -1417,7 +1480,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-31-we-are-one-mtw-nye",
@@ -1474,7 +1538,8 @@
       "description": "Vier Floors mit den Crews von Tanzhaus, LUCID und KONKRETE: Techno, House, Hardgroove, Bounce, Trance und Drum & Bass.",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-31-pracht-silvester",
@@ -1496,7 +1561,8 @@
       "description": "Ab 21.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600428",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2026-12-31-bellini-silvesterrave",
@@ -1552,7 +1618,8 @@
         "ATA",
         "Kurzweil Residents"
       ],
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-01-aquarium-silvester",
@@ -1684,7 +1751,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-15-der-gebrochene-freitag",
@@ -1747,7 +1815,8 @@
       "description": "Queerer Rave auf zwei Floors. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-16-colours-14-jahre",
@@ -1781,7 +1850,8 @@
       "description": "Geburtstag auf drei Floors, von groovy House bis zu schnelleren Sounds.",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/programm/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-22-rj-electric-friday",
@@ -1801,7 +1871,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-23-beat-stay-love",
@@ -1817,7 +1888,8 @@
       "description": "Zwei Floors: Drum & Bass und Techno. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-23-past-future-techno",
@@ -1860,7 +1932,8 @@
       "ticketUrl": "https://watxheat069.ticket.io/caueNkRm/",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/heat-seasonopening-2027",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-29-rj-electric-friday",
@@ -1881,7 +1954,8 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-30-heat-vendex",
@@ -1902,7 +1976,8 @@
       "ticketUrl": "https://watxheat069.ticket.io/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-schranz-sesh-seasonopening-2027-w-vendex/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "price": null
     },
     {
       "id": "2027-01-30-heat-dj-toerke",

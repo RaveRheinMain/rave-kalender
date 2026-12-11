@@ -300,6 +300,18 @@
       "lastChecked": "2026-12-10"
     },
     {
+      "name": "Elfer Club",
+      "type": "club",
+      "cities": [
+        "Frankfurt"
+      ],
+      "url": "https://elferclub.de/events",
+      "howToRead": "browser",
+      "notes": "Kleine Rittergasse 14-20, Alt-Sachsenhausen. Own events page with one page per night (category Party/Konzert, time, price). Mostly rock/metal concerts and fun parties (Saufpark, karaoke); some electronic nights like People Pleaser (trance/bounce), Techno & Paint, Momentum. Added on David's request 11.12.2026.",
+      "status": "ok",
+      "lastChecked": "2026-12-10"
+    },
+    {
       "name": "K39",
       "type": "club",
       "cities": [
@@ -450,9 +462,9 @@
       "cities": [
         "Mainz"
       ],
-      "url": "https://www.facebook.com/altespostlager/events",
-      "howToRead": "fb",
-      "notes": "Mombacher Straße 11-15. Bürro is its second floor. No own website. Facebook events page readable without login; HELIX nights also on helixevents.de. The Bürro night on 26.12. was not listed there, so it is left out.",
+      "url": "https://altespostlager.de/programm/",
+      "howToRead": "club-site",
+      "notes": "Mombacher Straße 11-15. Bürro is its second floor. Own programme page (added on David's request 11.12.2026) lists every night with doors time, lineup and price, but has no single event pages, so link the programme page. Most nights are mixed/mainstream (Time Travel, 80s, Ü30 hip hop, Silvester with one house & techno floor) and are left out; rave nights like HELIX go in. Own tickets: altespostlagermainz.ticket.io. Facebook events page (facebook.com/altespostlager/events) also works. The Bürro night on 26.12. is not on the programme, so it stays out.",
       "status": "ok",
       "lastChecked": "2026-12-10"
     },
