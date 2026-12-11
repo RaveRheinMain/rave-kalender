@@ -767,6 +767,8 @@ main {
   font-size: 22px;
   line-height: 1;
 }
+/* set by app.js when the price does not fit on the flyer; the detail view still shows it */
+.flyer-foot.price-too-long .flyer-price { display: none; }
 
 .genres {
   list-style: none;

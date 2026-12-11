@@ -614,6 +614,22 @@
     });
     html += '</div></section>';
     box.innerHTML = html;
+    fitPrices();
+  }
+
+  // A long price text (like "Nur noch Late-Entry-Tickets, Rest an der Abendkasse")
+  // can be wider than the flyer. Then the flyer leaves the price out; the detail
+  // view always shows it. Measured, not guessed, so it works at every screen width
+  // and runs again when the window changes size.
+  function fitPrices() {
+    var feet = document.querySelectorAll('.flyer-foot');
+    // first show every price again (the window may have grown), then measure all at once
+    feet.forEach(function (foot) { foot.classList.remove('price-too-long'); });
+    feet.forEach(function (foot) {
+      if (foot.querySelector('.flyer-price') && foot.scrollWidth > foot.clientWidth + 1) {
+        foot.classList.add('price-too-long');
+      }
+    });
   }
 
   // Short line-up for the flyer: as many artists as fit in about three lines,
@@ -844,6 +860,16 @@
       if (ev.target === dlg) closeDetail(); // click on the dark backdrop
     });
 
+    // measure the prices again after a size change (phone turned, window resized)
+    var lastWidth = window.innerWidth;
+    var resizing;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastWidth) return; // phones fire resize when the address bar hides
+      lastWidth = window.innerWidth;
+      clearTimeout(resizing);
+      resizing = setTimeout(fitPrices, 150);
+    });
+
     window.addEventListener('popstate', function () {
       detailOpenedByUs = false;
       var before = buildURL('');
@@ -865,6 +891,8 @@
       readURL(); // again, now that cities from the data are known
       render();
       if (state.event) openDetail(state.event, false);
+      // the fonts change how wide a price is, so measure again once they are there
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPrices);
     }).catch(function (err) {
       console.error(err);
       $('events').setAttribute('aria-busy', 'false');

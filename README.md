@@ -148,7 +148,7 @@ Pick light, bright colours so the black text on the flyers stays readable.
 npx serve .
 ```
 
-**After changing `assets/app.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-7` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
+**After changing `assets/app.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
 
 **Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `KNOWN_GENRES` in `tools/check-events.mjs` too.
 
