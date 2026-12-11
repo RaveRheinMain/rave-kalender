@@ -19,10 +19,30 @@ A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden
 | `assets/legal.js` | Language switch for those two pages | No |
 | `tools/check-events.mjs` | Checks `events.json` for typos | No |
 | `.github/workflows/check-events.yml` | Tells GitHub to run that check on every change | No |
+| `.github/workflows/daily-update.yml` | **The daily update.** Every morning it removes past events and lets Claude check or research the events, then opens a pull request for you to approve | No |
+| `CLAUDE.md`, `tools/update/` | The rules and instructions Claude follows in the daily update | Only to change the rules |
+| `tools/cleanup-past-events.mjs` | Removes events that are over (no AI) | No |
 
 There is no database, no server and no build step. GitHub Pages serves these files as they are.
 
 **After changing `assets/app.js` or `assets/style.css`:** also change the date after `?v=` in `index.html` (two places, for example `?v=2026-12-11-2` to `?v=2027-01-05`; also in `impressum.html` and `datenschutz.html`). Otherwise phones may keep the old file from their cache next to the new `index.html`, and the site can show no events until the cache runs out.
+
+## Daily update (automatic)
+
+Every morning at about 5:17 (German time) GitHub runs `.github/workflows/daily-update.yml`:
+
+1. `tools/cleanup-past-events.mjs` removes events that are over. This needs no AI.
+2. Claude runs on your Claude plan (Opus 5.5, high effort):
+   - **Daily check:** re-reads the club pages of the events in the next 7 days and fixes times, prices, line-ups and cancellations (`tools/update/check.md`).
+   - **Research, every 3rd day:** goes through all clubs, crews and calendars in `data/sources.json`, adds new nights up to 10 weeks ahead and new clubs (`tools/update/research.md`).
+   - Both follow the rules in `CLAUDE.md`: only nights the club or organizer announces themselves, links only to their own pages, prices like `8 € / ab 0 Uhr 10 €`.
+3. `tools/check-events.mjs` checks the file. Then the workflow opens **one pull request** "Event update <date>" with a list of what is new, changed and removed, plus Claude's notes.
+
+**Nothing goes live until you merge the pull request.** Open it, read the list, and press **Merge pull request**. If you don't merge it, the next morning's run adds to the same pull request. If you close it without merging, the changes are thrown away and the next run starts fresh.
+
+To start a run by hand: **Actions → Daily event update → Run workflow**, then choose `check`, `research` or `cleanup-only`.
+
+It needs two settings, done once: the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (made with `claude setup-token`, valid for one year), and under **Settings → Actions → General → Workflow permissions** both "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests". Without the secret, only past events get removed.
 
 ## Impressum and privacy page
 
@@ -86,7 +106,7 @@ A new genre gets a name made from its id (`deep-house` becomes "Deep House") and
 
 Pick light, bright colours so the black text on the flyers stays readable.
 
-Past events disappear from the site by themselves, so old entries do no harm. They can be cleaned up now and then.
+Past events disappear from the site by themselves, and the daily update removes them from the file every morning.
 
 When you save, GitHub checks the file. If you see a red ✖ next to your change, open it to read what is wrong.
 
