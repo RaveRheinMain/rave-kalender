@@ -29,7 +29,7 @@ const fmtDate = (s) => {
 };
 const price = (e) => e.priceNote || (e.price === null || e.price === undefined ? 'unknown' : `${e.price} €`);
 const link = (e) => (e.sourceUrl ? `[${e.sourceName || 'source'}](${e.sourceUrl})` : 'no link');
-const line = (e) => `**${fmtDate(e.start)}** ${e.name} · ${e.venue}, ${e.city} · ${(e.genres || []).join(', ')} · ${price(e)} · ${link(e)}`;
+const line = (e) => `**${fmtDate(e.start)}** ${esc(e.name)} · ${esc(e.venue)}, ${e.city} · ${(e.genres || []).join(', ')} · ${price(e)} · ${link(e)}`;
 
 const oldById = new Map(before.map((e) => [e.id, e]));
 const newById = new Map(after.map((e) => [e.id, e]));
@@ -41,12 +41,15 @@ const dropped = removed.filter((e) => endOf(e) > berlinNow);
 const FIELDS = { name: 'name', start: 'start', end: 'end', venue: 'club', city: 'city', address: 'address', genres: 'genres',
   lineup: 'line-up', price: 'price', priceNote: 'price text', ticketUrl: 'tickets', sourceUrl: 'link', sourceName: 'link name',
   description: 'description', promoter: 'organizer' };
+// keeps names like "SVN_K" or "*Star*" from turning into italics on GitHub
+const esc = (t) => String(t).replace(/([\\`*_[\]<>|~])/g, '\\$1');
 const show = (k, v) => {
   if (v === undefined || v === null || v === '') return '–';
-  if (Array.isArray(v)) return v.length ? v.join(', ') : '–';
+  if (Array.isArray(v)) return v.length ? esc(v.join(', ')) : '–';
   if (k === 'start' || k === 'end') return fmtDate(v);
+  if (k === 'ticketUrl' || k === 'sourceUrl') return String(v);
   const s = String(v);
-  return s.length > 80 ? s.slice(0, 77) + '…' : s;
+  return esc(s.length > 80 ? s.slice(0, 77) + '…' : s);
 };
 const changed = [];
 for (const e of after) {
@@ -79,7 +82,7 @@ if (added.length) {
 if (changed.length) {
   out.push(`### Changed events (${changed.length})`, '');
   changed.sort((a, b) => a.e.start.localeCompare(b.e.start)).forEach(({ e, o, diffs }) => {
-    out.push(`- **${fmtDate(e.start)}** ${e.name} · ${e.venue} · ${link(e)}`);
+    out.push(`- **${fmtDate(e.start)}** ${esc(e.name)} · ${esc(e.venue)} · ${link(e)}`);
     diffs.forEach((k) => out.push(`  - ${FIELDS[k]}: ${show(k, o[k])} → ${show(k, e[k])}`));
   });
   out.push('');
@@ -91,7 +94,7 @@ if (dropped.length) {
 }
 if (past.length) {
   out.push(`<details><summary>Past events removed (${past.length})</summary>`, '');
-  past.forEach((e) => out.push(`- ${fmtDate(e.start)} ${e.name} · ${e.venue}`));
+  past.forEach((e) => out.push(`- ${fmtDate(e.start)} ${esc(e.name)} · ${esc(e.venue)}`));
   out.push('', '</details>', '');
 }
 if (srcNew.length || srcChanged.length) {
