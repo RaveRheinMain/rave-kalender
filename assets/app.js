@@ -25,7 +25,7 @@
   };
   // bright colours that keep black text readable, used for new genres
   var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
-  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'];
+  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau']; // usual order of the city filters
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
   var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
@@ -37,8 +37,6 @@
     de: {
       skip: 'Zu den Events springen',
       tagline: 'Raves & Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach & Hanau',
-      tape: 'RAVE-KALENDER RHEIN-MAIN ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ HANAU ✶ ',
-      weekcount: function (n) { return '<strong>' + n + '</strong> ' + (n === 1 ? 'Event' : 'Events') + ' in den nächsten 7 Tagen'; },
       langButton: 'EN',
       langLabel: 'Switch to English',
       filterTitle: 'Filter',
@@ -94,8 +92,6 @@
     en: {
       skip: 'Skip to events',
       tagline: 'Raves & club nights in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach & Hanau',
-      tape: 'RAVE-KALENDER RHEIN-MAIN ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ HANAU ✶ ',
-      weekcount: function (n) { return '<strong>' + n + '</strong> ' + (n === 1 ? 'event' : 'events') + ' in the next 7 days'; },
       langButton: 'DE',
       langLabel: 'Auf Deutsch umschalten',
       filterTitle: 'Filters',
@@ -353,12 +349,20 @@
 
   // ---------- Filtering ----------
 
+  // cities that upcoming events take place in: the usual order first, then new ones A–Z.
+  // Like the genres, a city without events gets no filter button.
   function allCities() {
-    var extra = [];
+    var used = [];
     events.forEach(function (e) {
-      if (CITIES.indexOf(e.city) === -1 && extra.indexOf(e.city) === -1) extra.push(e.city);
+      if (used.indexOf(e.city) === -1) used.push(e.city);
     });
-    return CITIES.concat(extra.sort());
+    return used.sort(function (a, b) {
+      var ia = CITIES.indexOf(a), ib = CITIES.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
   }
 
   function whenRange() {
@@ -449,17 +453,12 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
     });
-    var tape = document.querySelector('[data-tape]');
-    if (tape) tape.textContent = new Array(9).join(t('tape'));
+    // the moving tape lists the cities that have events
+    var tapeText = (events.length ? allCities() : CITIES).map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
+    document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
     var lt = $('lang-toggle');
     lt.textContent = t('langButton');
     lt.setAttribute('aria-label', t('langLabel'));
-
-    var today = startOfDay(new Date());
-    var weekEnd = addDays(today, 7);
-    var n = events.filter(function (e) { return e._start < weekEnd; }).length;
-    $('weekcount').innerHTML = t('weekcount')(n);
-
     $('updated').textContent = meta.updated ? t('updated')(formatDate(parseLocal(meta.updated))) : '';
     $('search').value = state.q;
   }
