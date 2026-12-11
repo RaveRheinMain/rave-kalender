@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Rave-Kalender Rhein-Main: the event list. The events come from data/events.json and are drawn by assets/app.js. -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -13,11 +14,12 @@
   <link rel="preload" href="assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-11-6">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-11-7">
 </head>
 <body>
   <a class="skip-link" href="#events" data-i18n="skip">Zu den Events springen</a>
 
+  <!-- Header: moving tape with the cities, smiley logo, language switch -->
   <header class="masthead">
     <div class="tape" aria-hidden="true"><span class="tape-text" data-tape></span></div>
 
@@ -31,7 +33,7 @@
       </svg>
 
       <div class="masthead-text">
-        <h1 class="logo" data-text="Rave Kalender"><span>Rave</span> <span>Kalender</span></h1>
+        <h1 class="logo"><span>Rave</span> <span>Kalender</span></h1>
         <p class="logo-sub">Rhein&#8209;Main</p>
         <p class="tagline" id="tagline">Raves &amp; Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach &amp; Hanau</p>
       </div>
@@ -41,6 +43,7 @@
   </header>
 
   <main>
+    <!-- Search and filters. The chips and the club list are filled by app.js. On phones the filters fold away behind the "Filter" button. -->
     <section class="controls" aria-labelledby="controls-title">
       <h2 class="visually-hidden" id="controls-title" data-i18n="filterTitle">Filter</h2>
 
@@ -87,7 +90,7 @@
         </div>
 
         <div class="filter-row">
-          <label class="filter-label" for="venue-select" data-i18n="venue">Club / Location</label>
+          <label class="filter-label" for="venue-select" data-i18n="venue">Club</label>
           <div class="select-wrap">
             <select id="venue-select"></select>
           </div>
@@ -101,6 +104,7 @@
       </div>
     </section>
 
+    <!-- The flyers, grouped by "Heute", "Dieses Wochenende", month … (filled by app.js) -->
     <section id="events" aria-live="polite" aria-busy="true">
       <p class="status" data-i18n="loading">Lade Events …</p>
     </section>
@@ -116,12 +120,13 @@
     </p>
   </footer>
 
+  <!-- Detail view of one event (filled by app.js) -->
   <dialog class="detail" id="detail" aria-labelledby="detail-title">
     <div class="detail-inner" id="detail-inner"></div>
   </dialog>
 
   <noscript><p class="noscript">Diese Seite braucht JavaScript, um die Events anzuzeigen. / This site needs JavaScript to show events.</p></noscript>
 
-  <script src="assets/app.js?v=2026-12-11-4" defer></script>
+  <script src="assets/app.js?v=2026-12-11-7" defer></script>
 </body>
 </html>

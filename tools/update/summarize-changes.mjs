@@ -3,6 +3,7 @@
 // Run it with:  node tools/update/summarize-changes.mjs <old-events.json> <old-sources.json> <notes.md> <previous-pr-body.md> <run-line>
 // Every argument may point to a missing file. The text goes to stdout.
 import { readFileSync, existsSync } from 'node:fs';
+import { berlinNow, endOf } from '../lib/event-time.mjs';
 
 const [oldEventsPath, oldSourcesPath, notesPath, prevBodyPath, runLine = ''] = process.argv.slice(2);
 const read = (p) => (p && existsSync(p) ? readFileSync(p, 'utf8') : '');
@@ -13,16 +14,13 @@ const after = JSON.parse(readFileSync(new URL('../../data/events.json', import.m
 const srcBefore = json(oldSourcesPath, {});
 const srcAfter = json(new URL('../../data/sources.json', import.meta.url).pathname, {});
 
-const berlinNow = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' })
-  .format(new Date()).replace(' ', 'T');
-const endOf = (e) => {
-  if (/T\d{2}:\d{2}$/.test(e.end || '')) return e.end;
-  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(e.start || '');
-  if (!m) return '';
-  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], m[4] === undefined ? 22 : +m[4], m[5] === undefined ? 0 : +m[5]);
-  return new Date(t + 8 * 3600e3).toISOString().slice(0, 16);
-};
+const now = berlinNow();
 
+// ---------- Formatting for GitHub markdown ----------
+
+// keeps names like "SVN_K" or "*Star*" from turning into italics on GitHub
+const esc = (t) => String(t).replace(/([\\`*_[\]<>|~])/g, '\\$1');
+// "2027-01-15T23:00" -> "15.01. 23:00"
 const fmtDate = (s) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/.exec(s || '');
   return m ? `${m[3]}.${m[2]}.${m[4] ? ' ' + m[4] : ''}` : s;
@@ -31,18 +29,20 @@ const price = (e) => e.priceNote || (e.price === null || e.price === undefined ?
 const link = (e) => (e.sourceUrl ? `[${e.sourceName || 'source'}](${e.sourceUrl})` : 'no link');
 const line = (e) => `**${fmtDate(e.start)}** ${esc(e.name)} · ${esc(e.venue)}, ${e.city} · ${(e.genres || []).join(', ')} · ${price(e)} · ${link(e)}`;
 
+// ---------- What changed ----------
+
 const oldById = new Map(before.map((e) => [e.id, e]));
 const newById = new Map(after.map((e) => [e.id, e]));
 const added = after.filter((e) => !oldById.has(e.id));
 const removed = before.filter((e) => !newById.has(e.id));
-const past = removed.filter((e) => endOf(e) <= berlinNow);
-const dropped = removed.filter((e) => endOf(e) > berlinNow);
+// removed because they are over (the cleanup script) or for another reason (Claude, see the notes)
+const past = removed.filter((e) => endOf(e) <= now);
+const dropped = removed.filter((e) => endOf(e) > now);
 
+// the fields compared for "changed", with the label used in the list
 const FIELDS = { name: 'name', start: 'start', end: 'end', venue: 'club', city: 'city', address: 'address', genres: 'genres',
   lineup: 'line-up', price: 'price', priceNote: 'price text', ticketUrl: 'tickets', sourceUrl: 'link', sourceName: 'link name',
   description: 'description', promoter: 'organizer' };
-// keeps names like "SVN_K" or "*Star*" from turning into italics on GitHub
-const esc = (t) => String(t).replace(/([\\`*_[\]<>|~])/g, '\\$1');
 const show = (k, v) => {
   if (v === undefined || v === null || v === '') return '–';
   if (Array.isArray(v)) return v.length ? esc(v.join(', ')) : '–';
@@ -67,6 +67,8 @@ const srcChanged = srcList(srcAfter).filter((s) => {
   const o = srcOld.get(s.name);
   return o && (o.url !== s.url || o.status !== s.status || o.notes !== s.notes);
 });
+
+// ---------- The pull request text ----------
 
 const out = [];
 out.push(`## Changes compared with the live site`);

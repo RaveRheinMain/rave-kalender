@@ -1,62 +1,61 @@
 # Rave-Kalender Rhein-Main
 
-A free calendar of upcoming raves and club nights in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach and Hanau, in the style of a wall of 90s rave flyers.
+**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, on one page, in the style of a wall of 90s rave flyers.**
 
-> **Real events.** Every event in `data/events.json` is announced by the club or the organizer themselves, linked in `sourceUrl`. The first research pass was done on 10 December 2026. Where to look for new events is listed in `data/sources.json`.
+👉 **[raverheinmain.github.io/rave-kalender](https://raverheinmain.github.io/rave-kalender/)**
 
-## What is in this folder
+![The Rave-Kalender on a desktop and on a phone](docs/screenshot.jpg)
 
-| File | What it is | Do you need to touch it? |
-| --- | --- | --- |
-| `data/events.json` | **All events.** The only file that changes day to day. | Yes, this is where events live |
-| `data/sources.json` | **Where to look for events:** calendars, clubs and crews, with notes on how to read each one | When you find a new source |
-| `index.html` | The page itself | Rarely |
-| `assets/style.css` | The look: colours, fonts, flyer style | Only to change the design |
-| `assets/app.js` | Filters, language switch, detail view, genre names and colours | Rarely |
-| `assets/fonts/` | The three fonts, stored here so no visitor data goes to Google | No |
-| `impressum.html` | Impressum (legal notice), German and English | Only if your address or email changes |
-| `datenschutz.html` | Privacy policy, German and English | Only if you add something that sends visitor data somewhere |
-| `assets/legal.js` | Language switch for those two pages | No |
-| `tools/check-events.mjs` | Checks `events.json` for typos | No |
-| `.github/workflows/check-events.yml` | Tells GitHub to run that check on every change | No |
-| `.github/workflows/daily-update.yml` | **The daily update.** Every morning it removes past events and lets Claude check or research the events, then opens a pull request for you to approve | No |
-| `CLAUDE.md`, `tools/update/` | The rules and instructions Claude follows in the daily update | Only to change the rules |
-| `tools/cleanup-past-events.mjs` | Removes events that are over (no AI) | No |
+## Features
 
-There is no database, no server and no build step. GitHub Pages serves these files as they are.
+- **Every night as a flyer**, grouped by *Heute*, *Morgen*, *Dieses Wochenende*, *Nächste Woche* and by month.
+- **Filters** for genre, city, date (today, weekend, 7 days or a date range) and club, plus a free-text search for names, clubs and DJs. Every filter shows how many events it would find and hides options that would find nothing.
+- **Shareable links:** the filters and the open event live in the address bar, so any view can be sent to friends.
+- **Detail view** with the full line-up, entry price, a map link and a link to the club's or organizer's own page.
+- **German and English**, remembered on the device.
+- **Built for phones first:** the filters fold away behind one button, and the back button closes an open event.
+- **Private by design:** no cookies, no tracking, no ads, and the fonts are served from this repository, so no visitor data goes to Google.
+- **No build step and no server:** plain HTML, CSS and JavaScript, served as they are by GitHub Pages.
 
-**After changing `assets/app.js` or `assets/style.css`:** also change the date after `?v=` in `index.html` (two places, for example `?v=2026-12-11-2` to `?v=2027-01-05`; also in `impressum.html` and `datenschutz.html`). Otherwise phones may keep the old file from their cache next to the new `index.html`, and the site can show no events until the cache runs out.
+## Where the events come from
 
-## Daily update (automatic)
+Every event comes from the club or the organizer themselves, and links back to that page.
 
-Every morning at about 5:17 (German time) GitHub runs `.github/workflows/daily-update.yml`:
+- **Only nights the venue or organizer announces on their own website, Instagram or Facebook page.** Third-party calendars (Resident Advisor, Xceed, regioactive, rausgegangen and similar) are only used to *find* nights. A night that is only listed there stays out.
+- **`sourceUrl`** always points to the club's or organizer's own page, never to a third-party site. **`ticketUrl`** is only their own ticket shop.
+- **Electronic music only:** techno, house, drum & bass, trance, psytrance, hardtechno, bass, hardcore and similar. No charts, 80s/90s, Ü30, schlager or concerts, and no fetish or play parties.
+- **Nothing is invented.** Times, prices and line-ups come from the source page. An unknown price or start time is shown as unknown.
 
-1. `tools/cleanup-past-events.mjs` removes events that are over. This needs no AI.
-2. Claude runs on your Claude plan (Opus 5.5, high effort):
-   - **Daily check:** re-reads the club pages of the events in the next 7 days and fixes times, prices, line-ups and cancellations (`tools/update/check.md`).
-   - **Research, every 3rd day:** goes through all clubs, crews and calendars in `data/sources.json`, adds new nights up to 10 weeks ahead and new clubs (`tools/update/research.md`).
-   - Both follow the rules in `CLAUDE.md`: only nights the club or organizer announces themselves, links only to their own pages, prices like `8 € / ab 0 Uhr 10 €`.
-3. `tools/check-events.mjs` checks the file. Then the workflow opens **one pull request** "Event update <date>" with a list of what is new, changed and removed, plus Claude's notes.
+The full rules are in [`CLAUDE.md`](CLAUDE.md). The clubs, crews and calendars that are checked, with notes on how to read each one, are in [`data/sources.json`](data/sources.json).
 
-**Nothing goes live until you merge the pull request.** Open it, read the list, and press **Merge pull request**. If you don't merge it, the next morning's run adds to the same pull request. If you close it without merging, the changes are thrown away and the next run starts fresh.
+## How the data stays up to date
 
-To start a run by hand: **Actions → Daily event update → Run workflow**, then choose `check`, `research` or `cleanup-only`.
+All events live in one file, [`data/events.json`](data/events.json). Past events disappear from the page on their own, and a GitHub workflow keeps the file current:
 
-It needs two settings, done once: the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (made with `claude setup-token`, valid for one year), and under **Settings → Actions → General → Workflow permissions** both "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests". Without the secret, only past events get removed.
+Every morning at about 5:17 (German time), [`.github/workflows/daily-update.yml`](.github/workflows/daily-update.yml):
 
-## Impressum and privacy page
+1. **Removes past events** with `tools/cleanup-past-events.mjs`. This needs no AI.
+2. **Lets Claude check or research**, following the rules in `CLAUDE.md`:
+   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 7 days and fixes times, prices, line-ups and cancellations.
+   - **Research, every third day** ([`tools/update/research.md`](tools/update/research.md)): goes through every club, crew and calendar in `data/sources.json`, adds new nights up to about 10 weeks ahead and looks for new clubs.
+3. **Checks the file** with `tools/check-events.mjs`.
+4. **Opens one pull request**, "Event update ‹date›", listing what is new, changed and removed, plus Claude's notes.
 
-`impressum.html` holds the name, address and email shown in the Impressum. They appear once in the contact box near the top (shared by the German and English version) and the name once more under "§ 18 Abs. 2 MStV". If you move or change your email, update both spots.
+**Nothing goes live until the pull request is merged by hand.** If it is not merged, the next morning's run adds to the same pull request. If it is closed without merging, the changes are dropped and the next run starts fresh.
 
-`datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content. If you ever add analytics, an embedded map, a contact form or ads, that page has to be updated first.
+To start a run by hand: **Actions → Daily event update → Run workflow**, then pick `check`, `research` or `cleanup-only`.
 
-Both pages use `assets/style.css` too, so when you change the `?v=` date in `index.html`, change it in these two files as well.
+<details>
+<summary><b>One-time setup of the workflow</b></summary>
 
-These texts are a good-faith starting point, not legal advice.
+- Repository secret **`CLAUDE_CODE_OAUTH_TOKEN`**, made with `claude setup-token` (valid for one year). Without it, only past events are removed.
+- **Settings → Actions → General → Workflow permissions:** "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests".
 
-## How to add or change an event
+</details>
 
-Open `data/events.json` on GitHub, click the pencil icon, and copy an existing event block. One event looks like this:
+## Adding or changing an event by hand
+
+Open `data/events.json` on GitHub, click the pencil icon and copy an existing event block. One event looks like this:
 
 ```json
 {
@@ -66,11 +65,12 @@ Open `data/events.json` on GitHub, click the pencil icon, and copy an existing e
   "end": "2027-02-07T06:00",
   "city": "Mainz",
   "venue": "Haus Mainusch",
+  "address": "Beispielstraße 1",
   "genres": ["techno", "dnb"],
   "lineup": ["Artist One", "Artist Two"],
   "price": 10,
   "priceNote": "VVK 10 € / AK 12 €",
-  "description": "One or two sentences.",
+  "description": "Ein oder zwei kurze Sätze auf Deutsch.",
   "ticketUrl": "https://…",
   "sourceName": "Haus Mainusch",
   "sourceUrl": "https://haus-mainusch.de/…",
@@ -78,48 +78,89 @@ Open `data/events.json` on GitHub, click the pencil icon, and copy an existing e
 }
 ```
 
-Rules:
+| Field | What goes in |
+| --- | --- |
+| `id` | Unique, lowercase `a-z`, `0-9` and `-`, date first. |
+| `start`, `end` | German local time as `YYYY-MM-DDTHH:MM`. `end` is optional. Without a known start time, write only the date (`2027-01-22`); the site then shows "Uhrzeit unbekannt". |
+| `city`, `venue`, `address` | `address` (street) is optional and used for the map link. |
+| `genres` | One or more genre ids. The first one sets the flyer colour. See [New genres](#new-genres). |
+| `lineup` | A list of artists, may be empty. |
+| `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €`, `frei bis 0 Uhr` or `ausverkauft`. |
+| `description` | One or two short sentences in German, in your own words. |
+| `sourceName`, `sourceUrl` | The club's or organizer's own page for the night (see the rules above). |
+| `ticketUrl` | Optional, only the club's or organizer's own ticket shop. |
+| `promoter` | Optional, who runs the night. |
+| `secretLocation`, `locationNote` | Optional. `true` hides the map link; add a note like "Adresse per Telegram". |
+| `lastChecked` | The date the details were last checked on the source. |
 
-- **Only events the venue or organizer lists themselves.** An event goes in only if the club or the organizer announces it on their own website or their own Instagram or Facebook page. If it is **only** on third-party sites like ra.co, regioactive, Xceed, mvp.de or rausgegangen, leave it out. Those sites are fine for finding events, then check the club or organizer.
-- **sourceUrl: the venue's or organizer's own page that lists the event**, best the club website page for that night. If the club has no website or doesn't list it, use the organizer's website; otherwise the event on the club's or organizer's Facebook or Instagram. **Never link third-party sites.** `data/sources.json` has the right link for each club.
-- **ticketUrl** (optional): only the venue's or organizer's own ticket shop.
-
-- **id**: unique, lowercase, only letters, numbers and `-`. Date plus name works well.
-- **start / end**: German local time, written as `YYYY-MM-DDTHH:MM`. `end` is optional. If the club has not said when it starts, write only the date (`2027-01-22`); the site then shows "Uhrzeit unbekannt".
-- **address** and **promoter** (optional): street address for the map link, and who runs the night.
-- **genres**: one or more genre ids, lowercase with `-` between words. The first one sets the flyer colour. The site knows `techno`, `house`, `dnb`, `hardtechno`, `trance`, `bass` and `other`, but any new genre works too (see below).
-- **price**: a number in euros, `0` for free entry, or `null` if unknown. An unknown price is left off the flyer, and the event view says "Eintritt: unbekannt". `priceNote` (optional) is shown instead of the number, for things like "Spende", "VVK / AK" or "ausverkauft".
-- **secretLocation** (optional): `true` hides the map link. Add a `locationNote` like "Adresse per Telegram".
+Keep the events sorted by `start`. When you save, run `node tools/check-events.mjs` (or let the next daily run do it); it points out typos and missing fields.
 
 ### New genres
 
-The genre filter is built from the events. A genre gets its own filter button as soon as at least one upcoming event uses it, and disappears again when no upcoming event has it. So to add Dubstep, simply write `"genres": ["dubstep"]` on a Dubstep event.
+The genre filter is built from the events: a genre gets its own button as soon as one upcoming event uses it, and disappears when none does. So for a Dubstep night, simply write `"genres": ["dubstep"]`.
 
-A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a free colour. To choose the name or colour yourself, add a `genres` section at the top of `events.json`:
+A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a free colour. To choose them yourself, add it to the `genres` section at the top of `events.json`:
 
 ```json
 "genres": {
-  "dubstep": { "de": "Dubstep", "en": "Dubstep", "color": "#ffd23f" },
-  "dnb": { "de": "DnB", "en": "DnB" }
-},
+  "dubstep": { "de": "Dubstep", "en": "Dubstep", "color": "#ffd23f" }
+}
 ```
 
 Pick light, bright colours so the black text on the flyers stays readable.
 
-Past events disappear from the site by themselves, and the daily update removes them from the file every morning.
+## Project structure
 
-When you save, GitHub checks the file. If you see a red ✖ next to your change, open it to read what is wrong.
+```
+├── index.html                The event list
+├── impressum.html            Impressum (legal notice), German and English
+├── datenschutz.html          Privacy policy, German and English
+├── CLAUDE.md                 Rules for the automatic updates (which events belong on the site)
+├── LICENSE                   MIT License for the code
+├── assets/
+│   ├── app.js                Loads the events, draws the flyers, filters, language, detail view
+│   ├── legal.js              Language switch of the Impressum and privacy pages
+│   ├── style.css             The whole look, for all three pages
+│   └── fonts/                Anton, Rubik Mono One and Space Mono, with their licenses
+├── data/
+│   ├── events.json           All events (the only file that changes day to day)
+│   └── sources.json          Clubs, crews and calendars to check, with reading notes
+├── tools/
+│   ├── check-events.mjs      Checks events.json for mistakes
+│   ├── cleanup-past-events.mjs  Removes events that are over
+│   ├── lib/event-time.mjs    Shared time rules ("when is an event over?")
+│   └── update/               Instructions and helpers for the daily update
+│       ├── check.md          Task of the daily check
+│       ├── research.md       Task of the research run
+│       ├── upcoming.mjs      Lists the next days' events by source page
+│       ├── summarize-changes.mjs  Writes the pull request text
+│       └── mcp.json          Browser for Claude (Playwright)
+├── docs/screenshot.jpg       The picture at the top of this page
+└── .github/workflows/
+    └── daily-update.yml      The daily update
+```
 
-## Try it on your own computer
+## Working on the site
 
-Opening `index.html` directly does not load the events (browsers block that). From this folder, run:
+**Run it locally.** Opening `index.html` straight from the disk does not load the events (browsers block that). From the repository folder, start any static server and open the address it prints:
 
 ```
 npx serve .
 ```
 
-and open the address it prints.
+**After changing `assets/app.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-7` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
 
-## Fonts
+**Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `KNOWN_GENRES` in `tools/check-events.mjs` too.
 
-Anton, Rubik Mono One and Space Mono, all under the SIL Open Font License (see `assets/fonts/`).
+## Impressum and privacy
+
+- [Impressum](https://raverheinmain.github.io/rave-kalender/impressum.html) · [Datenschutz](https://raverheinmain.github.io/rave-kalender/datenschutz.html)
+- The name, address and email of the Impressum are in `impressum.html`: once in the contact box near the top and the name once more under "§ 18 Abs. 2 MStV".
+- `datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content. If analytics, an embedded map, a contact form or ads are ever added, that page has to be updated first.
+- These texts are a good-faith starting point, not legal advice.
+
+## License
+
+- **Code:** [MIT License](LICENSE). Use it, change it, build your own city's calendar with it; just keep the copyright notice.
+- **Event data** (`data/`): not covered by the MIT License. The events are compiled from public announcements by the clubs and organizers, and their names, line-ups and details belong to them. Every event links to its source.
+- **Fonts:** Anton, Rubik Mono One and Space Mono keep their [SIL Open Font License 1.1](assets/fonts/) (license files included).

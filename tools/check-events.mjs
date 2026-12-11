@@ -1,12 +1,15 @@
 // Checks data/events.json for mistakes before it goes live.
 // Run it with:  node tools/check-events.mjs
-// GitHub runs it automatically for every change (see .github/workflows/check-events.yml).
+// The daily update workflow runs it after every update (see .github/workflows/daily-update.yml),
+// and Claude runs it before finishing (see CLAUDE.md).
 import { readFileSync } from 'node:fs';
 
 // Genres the site already knows. Other genres are fine too (for example "dubstep"):
 // they get their own filter automatically. This check only lists them, so a typo
 // like "tecno" is easy to spot.
+// Keep in sync with GENRE_INFO in assets/app.js.
 const KNOWN_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
+const GENRE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/; // like "deep-house"
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const file = new URL('../data/events.json', import.meta.url);
@@ -21,16 +24,21 @@ try {
 
 const problems = [];
 const ids = new Set();
-const newGenres = new Set();
+const newGenres = new Set(); // genres that are neither known nor defined in "genres"
+
+// ---------- The file as a whole ----------
+
 if (data.genres !== undefined && (typeof data.genres !== 'object' || Array.isArray(data.genres))) {
   problems.push('"genres" must be an object like { "dubstep": { "de": "Dubstep", "en": "Dubstep", "color": "#ffd23f" } }');
 }
 Object.entries((data.genres && typeof data.genres === 'object') ? data.genres : {}).forEach(([g, info]) => {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g)) problems.push(`genres: "${g}" must be lowercase letters, numbers and -`);
+  if (!GENRE_ID.test(g)) problems.push(`genres: "${g}" must be lowercase letters, numbers and -`);
   if (info && info.color && !/^#[0-9a-fA-F]{6}$/.test(info.color)) problems.push(`genres: colour of "${g}" must look like #ffd23f`);
 });
 if (!Array.isArray(data.events)) problems.push('"events" must be a list');
 if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look like 2026-12-31');
+
+// ---------- Each event ----------
 
 (data.events || []).forEach((e, i) => {
   const where = `event #${i + 1} (${e.id || e.name || 'no id'})`;
@@ -44,7 +52,7 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   if (e.start && e.end && e.end <= e.start) problems.push(`${where}: "end" is before "start"`);
   if (e.genres && (!Array.isArray(e.genres) || !e.genres.length)) problems.push(`${where}: "genres" must be a list with at least one genre`);
   (Array.isArray(e.genres) ? e.genres : []).forEach((g) => {
-    if (typeof g !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g)) {
+    if (typeof g !== 'string' || !GENRE_ID.test(g)) {
       problems.push(`${where}: genre "${g}" must be lowercase letters, numbers and - (like "deep-house")`);
     } else if (!KNOWN_GENRES.includes(g) && !(data.genres && data.genres[g])) {
       newGenres.add(g);
@@ -57,6 +65,8 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   });
   if (e.lastChecked && !DATE.test(e.lastChecked)) problems.push(`${where}: "lastChecked" must look like 2026-12-31`);
 });
+
+// ---------- Result ----------
 
 if (problems.length) {
   console.error(`✖ Found ${problems.length} problem(s) in data/events.json:`);

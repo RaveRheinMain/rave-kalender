@@ -4,13 +4,21 @@
    handles filters, language and the detail view.
    You normally never need to change this file: new events
    go into data/events.json.
+
+   Plain JavaScript, no libraries and no build step.
+   The filters live in the URL (?genre=techno&city=mainz …),
+   so every view can be shared as a link.
+
+   After changing this file, raise the ?v= tag in index.html
+   so phones load the new version.
    ========================================================== */
 (function () {
   'use strict';
 
   // ---------- Settings ----------
 
-  // Known genres: name and flyer colour. A genre that is not in this list
+  // Known genres: name and flyer colour. Keep the ids in sync with
+  // KNOWN_GENRES in tools/check-events.mjs. A genre that is not in this list
   // still works: it gets a filter chip as soon as one event uses it, a name
   // made from its id ("dubstep" -> "Dubstep") and a colour from SPARE_COLOURS.
   // Names and colours can also be set in data/events.json under "genres".
@@ -149,12 +157,14 @@
   };
 
   // ---------- State ----------
+  // Everything the page shows follows from `state`. It is read from the URL
+  // on start and written back to the URL after every change (see writeURL).
 
   var events = [];      // all upcoming events (past ones removed)
   var genreList = [];   // genres that upcoming events use, in filter order
   var meta = {};        // "updated" date etc. from events.json
   var state = defaultState();
-  var detailOpenedByUs = false;
+  var detailOpenedByUs = false; // true when opening the detail view added a history entry
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function defaultState() {
@@ -171,6 +181,7 @@
     };
   }
 
+  // text in the chosen language (falls back to German)
   function t(key) {
     var v = TEXT[state.lang][key];
     return v === undefined ? TEXT.de[key] : v;
@@ -209,12 +220,14 @@
   function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function dowMon0(d) { return (d.getDay() + 6) % 7; } // Monday = 0 … Sunday = 6
 
+  // small stable number from a text, used for the flyer tilt and spare colours
   function hash(s) {
     var h = 0;
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
     return Math.abs(h);
   }
 
+  // name and colour of a genre: events.json "genres" first, then GENRE_INFO
   function genreInfo(g) {
     var extra = (meta.genres && meta.genres[g]) || {};
     var base = GENRE_INFO[g] || {};
@@ -257,7 +270,7 @@
 
   function timeText(e) {
     if (e._noTime) return t('timeUnknown');
-    if (!e._end || !e.end) return hm(e._start) + ' – ' + t('openEnd');
+    if (!e.end) return hm(e._start) + ' – ' + t('openEnd');
     return hm(e._start) + ' – ' + hm(e._end);
   }
 
@@ -270,6 +283,8 @@
     });
   }
 
+  // Adds the computed fields every event needs (they start with "_"),
+  // drops past events, sorts by start and builds the genre filter order.
   function prepare(data) {
     meta = data || {};
     var now = new Date();
@@ -310,6 +325,8 @@
   }
 
   // ---------- URL <-> state ----------
+  // ?lang=en  &genre=techno,house  &city=mainz  &club=<venue id>
+  // &when=today|weekend|week|range  &from=YYYY-MM-DD  &to=YYYY-MM-DD  &q=<search>  &event=<id>
 
   function readURL() {
     var p = new URLSearchParams(location.search);
@@ -367,6 +384,7 @@
     });
   }
 
+  // [from, until) of the "Wann" filter; until may be null (open). null = no time filter.
   function whenRange() {
     var now = new Date();
     var today = startOfDay(now);
@@ -390,6 +408,8 @@
     }
   }
 
+  // Does an event pass all filters? `ignore` skips some of them, e.g.
+  // { genre: true } to count how many events each genre chip would show.
   function matches(e, ignore) {
     ignore = ignore || {};
     if (!ignore.genre && state.genres.length &&
@@ -418,6 +438,8 @@
 
   // ---------- Grouping ("Heute", "Dieses Wochenende", …) ----------
 
+  // heading an event is listed under: today, tomorrow, this weekend,
+  // this week, next week, then one heading per month
   function groupOf(e) {
     var today = startOfDay(new Date());
     var day = startOfDay(e._start);
@@ -438,6 +460,7 @@
 
   // ---------- Rendering ----------
 
+  // redraws everything after a change of the state
   function render() {
     document.documentElement.lang = state.lang;
     applyStaticTexts();
@@ -446,6 +469,7 @@
     writeURL();
   }
 
+  // fixed texts of the page (data-i18n), tape, tagline and links in the chosen language
   function applyStaticTexts() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'));
@@ -558,6 +582,7 @@
     sel.value = state.venue;
   }
 
+  // the flyers, grouped under headings, plus result count and filter badge
   function renderList() {
     var box = $('events');
     box.setAttribute('aria-busy', 'false');
@@ -610,6 +635,7 @@
     return html;
   }
 
+  // one flyer; the event name is a real link (?event=<id>) so it also works in a new tab
   function card(e) {
     var tilt = ((hash(e.id) % 50) - 25) / 10; // between -2.5 and 2.5 degrees
     var main = e.genres[0];
@@ -667,6 +693,7 @@
     $('detail-close').addEventListener('click', closeDetail);
   }
 
+  // push = add a history entry, so the phone's back button closes the view
   function openDetail(id, push) {
     var e = findEvent(id);
     if (!e) { state.event = ''; return; }
@@ -698,6 +725,7 @@
     setTimeout(finish, 300); // in case the animation does not run
   }
 
+  // after the dialog closed: clean up the URL and put the focus back on the flyer
   function onDetailClosed() {
     if (!state.event) return;
     var id = state.event;

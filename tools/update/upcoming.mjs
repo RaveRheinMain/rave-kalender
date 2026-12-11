@@ -2,24 +2,29 @@
 // so the daily check opens every source page only once.
 // Run it with:  node tools/update/upcoming.mjs 10
 import { readFileSync } from 'node:fs';
+import { berlinDate } from '../lib/event-time.mjs';
 
 const days = Number(process.argv[2] || 10);
 const data = JSON.parse(readFileSync(new URL('../../data/events.json', import.meta.url), 'utf8'));
 let sources = {};
-try { sources = JSON.parse(readFileSync(new URL('../../data/sources.json', import.meta.url), 'utf8')); } catch {}
+try {
+  sources = JSON.parse(readFileSync(new URL('../../data/sources.json', import.meta.url), 'utf8'));
+} catch {
+  // no source list: the output simply has no reading hints
+}
 
-const berlin = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d);
-const today = berlin(new Date());
-const last = berlin(new Date(Date.now() + days * 864e5));
+const today = berlinDate();
+const last = berlinDate(new Date(Date.now() + days * 864e5));
 
 // how to read each host, from sources.json
 const hint = {};
 for (const list of ['clubs', 'crews', 'calendars']) {
   for (const s of sources[list] || []) {
-    try { hint[new URL(s.url).host.replace(/^www\./, '')] = s.howToRead; } catch {}
+    try { hint[new URL(s.url).host.replace(/^www\./, '')] = s.howToRead; } catch { /* entry without a valid url */ }
   }
 }
 
+// events of the window, grouped by source page
 const groups = new Map();
 for (const e of data.events || []) {
   const day = (e.start || '').slice(0, 10);
@@ -33,7 +38,7 @@ let n = 0;
 console.log(`Events from ${today} to ${last} (Berlin), grouped by source page:\n`);
 for (const [url, list] of [...groups.entries()].sort((a, b) => a[1][0].start.localeCompare(b[1][0].start))) {
   let host = '';
-  try { host = new URL(url).host.replace(/^www\./, ''); } catch {}
+  try { host = new URL(url).host.replace(/^www\./, ''); } catch { /* "(no sourceUrl)" */ }
   console.log(`## ${url}${hint[host] ? `   (howToRead: ${hint[host]})` : ''}`);
   for (const e of list) {
     n++;

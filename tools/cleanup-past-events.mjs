@@ -6,34 +6,14 @@
 //   - it ends at "end" if it has one,
 //   - otherwise 8 hours after "start",
 //   - an event with only a date (no start time) counts as starting at 22:00.
-// All times are German local time (Europe/Berlin).
+// All times are German local time (Europe/Berlin). The rule lives in tools/lib/event-time.mjs.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { berlinNow, endOf } from './lib/event-time.mjs';
 
-const DEFAULT_LENGTH_HOURS = 8;
 const file = new URL('../data/events.json', import.meta.url);
 const raw = readFileSync(file, 'utf8');
 const data = JSON.parse(raw);
-
-// "now" in Berlin, as "YYYY-MM-DDTHH:MM", so it compares directly with the event times.
-const parts = Object.fromEntries(
-  new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date()).map((p) => [p.type, p.value]),
-);
-const now = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
-
-function plusHours(local, hours) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(local || '');
-  if (!m) return null;
-  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], m[4] === undefined ? 22 : +m[4], m[5] === undefined ? 0 : +m[5]);
-  return new Date(t + hours * 3600e3).toISOString().slice(0, 16);
-}
-
-function endOf(e) {
-  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(e.end || '')) return e.end;
-  return plusHours(e.start, DEFAULT_LENGTH_HOURS);
-}
+const now = berlinNow();
 
 const keep = [];
 const gone = [];
@@ -47,6 +27,7 @@ if (!gone.length) {
   process.exit(0);
 }
 data.events = keep;
+// same 2-space formatting as the file, and keep its final newline
 writeFileSync(file, JSON.stringify(data, null, 2) + (raw.endsWith('\n') ? '\n' : ''));
 console.log(`Removed ${gone.length} past event(s), ${keep.length} left (now ${now} Berlin time):`);
 gone.forEach((e) => console.log(`  - ${e.start}  ${e.name} (${e.venue})`));
