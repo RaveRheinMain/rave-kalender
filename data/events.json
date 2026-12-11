@@ -186,35 +186,6 @@
       "lastChecked": "2026-12-11"
     },
     {
-      "id": "2026-12-11-vernaschen",
-      "name": "(Ver)Naschen",
-      "start": "2026-12-11T23:00",
-      "end": "2026-12-12T08:00",
-      "city": "Frankfurt",
-      "venue": "K39",
-      "address": "Kaiserstraße 39",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Acidine",
-        "Belgian Stallion",
-        "Blossombae",
-        "c.7even",
-        "duvain",
-        "LUZIA",
-        "SHE'OL",
-        "VERSA",
-        "Vicky"
-      ],
-      "price": 20,
-      "promoter": "Atelier Obskur",
-      "description": "Winterliche Nacht mit DJs, Dragshow von Sin Gal Serve und zwei Playrooms. Einlass ab 21 und nur mit passendem Dresscode.",
-      "sourceName": "Atelier Obskur (Veranstalter)",
-      "sourceUrl": "https://www.atelier-obskur.de/next-naschen",
-      "lastChecked": "2026-12-11"
-    },
-    {
       "id": "2026-12-11-helix-altes-postlager",
       "name": "HELIX x Altes Postlager",
       "start": "2026-12-11T23:00",
