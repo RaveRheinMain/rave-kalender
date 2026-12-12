@@ -1,10 +1,10 @@
-# Rave-Kalender Rhein-Main
+# Bassgeht Rhein-Main
 
-**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, on one page, in the style of a wall of 90s rave flyers.**
+**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden and Darmstadt, on one page, in the style of a wall of 90s rave flyers.**
 
-👉 **[raverheinmain.github.io/rave-kalender](https://raverheinmain.github.io/rave-kalender/)**
+👉 **[bassgeht.de](https://bassgeht.de/)**
 
-![The Rave-Kalender on a desktop and on a phone](docs/screenshot.jpg)
+![Bassgeht on a desktop and on a phone](docs/screenshot.jpg)
 
 ## Features
 
@@ -154,7 +154,7 @@ npx serve .
 
 ## Impressum and privacy
 
-- [Impressum](https://raverheinmain.github.io/rave-kalender/impressum.html) · [Datenschutz](https://raverheinmain.github.io/rave-kalender/datenschutz.html)
+- [Impressum](https://bassgeht.de/impressum.html) · [Datenschutz](https://bassgeht.de/datenschutz.html)
 - The name, address and email of the Impressum are in `impressum.html`: once in the contact box near the top and the name once more under "§ 18 Abs. 2 MStV".
 - `datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content. If analytics, an embedded map, a contact form or ads are ever added, that page has to be updated first.
 - These texts are a good-faith starting point, not legal advice.

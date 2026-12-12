@@ -1,5 +1,5 @@
 /* ==========================================================
-   Rave-Kalender Rhein-Main – App
+   Bassgeht Rhein-Main – App
    Loads data/events.json, shows the events as flyers and
    handles filters, language and the detail view.
    You normally never need to change this file: new events
@@ -33,7 +33,8 @@
   };
   // bright colours that keep black text readable, used for new genres
   var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
-  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau']; // usual order of the city filters
+  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau']; // usual order of the city filters (a city only gets a filter once it has events)
+  var TAGLINE_CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach']; // used in the tagline and tape only if no events could be loaded
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
   var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
@@ -483,7 +484,7 @@
       el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
     });
     // the tagline and the moving tape list the cities that have events
-    var cities = events.length ? allCities() : CITIES;
+    var cities = events.length ? allCities() : TAGLINE_CITIES;
     var tapeText = cities.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
     document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
     $('tagline').textContent = t('tagline')(cityList(cities));
