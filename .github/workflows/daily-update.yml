@@ -104,13 +104,21 @@ jobs:
             --mcp-config tools/update/mcp.json
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
 
+      # Claude may only change the data files. Undo anything else it changed or created
+      # (for example if a web page tricked it into editing a script) BEFORE any script of
+      # this repo runs again, because the next steps run with permission to push.
+      - name: Keep only the data changes
+        run: |
+          git checkout -- . ':!data'
+          git clean -fdq -e .update -e data
+          rm -f .update/*.mjs .update/*.js .update/*.sh
+
       - name: Check the events file
         run: node tools/check-events.mjs
 
       - name: Open or update the pull request
         run: |
           # only the data files go into the pull request
-          git checkout -- . ':!data' 2>/dev/null || true
           git add data/events.json data/sources.json
           if ! git diff --cached --quiet; then
             git commit -q -m "Event update ${{ steps.mode.outputs.today }} (${{ steps.mode.outputs.mode }})"
