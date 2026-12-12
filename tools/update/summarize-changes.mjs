@@ -60,12 +60,12 @@ for (const e of after) {
 }
 
 // sources.json: new or changed entries (by name)
-const srcList = (s) => ['calendars', 'clubs', 'crews'].flatMap((k) => (s[k] || []).map((x) => ({ ...x, _list: k })));
+const srcList = (s) => ['calendars', 'clubs', 'crews', 'locations'].flatMap((k) => (s[k] || []).map((x) => ({ ...x, _list: k })));
 const srcOld = new Map(srcList(srcBefore).map((s) => [s.name, s]));
 const srcNew = srcList(srcAfter).filter((s) => !srcOld.has(s.name));
 const srcChanged = srcList(srcAfter).filter((s) => {
   const o = srcOld.get(s.name);
-  return o && (o.url !== s.url || o.status !== s.status || o.notes !== s.notes);
+  return o && (o.url !== s.url || o.instagram !== s.instagram || o.status !== s.status || o.notes !== s.notes);
 });
 
 // ---------- The pull request text ----------

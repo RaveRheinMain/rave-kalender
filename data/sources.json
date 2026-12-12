@@ -2,7 +2,32 @@
   "updated": "2026-12-12",
   "linkRule": "Rules from David (10.12.2026). 1) KEEP an event only if the venue or the organizer lists it themselves: on their own website, or on their own Instagram or Facebook page. If an event is ONLY on third-party sites (ra.co, regioactive, Xceed, mvp.de, rausgegangen, Drop The Bass, technoairlines...), leave it out. Those sites may only be used to FIND events, then check the venue or organizer. 2) LINK (sourceUrl) the page that lists the event: best the venue website page for that night; if the venue has no website or does not list it, the organizer website; else the event on the venue or organizer Facebook/Instagram. Never a third-party site. 3) ticketUrl: only the venue or organizer own ticket shop (e.g. their own ticket.io page), never RA, Xceed or rausgegangen. The url of each club is its own page. A crew url on ra.co or xceed is only a place to find nights, never a link for the site.",
   "priceRule": "Price text (priceNote) from David, 10.12.2026: when the price changes at a certain time, always write it like \"8 € / ab 0 Uhr 10 €\" (first price, space, slash, space, ab <time> Uhr, second price). Example: \"7 € / ab 0 Uhr 9 €\", \"8 € / ab 23 Uhr 10 €\". Never \"bis 0 Uhr, dann\". Free entry until a time stays \"frei bis 0 Uhr\" while the later price is unknown.",
-  "about": "Where to look for events. Used by hand now and by the daily research run later. howToRead: ra = Resident Advisor event or club page, xceed = Xceed (needs a browser), browser = website needs a real browser, fetch = a plain download works, club-site = listed on the club or crew website, fb = Facebook events page (readable without login), calendar = only found through a calendar, unknown = not tried yet. status: ok, nothing-found, not-read (tried, failed), not-checked, no-own-link. oneOffs: true marks crews that run their own one-off events (outdoor raves, open airs, pop-ups) instead of or besides club nights; check them in every research run and in the short one-off search of the daily check.",
+  "about": "Where to look for events. Used by hand now and by the daily research run later. howToRead: ra = Resident Advisor event or club page, xceed = Xceed (needs a browser), browser = website needs a real browser, fetch = a plain download works, club-site = listed on the club or crew website, fb = Facebook events page (readable without login), calendar = only found through a calendar, unknown = not tried yet. status: ok, nothing-found, not-read (tried, failed), not-checked, no-own-link. oneOffs: true marks crews that run their own one-off events (outdoor raves, open airs, pop-ups) instead of or besides club nights; check them in every research run and in the short one-off search of the daily check. Crews: instagram / facebook / website are the crew's own channels (Instagram preferred), filled in over time. visit: true = the research run opens this crew's own channel; visit: false = its nights are at clubs that are read anyway or show up on RA/Xceed, so it is not opened by itself. locations: one-off places (open-air spots, pop-up venues) with their own website or socials, checked for future events in every research run. searches: the web searches the runs use for one-off events and for new crews.",
+  "searches": {
+    "note": "Search terms for the runs. Use German and English. Replace <Monat> with the current and next month. Edit this list to change what the runs look for.",
+    "oneOffs": [
+      "Open Air Rave Mainz",
+      "Outdoor Rave Frankfurt",
+      "Free Rave Rheinufer",
+      "Rave Kastel",
+      "Pop-up Rave Offenbach",
+      "Kollektiv Rave Wiesbaden <Monat>",
+      "Open Air Techno Darmstadt",
+      "Rave Hanau <Monat>",
+      "Glühweinrave Rhein-Main",
+      "Waldrave Hessen"
+    ],
+    "newCrews": [
+      "Techno Kollektiv Frankfurt",
+      "Drum and Bass Crew Frankfurt",
+      "Drum and Bass Darmstadt",
+      "Psytrance Party Rhein-Main",
+      "Techno Kollektiv Mainz",
+      "Rave Kollektiv Wiesbaden",
+      "Techno Hanau",
+      "Techno Offenbach Kollektiv"
+    ]
+  },
   "calendars": [
     {
       "name": "Resident Advisor – Frankfurt",
@@ -54,173 +79,6 @@
       "howToRead": "browser",
       "notes": "Needs a browser. Tokonoma, MTW and Tanzhaus ticketing. Mostly overlaps with RA.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "Rhein-Main Events (Gancio)",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Mainz",
-        "Wiesbaden",
-        "Darmstadt"
-      ],
-      "url": "https://events.rheinmain.social/",
-      "howToRead": "browser",
-      "notes": "Independent DIY calendar (Haus Mainusch, Kreativfabrik, Oetinger Villa, AU, NAXOS). Mostly concerts and politics, a few parties. Has an Export button for feeds.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "regioactive",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Mainz",
-        "Wiesbaden",
-        "Darmstadt",
-        "Offenbach"
-      ],
-      "url": "https://www.regioactive.de/location/wiesbaden/kreativfabrik-wiesbaden-8h0KMtWTkQ.html",
-      "howToRead": "fetch",
-      "notes": "Venue pages work with a plain fetch. Good for Kreativfabrik Wiesbaden. Search the site for other venue pages.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "mvp.de – Hessen Elektro/Techno",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Wiesbaden",
-        "Mainz",
-        "Hanau"
-      ],
-      "url": "https://www.mvp.de/hessen/veranstaltungen/elektro-techno-dance/dezember/",
-      "howToRead": "fetch",
-      "notes": "Change the month in the URL. Mostly mainstream, but found Das Bett and ROOF 175 events. Mainz has its own pages under mvp.de/mainz.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "Drop The Bass – Frankfurt",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Darmstadt"
-      ],
-      "url": "https://dropthebass.co/cities/frankfurt",
-      "howToRead": "browser",
-      "notes": "Drum & Bass only, worldwide. Very few local entries so far, but lists local DnB crews and venues. Also check dropthebass.co/cities/darmstadt.",
-      "dnb": true,
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "Techno Airlines – Darmstadt",
-      "type": "calendar",
-      "cities": [
-        "Darmstadt",
-        "Wiesbaden"
-      ],
-      "url": "https://www.technoairlines.com/events/darmstadt/2026-12",
-      "howToRead": "fetch",
-      "notes": "Change the month in the URL. Good for finding Galerie Kurzweil nights; Wiesbaden page was empty on 10.12.2026. Third-party: only for finding, then check the club site.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "eventfinder.de – Wiesbaden Partys",
-      "type": "calendar",
-      "cities": [
-        "Wiesbaden"
-      ],
-      "url": "https://www.eventfinder.de/wiesbaden/partys/dezember/",
-      "howToRead": "browser",
-      "notes": "Checked 10.12.2026 with a browser: only mainstream and Ü40 parties, nothing underground.",
-      "status": "nothing-found",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "eventpage.net",
-      "type": "calendar",
-      "cities": [],
-      "url": "https://www.eventpage.net",
-      "howToRead": "fetch",
-      "notes": "Checked 10.12.2026: nothing in Rhein-Main, mostly northern Germany. Low priority.",
-      "status": "nothing-found",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "rausgegangen.de",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Mainz",
-        "Wiesbaden",
-        "Darmstadt"
-      ],
-      "url": "https://rausgegangen.de/",
-      "howToRead": "browser",
-      "notes": "Plain fetch failed on 10.12.2026. Try with a browser. Has some DnB nights (for example \"Der Gebrochene Freitag\").",
-      "dnb": true,
-      "status": "not-read",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "eventfinder.de – Darmstadt Partys",
-      "type": "calendar",
-      "cities": [
-        "Darmstadt"
-      ],
-      "url": "https://www.eventfinder.de/darmstadt/partys/dezember/",
-      "howToRead": "browser",
-      "notes": "Checked 10.12.2026 with a browser: mostly Frankfurt/Mannheim mainstream parties, nothing underground in Darmstadt.",
-      "status": "nothing-found",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "toxicfamily.de",
-      "type": "calendar",
-      "cities": [],
-      "url": "https://www.toxicfamily.de",
-      "howToRead": "unknown",
-      "notes": "From the earlier lookup. Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "schickung.de Partytipps",
-      "type": "calendar",
-      "cities": [
-        "Frankfurt",
-        "Offenbach",
-        "Mainz"
-      ],
-      "url": "https://www.schickung.de",
-      "howToRead": "browser",
-      "notes": "Techno and house party tips for Rhein-Main on the home page (for example MOMEM \"Friday Frequencies\"). Checked briefly on 10.12.2026, not yet read in full.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "oazis",
-      "type": "calendar",
-      "cities": [],
-      "url": "",
-      "howToRead": "unknown",
-      "notes": "From the earlier lookup. Not checked yet, URL to be confirmed.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "name": "festscanner",
-      "type": "calendar",
-      "cities": [],
-      "url": "",
-      "howToRead": "unknown",
-      "notes": "From the earlier lookup. Not checked yet, URL to be confirmed.",
-      "status": "not-checked",
       "lastChecked": "2026-12-10"
     }
   ],
@@ -702,7 +560,8 @@
       "notes": "Runs DnBaddies, Dirtline, London Groove, Der Gebrochene Freitag and Technophil at Schick and Beben. Most important DnB/bass promoter in Mainz. Check the nights on the Schick and Beben Facebook events pages, or @dergebrochenefreitag / @dnbaddies.crew on Instagram.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "PRESTO",
@@ -715,7 +574,8 @@
       "notes": "DnB night at Silbergold.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "visit": false
     },
     {
       "name": "KONKRETE",
@@ -728,7 +588,8 @@
       "notes": "DnB crew, floors at Tanzhaus West, works with Hooked and Jungle Cakes.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Hooked / Jungle Cakes",
@@ -741,7 +602,8 @@
       "notes": "DnB/jungle nights together with KONKRETE.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "beat.stay.love",
@@ -754,7 +616,8 @@
       "notes": "DnB, dubstep and bass at Schlosskeller.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "visit": false
     },
     {
       "name": "Brave Events",
@@ -768,7 +631,8 @@
       "notes": "Listed as a DnB crew on Drop The Bass. Runs BRAVE nights at MTW (genre of each night not always stated).",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Basement Sessions / Voynich",
@@ -781,7 +645,8 @@
       "notes": "Hosts London Groove.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "We Are Together / Heat",
@@ -790,10 +655,12 @@
         "Frankfurt"
       ],
       "url": "https://www.we-are-together.net/",
+      "website": "https://www.we-are-together.net/",
       "howToRead": "club-site",
       "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     },
     {
       "name": "WE ARE ONE",
@@ -804,10 +671,12 @@
         "Wiesbaden"
       ],
       "url": "https://www.weareonekollektiv.de/tickets",
+      "website": "https://www.weareonekollektiv.de/",
       "howToRead": "ra",
       "notes": "Trance/techno at MTW, K39 and Schlachthof.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     },
     {
       "name": "Colours Frankfurt",
@@ -819,7 +688,8 @@
       "howToRead": "ra",
       "notes": "Monthly-ish at Tanzhaus West.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "MOVE",
@@ -831,7 +701,8 @@
       "howToRead": "ra",
       "notes": "Techno / tech house, Tanzhaus West.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "HELIX",
@@ -840,10 +711,12 @@
         "Mainz"
       ],
       "url": "https://helixevents.de/",
+      "website": "https://helixevents.de/",
       "howToRead": "club-site",
       "notes": "Trance and hard techno, Altes Postlager.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": true
     },
     {
       "name": "rouGh cure / DeGuzman",
@@ -855,7 +728,8 @@
       "howToRead": "xceed",
       "notes": "Trance/techno at ROOF 175.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "rheinmaintechno",
@@ -867,7 +741,8 @@
       "howToRead": "ra",
       "notes": "Free, non-commercial Tacheles nights at Schlachthof.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Kollektiv Fünfsinn",
@@ -879,7 +754,8 @@
       "howToRead": "ra",
       "notes": "Christmas Eve rave at Schlachthof.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "R1-Kollektiv",
@@ -891,7 +767,8 @@
       "howToRead": "club-site",
       "notes": "Bouncy techno, groove and house.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Technoclub",
@@ -904,7 +781,8 @@
       "howToRead": "club-site",
       "notes": "Talla 2XLC's long-running techno/trance series, now e.g. We Call It Techno at Galerie Kurzweil. Own ticket shop lists the nights.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": true
     },
     {
       "name": "Kollektiv am Arsch",
@@ -916,7 +794,8 @@
       "howToRead": "club-site",
       "notes": "Groovy house/techno residents at Kreativfabrik.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Jericho Sounds",
@@ -928,7 +807,8 @@
       "howToRead": "ra",
       "notes": "Darmstadt label, long house/techno nights at Studio 21.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Psyception",
@@ -940,7 +820,8 @@
       "howToRead": "club-site",
       "notes": "Psytrance at Schlosskeller.",
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-11",
+      "visit": false
     },
     {
       "name": "Eddytude",
@@ -949,10 +830,12 @@
         "Frankfurt"
       ],
       "url": "https://www.instagram.com/eddytudeandfriends",
+      "instagram": "https://www.instagram.com/eddytudeandfriends",
       "howToRead": "fb",
       "notes": "Techno, trance, bounce at Adam Riese. Own ticket shop eddytude.ticket.io lists each night.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     },
     {
       "name": "Quimera",
@@ -965,7 +848,8 @@
       "howToRead": "ra",
       "notes": "Deep and minimal house.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-10",
+      "visit": false
     },
     {
       "name": "Kollektives Tanzen",
@@ -975,11 +859,13 @@
         "Wiesbaden"
       ],
       "url": "https://www.instagram.com/kollektivestanzen/",
+      "instagram": "https://www.instagram.com/kollektivestanzen/",
       "howToRead": "browser",
       "notes": "Instagram @kollektivestanzen (\"Kollektives Tanzen\"). Free outdoor raves in Mainz and Mainz-Kastel (Kastel counts as Wiesbaden), e.g. \"Rave am Rhein\" on the Kransand next to the Theodor-Heuss-Brücke (12.12.2026). The profile page needs a login, but single posts (instagram.com/kollektivestanzen/p/...) open in the Playwright browser without login: close the sign-up pop-up and read the caption. Find post links with WebSearch for \"kollektivestanzen\". No own website or Facebook found yet. Works with EinKlang e.V. DJs.",
       "oneOffs": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     },
     {
       "name": "EinKlang e.V.",
@@ -989,11 +875,15 @@
         "Wiesbaden"
       ],
       "url": "https://www.instagram.com/einklang.ev/",
+      "instagram": "https://www.instagram.com/einklang.ev/",
+      "facebook": "https://www.facebook.com/EinKlangeVmz/",
+      "website": "https://einklangev.de/",
       "howToRead": "unknown",
       "notes": "Non-profit association for electronic music in Mainz. Runs free outdoor raves (RheinSession on the Rhine bank near the Theodor-Heuss-Brücke, earlier on the Rheinwiesen Mainz-Kastel; bring your own drinks) and the club night EinKlang OpenSession at Schick (next: 19.12.2026, 22-4 Uhr). Website einklangev.de has no event list. Also facebook.com/EinKlangeVmz (blocked for WebFetch, try the browser) and t.me/EinKlangev. Schick nights: link Schick's own page as usual.",
       "oneOffs": true,
       "status": "not-checked",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     },
     {
       "name": "Basskultur",
@@ -1002,12 +892,34 @@
         "Darmstadt"
       ],
       "url": "https://www.instagram.com/basskulturdarmstadt/",
+      "instagram": "https://www.instagram.com/basskulturdarmstadt/",
+      "facebook": "https://www.facebook.com/basskulturdnb/",
       "howToRead": "browser",
       "notes": "Darmstadt collective (David's tip, 12.12.2026). Instagram @basskulturdarmstadt, Facebook facebook.com/basskulturdnb (drum & bass, psytrance, techno, rave, electro, reggae, dancehall). Raves and one-off events. The Instagram profile needs a login, but single posts (instagram.com/basskulturdarmstadt/p/...) usually open in the browser without one; find them with WebSearch for \"basskulturdarmstadt\". Facebook was not readable with WebFetch (robots), so try the browser. Reggae/dancehall-only nights stay out (rule 2).",
       "dnb": true,
       "oneOffs": true,
       "status": "not-checked",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-12",
+      "visit": true
     }
-  ]
+  ],
+  "locations": [],
+  "retiredCalendars": {
+    "note": "Dropped on 12.12.2026 by David's decision: they mostly repeat RA, Xceed and the club pages. Do not read them in the runs and do not add them back.",
+    "names": [
+      "Rhein-Main Events (Gancio)",
+      "regioactive",
+      "mvp.de – Hessen Elektro/Techno",
+      "Drop The Bass – Frankfurt",
+      "Techno Airlines – Darmstadt",
+      "eventfinder.de – Wiesbaden Partys",
+      "eventpage.net",
+      "rausgegangen.de",
+      "eventfinder.de – Darmstadt Partys",
+      "toxicfamily.de",
+      "schickung.de Partytipps",
+      "oazis",
+      "festscanner"
+    ]
+  }
 }

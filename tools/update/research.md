@@ -1,43 +1,62 @@
 # Research run (every third day)
 
-Goal: find **new** raves and club nights from today until about **10 weeks ahead**, including **one-off events** (outdoor raves, open airs, collective pop-ups) that no club programme lists, find **new clubs and crews** in the area, and refresh the details of events you come across. Past events were already removed before you started.
+Goal: find **new** raves and club nights from today until about **10 weeks ahead**, including **one-off events** (outdoor raves, open airs, collective pop-ups) that no club programme lists, grow the list of **clubs, crews and their socials**, and refresh the details of events you come across. Past events were already removed before you started.
 
 ## 1. Know what is there
 
-- Read `data/sources.json`: `calendars`, `clubs` and `crews`, each with a `url`, `howToRead`, `notes`, `status` and `lastChecked`. The `notes` contain what earlier runs learned (which page lists what, which sites need a browser, which crews post where). Follow them.
+- Read `data/sources.json`: `searches`, `calendars`, `clubs`, `crews` and `locations`. Each source has a `url`, `howToRead`, `notes`, `status` and `lastChecked`; crews can also have `instagram`, `facebook`, `website` and `visit`. The `notes` contain what earlier runs learned. Follow them.
+- Do not read the sites in `retiredCalendars`.
 - Run `node tools/update/upcoming.mjs 70` to see which events are already on the site. You do not need to read all of `data/events.json`.
 
-## 2. Go through the clubs and crews
+How to read pages, for every step below:
 
-For every club and crew with an own page (`status` `ok`, `not-read` or `not-checked`):
-
-- Open its programme or events page once. Use `WebFetch` first; for `howToRead: browser` pages (or when `WebFetch` returns no programme) use the Playwright browser tools and read the page text. Close tabs when done.
-- Note every night up to 10 weeks ahead that meets the rules in CLAUDE.md. Open a night's own page only when you need details the programme page does not show (time, price, line-up).
-- Add nights that are not on the site yet. For nights that are already there, update what changed and set `lastChecked`.
-- Update that source's `lastChecked` (today), `status`, and `notes` if you learned something useful for the next run (for example "programme moved to /events", "only posts on Instagram").
+- Use `WebFetch` first; for `howToRead: browser` pages (or when `WebFetch` returns no programme) use the Playwright browser tools and read the page text. Close tabs when done.
+- Instagram profile pages need a login, but single posts (`instagram.com/<name>/p/…`) usually open in the Playwright browser without one: close the sign-up pop-up and read the caption. Find post links with `WebSearch` (the account name plus "rave", "open air" or the month). Facebook pages are often readable in the browser.
 - Skip sources with `status` `no-own-link` or `nothing-found` unless their `lastChecked` is more than 30 days ago.
-- Instagram usually needs a login. If you cannot read it, set `status` to `not-read`, keep going and mention it in the notes. Facebook event pages are often readable without a login.
 
-## 3. Use the calendars to find what the clubs missed
+## 2. Clubs
 
-Read the third-party calendars in `calendars` (Resident Advisor for Frankfurt and for Rheinland-Pfalz/Mainz, Xceed for Frankfurt and Mainz, and the others with `status` `ok`). Follow their notes (for example RA: one week at a time with `?startDate=…&endDate=…`). For each night you do not have yet, look for it on the venue's or organizer's **own** page. Add it only if you find it there, and link that own page. Nights you find only on third-party sites stay out; list the bigger ones in the notes in one line each.
+For every club with an own page (`status` `ok`, `not-read` or `not-checked`):
 
-## 4. Look for one-off events (outdoor raves, collective pop-ups)
+- Open its programme or events page once. Note every night up to 10 weeks ahead that meets the rules in CLAUDE.md. Open a night's own page only when you need details the programme does not show (time, price, line-up).
+- Add nights that are not on the site yet. For nights already there, update what changed and set `lastChecked`.
+- Update the club's `lastChecked` (today), `status`, and `notes` if you learned something useful for the next run.
+
+## 3. Crews with their own channel (`"visit": true`)
+
+Open only the crews with `"visit": true`. Crews with `"visit": false` play at clubs you read in step 2 or show up on RA/Xceed in step 4, so do not open them one by one.
+
+- Read their own channel: website or ticket shop first, then Facebook, then Instagram posts (see "How to read pages").
+- Add their nights up to 10 weeks ahead that meet the rules, including one-off events (outdoor raves, pop-ups).
+- Update `lastChecked`, `status` and `notes` as for clubs.
+
+## 4. Calendars: what the clubs and crews missed
+
+Read the four calendars in `calendars` (Resident Advisor Frankfurt and Rheinland-Pfalz, Xceed Frankfurt and Mainz). Follow their notes (for example RA: one week at a time with `?startDate=…&endDate=…`). For each night you do not have yet, look for it on the venue's or organizer's **own** page. Add it only if you find it there, and link that own page. Nights you find only on third-party sites stay out; list the bigger ones in the notes in one line each.
+
+## 5. One-off events and their locations
 
 Club programmes miss these. Collectives announce them on Instagram or Facebook, often only one or two weeks ahead, sometimes on the day itself.
 
-- Go through the crews in `data/sources.json` that have `"oneOffs": true` (collectives that run their own outdoor raves and pop-ups, for example Kollektives Tanzen, EinKlang e.V. and Basskultur). Try their own website and Facebook first. Instagram profile pages need a login, but single posts (`instagram.com/<name>/p/…`) usually open in the Playwright browser without one: close the sign-up pop-up and read the caption. Find post links with `WebSearch` for their name plus "rave", "open air" or the month, or a Facebook event of theirs.
-- Then do a few searches across the area, in German and English, for example: `Open Air Rave Mainz`, `Outdoor Rave Frankfurt`, `Free Rave Rheinufer`, `Rave Kastel`, `Pop-up Rave Offenbach`, `Kollektiv Rave Wiesbaden <Monat>`, `Glühweinrave Rhein-Main`, `Waldrave Hessen`. In winter also look for winter open airs and "Glühwein" raves.
-- A one-off event found on a third-party site (RA, Xceed, rausgegangen, qrushapp and the like) goes on the site only after you find it on the organizer's own website, Facebook or Instagram (rule 3 in CLAUDE.md). If you can tell who the organizer is but cannot read their own page (Instagram login), leave the event out and list it in the notes with date, place and organizer, so the owner can check it.
-- When you find a collective that runs such events and is not in `data/sources.json` yet, add it under `crews` with `"oneOffs": true`, its own Instagram/Facebook/website as `url`, and in `notes` what kind of events it runs and where it announces them.
+- Run the searches in `searches.oneOffs` (`WebSearch`), replacing `<Monat>` with the current and next month.
+- Check every entry in `locations` (one-off places with their own website or socials, for example an open-air spot or pop-up venue) for future events.
+- A one-off event found on a third-party site goes on the site only after you find it on the organizer's own website, Facebook or Instagram (rule 3 in CLAUDE.md). If you can tell who the organizer is but cannot read their own page, leave the event out and list it in the notes with date, place and organizer, so the owner can check it.
+- When a one-off event takes place at a location that has its own website or socials, add the location to `locations`: `name`, `type` `"location"`, `cities`, `url` (its own website, else Instagram, else Facebook), `instagram` / `facebook` / `website` where found, `howToRead`, `notes` (what kind of place, which crews used it, address if known), `status`, `lastChecked`. Places without own channels (a riverbank, a park) are not added; their organizers are tracked as crews.
 
-## 5. Look for new clubs and crews
+## 6. Grow the club and crew lists
 
-Spend a short part of the run (a few searches) on new venues, collectives and regular nights in Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, especially for drum & bass, psytrance and Hanau, where the site is still thin. Add useful finds to `data/sources.json` in the same format as the existing entries, with `status`, `howToRead`, `notes` and `lastChecked`. Add their nights if they meet the rules.
+The goal is a complete list of the area's clubs, crews and collectives, each with its own socials, built up over several runs.
 
-## 6. Finish
+- Run the searches in `searches.newCrews`, and look at the organizers named on RA/Xceed and in the club programmes you read today. Give Hanau, drum & bass and psytrance extra attention; the site is still thin there.
+- For every crew or collective that runs electronic nights in the area and is not in `crews` yet: search once for its own channels, **Instagram first**, then Facebook and website. Add it to `crews` with `url` (Instagram if found, else Facebook, else website, else the RA/Xceed page as a last resort), `instagram` / `facebook` / `website` for each one found, `cities`, `howToRead`, `notes` (music, where they play, where they announce), `status`, `lastChecked`, and `"oneOffs": true` if they run their own outdoor raves or pop-ups.
+- Set `"visit": true` if the crew announces nights on its own channel that the club pages may miss (own parties, changing venues, one-offs). Set `"visit": false` if it only plays regular nights at clubs that are already in `clubs`.
+- Existing crews without `instagram`: look up their Instagram for up to 5 of them per run and fill it in.
+- A new club or venue with regular electronic nights goes into `clubs` in the same format as the existing entries.
+- Add their nights if they meet the rules.
+
+## 7. Finish
 
 - Set `updated` in `data/events.json` and in `data/sources.json` to today's date.
-- Finish as described in CLAUDE.md (run the check, write `.update/notes.md`). In the notes, also say how many sources you read and which ones failed, and list one-off events you found but could not confirm on the organizer's own page.
+- Finish as described in CLAUDE.md (run the check, write `.update/notes.md`). In the notes, also say how many sources you read and which ones failed, which clubs, crews and locations you added, and one-off events you found but could not confirm on the organizer's own page.
 
 Work efficiently: one visit per page where you can, no repeated reading of the same page, and no long detours.
