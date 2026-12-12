@@ -125,6 +125,34 @@
       "price": null
     },
     {
+      "id": "2026-12-12-rave-am-rhein-kollektives-tanzen",
+      "name": "Rave am Rhein",
+      "start": "2026-12-12T15:00",
+      "end": "2026-12-12T20:00",
+      "city": "Wiesbaden",
+      "venue": "Kransand, Mainz-Kastel",
+      "address": "Rheinufer neben der Theodor-Heuss-Brücke",
+      "genres": [
+        "house",
+        "techno",
+        "psytrance"
+      ],
+      "lineup": [
+        "Lisa Vankha",
+        "MAIR",
+        "Gabromate",
+        "Mischmaus",
+        "Elly fetzt"
+      ],
+      "price": 0,
+      "priceNote": "Free Rave, Spenden willkommen",
+      "promoter": "Kollektives Tanzen",
+      "description": "Winterlicher Open-Air-Rave am Kasteler Rheinufer mit House, Speed House, Peak-Time Techno und Psytrance. Eintritt frei, Welcome-Glühwein solange der Vorrat reicht, eigenen Becher mitbringen.",
+      "sourceName": "Kollektives Tanzen auf Instagram",
+      "sourceUrl": "https://www.instagram.com/kollektivestanzen/p/DgsghzCAIyR/",
+      "lastChecked": "2026-12-12"
+    },
+    {
       "id": "2026-12-12-tacheles",
       "name": "Tacheles",
       "start": "2026-12-12T18:00",
