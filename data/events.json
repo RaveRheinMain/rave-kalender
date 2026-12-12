@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -14,45 +14,6 @@
     }
   },
   "events": [
-    {
-      "id": "2026-12-11-rj-electric-friday",
-      "name": "Electric Friday",
-      "start": "2026-12-11",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Dorian Paic",
-        "Ricardo Villalobos",
-        "Konstantin b2b Mimi",
-        "Quest"
-      ],
-      "description": "Robert Johnson: Dorian Paic und Ricardo Villalobos. Im Neu!: Konstantin b2b Mimi und Quest. Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-11",
-      "price": null
-    },
-    {
-      "id": "2026-12-11-hafen2-delano-smith-tribute",
-      "name": "Aftershow: A tribute to Delano Smith",
-      "start": "2026-12-11",
-      "city": "Offenbach",
-      "venue": "Hafen 2",
-      "genres": [
-        "house"
-      ],
-      "lineup": [],
-      "description": "Aftershow-Party nach dem Konzert von Conny & Liser. Startzeit steht nicht auf der Website.",
-      "sourceName": "Hafen 2",
-      "sourceUrl": "https://www.hafen2.net/",
-      "lastChecked": "2026-12-11",
-      "price": null
-    },
     {
       "id": "2026-12-11-tanz-in-frankfurt",
       "name": "Tanz in Frankfurt with Len Faki, GiGi FM, Marie Montexier",
@@ -88,72 +49,6 @@
       "lastChecked": "2026-12-11"
     },
     {
-      "id": "2026-12-11-pracht-electrica",
-      "name": "Pracht pres. ELECTRICA",
-      "start": "2026-12-11T22:00",
-      "end": "2026-12-12T05:00",
-      "city": "Frankfurt",
-      "venue": "Pracht",
-      "address": "Niddastraße 54",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Sanel",
-        "Biagio Sibilla",
-        "Merna"
-      ],
-      "description": "Tech House und Deep House.",
-      "sourceName": "Pracht",
-      "sourceUrl": "https://pracht.bar/event/2602040",
-      "lastChecked": "2026-12-11",
-      "price": null
-    },
-    {
-      "city": "Darmstadt",
-      "venue": "Galerie Kurzweil",
-      "address": "Bismarckstraße 133A",
-      "sourceName": "Galerie Kurzweil",
-      "sourceUrl": "https://www.krzwl.de/",
-      "id": "2026-12-11-kurzweil-luminescent",
-      "name": "Luminescent Series",
-      "start": "2026-12-11T22:00",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Anthony Rother",
-        "Kanchelli",
-        "Vincent Feit"
-      ],
-      "lastChecked": "2026-12-11",
-      "price": null
-    },
-    {
-      "id": "2026-12-11-bcco-faster",
-      "name": "BCCO x FASTER with Future666",
-      "start": "2026-12-11T23:00",
-      "end": "2026-12-12T06:30",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Future666",
-        "Jozh",
-        "Saika",
-        "Heni"
-      ],
-      "promoter": "We Are Together Frankfurt",
-      "description": "Techno-Nacht im Adam Riese.",
-      "sourceName": "WE ARE TOGETHER (Veranstalter)",
-      "sourceUrl": "https://www.we-are-together.net/event/bcco-x-faster-w-future-666/",
-      "lastChecked": "2026-12-11",
-      "price": null
-    },
-    {
       "id": "2026-12-11-hypertrance",
       "name": "HYPERTRANCE",
       "start": "2026-12-11T23:00",
@@ -186,60 +81,6 @@
       "lastChecked": "2026-12-11"
     },
     {
-      "id": "2026-12-11-helix-altes-postlager",
-      "name": "HELIX x Altes Postlager",
-      "start": "2026-12-11T23:00",
-      "end": "2026-12-12T06:00",
-      "city": "Mainz",
-      "venue": "Altes Postlager",
-      "address": "Mombacher Straße 11-15",
-      "genres": [
-        "trance",
-        "hardtechno",
-        "techno"
-      ],
-      "lineup": [
-        "DJ Dreckisch",
-        "Kalte Liebe (DJ-Set)",
-        "Paraçek",
-        "assena",
-        "DJ J",
-        "DeGuzman b2b LEO",
-        "DAERIC",
-        "FLX b2b Schreinerjunge",
-        "VIVS"
-      ],
-      "price": null,
-      "priceNote": "Nur noch Late-Entry-Tickets, Rest an der Abendkasse",
-      "promoter": "HELIX",
-      "description": "Zwei Floors (Mainfloor und Bürro): Trance und Electro-Punk im Mainfloor, Hard Techno im Bürro.",
-      "sourceName": "Altes Postlager",
-      "sourceUrl": "https://altespostlager.de/programm/",
-      "lastChecked": "2026-12-11"
-    },
-    {
-      "id": "2026-12-11-groovemasters",
-      "name": "GROOVEMASTERS",
-      "start": "2026-12-11T23:59",
-      "end": "2026-12-12T06:00",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Frederic.",
-        "Madame Blueberry",
-        "Fachmann"
-      ],
-      "price": 12,
-      "priceNote": "12 € / Studierende 7 €",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-11"
-    },
-    {
       "id": "2026-12-12-psyception",
       "name": "PSYCEPTION",
       "start": "2026-12-12",
@@ -258,7 +99,7 @@
       "description": "Zwei Floors plus Secret Floor. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -280,7 +121,7 @@
       "description": "Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -308,7 +149,7 @@
       "description": "Nicht-kommerzielles Community-Event für die lokale Szene, Spenden willkommen. Läuft in der Box, dazu Winter-Bazaar im Kesselhaus.",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/tacheles-dez-2026",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-12-prachtnacht-sandar-sanchez",
@@ -329,7 +170,7 @@
       "ticketUrl": "https://pracht.ticket.io/ZDnFuN0Q/",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2599424",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -350,7 +191,7 @@
       "description": "UK Garage, 2-Step, Breakbeat, Grime, Bassline und 140. Einlass 19:30, DJs ab 22 Uhr.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1134072009689846/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -371,7 +212,7 @@
       "description": "Latin Tech, Trance, Drum & Bass und Funk mit DJs aus Mexiko, Brasilien und Deutschland. Nur Abendkasse.",
       "sourceName": "Kreativfabrik",
       "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/equinox-x-krea-3/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "city": "Darmstadt",
@@ -398,7 +239,7 @@
       ],
       "promoter": "Technoclub",
       "ticketUrl": "https://technoclub.ticket.io/a0uwLB10/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -414,12 +255,15 @@
         "techno"
       ],
       "lineup": [
-        "The Belgian Stallion",
         "POLTERGST",
-        "CiKi",
-        "Chiara Fucci",
-        "KAT (7)",
+        "JD DEEW",
+        "The Belgian Stallion",
+        "CiKi b2b Chiara Fucci",
+        "KAT",
         "NATURTALENT",
+        "KATRINITY",
+        "INT.ASF",
+        "LA MEDICA",
         "Formale Bassgestaltung"
       ],
       "price": 20,
@@ -427,7 +271,7 @@
       "ticketUrl": "https://weeztix.shop/nf8x5tfq",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-w-poltergst/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-12-colours-woodkin",
@@ -453,14 +297,20 @@
         "Randandi",
         "Yannick Möbius",
         "Flo Circus",
-        "Florelle"
+        "Bembelbuben",
+        "Beamin",
+        "DJ Boddisch",
+        "DJ REBSCHAAA",
+        "Florelle",
+        "Schumacher",
+        "Super Makina Bros"
       ],
       "promoter": "Colours Frankfurt",
       "description": "Letzte COLOURS des Jahres auf drei Floors, dazu eine Makina-, Hardtrance- und Happy-Hardcore-Nacht im Café.",
       "ticketUrl": "https://colours-frankfurt.stgdts.com/events/colours-with-woodkin-live-ozzy-riot-rachel-raw-tanzhaus-west-20261212-jOCTV",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-39/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -481,7 +331,7 @@
       "description": "Techno mit Klaudia Gawlas und lokalen DJs.",
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2476468346212864/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-12-neelix-friends",
@@ -499,7 +349,7 @@
       "description": "Weitere Acts folgen.",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/neelix-2026",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -523,7 +373,7 @@
       "price": 15,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-x-tresydos-1/251970",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-12-presto",
@@ -548,7 +398,7 @@
       "description": "Winter-Ausgabe der Drum & Bass-Reihe mit der ganzen PRESTO-Crew und Gast Surreal.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-17-feierabend-circle-069",
@@ -571,7 +421,7 @@
       "description": "Feierabend-Clubnacht mit Groove, Tech House und Melodic House.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603120",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -598,8 +448,27 @@
       "description": "Drei Räume: Robert Johnson, Neu! und MTW. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
+    },
+    {
+      "id": "2026-12-18-centralstation-buergerhouse",
+      "name": "In der BAR mit Bürgerhouse",
+      "start": "2026-12-18T21:00",
+      "city": "Darmstadt",
+      "venue": "Centralstation",
+      "genres": [
+        "house"
+      ],
+      "lineup": [
+        "Bürgerhouse (Noa & Luca)"
+      ],
+      "price": null,
+      "priceNote": "ausverkauft",
+      "description": "House und Disco House in der Bar im zweiten Stock der Centralstation.",
+      "sourceName": "Centralstation",
+      "sourceUrl": "https://centralstation-darmstadt.de/event/in-der-bar-mit-buergerhouse/",
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-18-pracht-addicted",
@@ -620,7 +489,7 @@
       "description": "Tech House und Minimal, erste Ausgabe der Reihe.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603143",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -641,7 +510,7 @@
         "Jonathan Kaspar",
         "Simon Dörken"
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -675,7 +544,7 @@
       "ticketUrl": "https://eddytude.ticket.io/hKjec9DH/",
       "sourceName": "Eddytude & Friends (Veranstalter)",
       "sourceUrl": "https://eddytude.ticket.io/hKjec9DH/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-18-hard-bock-drauf",
@@ -706,7 +575,7 @@
       "description": "Letzte Hard-Bock-Drauf-Nacht 2026, Gäste aus Würzburg, Bloodmoon übernimmt das Café.",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -733,7 +602,7 @@
       "priceNote": "ab 10 €",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-45/253318",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-18-emom-2-years",
@@ -759,7 +628,7 @@
       "description": "Nur Live-Performances mit elektronischer Hardware.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-19-the-final-impuls",
@@ -774,7 +643,7 @@
       "description": "Die letzte Ausgabe: Groovy Driving Techno im Mainfloor, Maschinentechno auf dem Secret Floor. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -795,7 +664,7 @@
       "description": "All night long. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -812,7 +681,7 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
       "lineup": [],
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -833,7 +702,7 @@
       "description": "Electro House und Indie Dance, früh am Abend.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-19-prachtnacht-lupe-republic",
@@ -854,7 +723,7 @@
       "description": "Ab 21.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600357",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -874,7 +743,7 @@
       "description": "Disco-Klassiker und House.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -899,7 +768,7 @@
       "ticketUrl": "https://watxheat069.ticket.io/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-x-schranz-sesh-w-neon-graveyard-nachtigaller/",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
@@ -915,27 +784,33 @@
         "techno"
       ],
       "lineup": [
-        "DJ Mey b2b MIA",
-        "Ciki b2b Tapio",
-        "Emil Bunker",
-        "Marco Sexy Calamity",
+        "Anabolic Impact",
+        "Detox",
+        "Drknss",
+        "Kanonenrohr",
+        "Ponsk",
+        "Sashmesh",
+        "Scar",
+        "Chiro",
         "DJ Sidequest",
-        "Vivs",
         "Laserthommy",
-        "Drknss b2b Anabolic Impact",
-        "Kanonenrohr b2b Sashmesh",
+        "Vivs",
         "Cutting Loops",
-        "Wyzz",
         "Mascha",
-        "Mokra b2b Trusta"
+        "Mokra b2b Trusta",
+        "Wyzz",
+        "Calamity vs Viculjia",
+        "DJ Mey b2b MIA vs Ciki b2b Tapio",
+        "Emil Bunker vs Marco Sexy",
+        "Fratello vs Rizzy"
       ],
       "price": 12,
       "promoter": "WE ARE ONE",
       "description": "4 Floors auf 3 Etagen.",
       "ticketUrl": "https://weeztix.shop/bsq74zzd",
       "sourceName": "WE ARE ONE (Veranstalter)",
-      "sourceUrl": "https://www.weareonekollektiv.de/tickets",
-      "lastChecked": "2026-12-10"
+      "sourceUrl": "https://www.weareonekollektiv.de/events/2026/k39-19-12/",
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-19-berliner-naechte",
@@ -958,18 +833,21 @@
         "Eingrooven",
         "Lanka",
         "Laurine & Don Andrés (live)",
-        "Oriental Tropical"
+        "Anorak b2b Marcel Puntheller",
+        "Oriental Tropical feat. Chiara Caruso",
+        "S'leu b2b Zabazzim"
       ],
       "description": "Berliner und Frankfurter Club-Sound, dazu Downtempo im Café.",
+      "ticketUrl": "https://milchsackfabrik.ticket.io/bnDmVPQw/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-26/",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-12",
       "price": null
     },
     {
       "id": "2026-12-19-slpfnk-tokonoma",
       "name": "SLPFNK x TOKONOMA",
-      "start": "2026-12-19T23:59",
+      "start": "2026-12-19T23:00",
       "end": "2026-12-20T09:00",
       "city": "Frankfurt",
       "venue": "Tokonoma Club",
@@ -981,12 +859,14 @@
         "Samuel Deep",
         "Doudou MD",
         "DJ Senc",
-        "SAFA"
+        "SAFA",
+        "Simon Carney"
       ],
-      "price": 25,
+      "price": 15,
+      "priceNote": "VVK 15 € / AK 20 €",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/slpfnk-x-tokonoma/250370",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-19-back2bass",
@@ -1008,7 +888,7 @@
       "description": "Global Club, Breakbeat und Booty Bass.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "id": "2026-12-24-rj-holy-amplifier",

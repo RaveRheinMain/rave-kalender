@@ -236,7 +236,7 @@
       "notes": "Best single source: full program with times, genres, line-ups and prices on the home page. Regular DnB night PRESTO, bass night BACK2BASS.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Robert Johnson",
@@ -248,7 +248,7 @@
       "howToRead": "club-site",
       "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131.",
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Tanzhaus West",
@@ -261,7 +261,7 @@
       "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Tokonoma Club",
@@ -273,7 +273,7 @@
       "howToRead": "browser",
       "notes": "Own site with one page per night (#/event/...). Times on the own site can differ from RA: the own site wins.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Adam Riese",
@@ -297,7 +297,7 @@
       "howToRead": "browser",
       "notes": "House nights, several per week. Event pages are pracht.bar/event/<same number as on RA>. (barpracht.de no longer belongs to the club.)",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Elfer Club",
@@ -333,7 +333,7 @@
       "howToRead": "browser",
       "notes": "Own program with one page per night. Address on the own site: Carl-Benz-Straße 21 (RA still shows Brönnerstraße). Mix of concerts, pop parties, Heat techno nights and psytrance.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Four Snacks Club",
@@ -418,7 +418,7 @@
       "howToRead": "club-site",
       "notes": "One page per night. WE ARE ONE, Brave Events, psytrance, schranz.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Hafen 2",
@@ -454,7 +454,7 @@
       "howToRead": "fb",
       "notes": "No own website. The Facebook events page lists all nights and can be read without login. Link the single Facebook event.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Altes Postlager / Bürro",
@@ -479,7 +479,7 @@
       "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks). No own website. Facebook events page readable without login (London Groove 29.01. was not listed yet on 10.12.2026).",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Beben",
@@ -540,7 +540,7 @@
       "howToRead": "browser",
       "notes": "Home page lists concerts with links to each event. Club nights (Tacheles, Kollektiv Fünfsinn, R1, WE ARE ONE) do not always show in that list: check their /events/ pages and the crews below. Kesselhaus and Box host techno nights.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Kreativfabrik Wiesbaden",
@@ -553,7 +553,7 @@
       "notes": "Change the date in the URL to page forward (one page = about 5 weeks). One page per event. Electronic nights: Dunkle Dizko Axion, Kollektiv am Arsch, Disco Baby, Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Kulturpalast Wiesbaden",
@@ -578,7 +578,7 @@
       "notes": "Program on the home page. The date comes AFTER each event text. No start times. Hosts beat.stay.love (DnB + techno).",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Centralstation",
@@ -590,7 +590,7 @@
       "howToRead": "browser",
       "notes": "Mostly concerts and comedy, some house parties.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Oetinger Villa",
@@ -626,7 +626,7 @@
       "howToRead": "browser",
       "notes": "Bismarckstraße 133A. Darmstadt's main house/techno club. Full programme on the home page (date, start time, lineup); no single event pages, so link the home page. Ticket links on the site mostly go to Xceed (do not use), some to the organizer's own ticket.io shop. Instagram galeriekurzweil, Facebook GalerieKurzweil.",
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Goldene Krone",
@@ -793,7 +793,7 @@
       "howToRead": "club-site",
       "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "WE ARE ONE",
@@ -807,7 +807,7 @@
       "howToRead": "ra",
       "notes": "Trance/techno at MTW, K39 and Schlachthof.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Colours Frankfurt",
@@ -952,7 +952,7 @@
       "howToRead": "fb",
       "notes": "Techno, trance, bounce at Adam Riese. Own ticket shop eddytude.ticket.io lists each night.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     },
     {
       "name": "Quimera",
