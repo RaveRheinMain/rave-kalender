@@ -994,6 +994,20 @@
       "oneOffs": true,
       "status": "not-checked",
       "lastChecked": "2026-12-12"
+    },
+    {
+      "name": "Basskultur",
+      "type": "crew",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "https://www.instagram.com/basskulturdarmstadt/",
+      "howToRead": "browser",
+      "notes": "Darmstadt collective (David's tip, 12.12.2026). Instagram @basskulturdarmstadt, Facebook facebook.com/basskulturdnb (drum & bass, psytrance, techno, rave, electro, reggae, dancehall). Raves and one-off events. The Instagram profile needs a login, but single posts (instagram.com/basskulturdarmstadt/p/...) usually open in the browser without one; find them with WebSearch for \"basskulturdarmstadt\". Facebook was not readable with WebFetch (robots), so try the browser. Reggae/dancehall-only nights stay out (rule 2).",
+      "dnb": true,
+      "oneOffs": true,
+      "status": "not-checked",
+      "lastChecked": "2026-12-12"
     }
   ]
 }
