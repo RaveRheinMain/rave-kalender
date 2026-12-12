@@ -1,5 +1,5 @@
 /* ==========================================================
-   Bassgeht Rhein-Main – Impressum and privacy pages
+   bassgeht Rhein-Main – Impressum and privacy pages
    Only the DE/EN switch. Every text is in the HTML twice,
    marked data-l="de" and data-l="en"; style.css hides the
    language that is not chosen. Without JavaScript the page

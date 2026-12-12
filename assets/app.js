@@ -1,5 +1,5 @@
 /* ==========================================================
-   Bassgeht Rhein-Main – App
+   bassgeht Rhein-Main – App
    Loads data/events.json, shows the events as flyers and
    handles filters, language and the detail view.
    You normally never need to change this file: new events

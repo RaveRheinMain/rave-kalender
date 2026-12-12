@@ -1,4 +1,4 @@
-# Bassgeht Rhein-Main: rules for the automatic update runs
+# bassgeht Rhein-Main: rules for the automatic update runs
 
 This repository is a static website (GitHub Pages) that lists upcoming raves and club nights in the Rhein-Main area. The site reads `data/events.json`. A GitHub workflow (`.github/workflows/daily-update.yml`) runs every morning and proposes changes as a pull request. The site owner approves each pull request by hand.
 

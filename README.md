@@ -1,10 +1,10 @@
-# Bassgeht Rhein-Main
+# bassgeht Rhein-Main
 
 **All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden and Darmstadt, on one page, in the style of a wall of 90s rave flyers.**
 
 👉 **[bassgeht.de](https://bassgeht.de/)**
 
-![Bassgeht on a desktop and on a phone](docs/screenshot.jpg)
+![bassgeht on a desktop and on a phone](docs/screenshot.jpg)
 
 ## Features
 
